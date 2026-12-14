@@ -8,7 +8,13 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  release:
+    types: [published]     # publishing a release on github.com also builds and attaches the exe
   workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -91,5 +97,11 @@ jobs:
 
           See [CHANGELOG.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/CHANGELOG.md) for what's new.
           NOTES
-          gh release create "$GITHUB_REF_NAME" out/TicketWatch.exe out/TicketWatch.exe.sha256 \
-            --title "TicketWatch ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # release made on github.com (or by an earlier run): attach the build and the notes
+            gh release upload "$GITHUB_REF_NAME" out/TicketWatch.exe out/TicketWatch.exe.sha256 --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "TicketWatch ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" out/TicketWatch.exe out/TicketWatch.exe.sha256 \
+              --title "TicketWatch ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+          fi

@@ -116,10 +116,7 @@ The source is in `src/`:
 
 `Project.Repo` in `src/Updates.cs` names this repository. It's used for the update check and the "open a GitHub issue" button, so change it if you fork.
 
-**Releasing:** bump `AssemblyVersion` in `src/AssemblyInfo.cs`, update `CHANGELOG.md`, then tag and push. The workflow fails if the tag and version don't match.
-```sh
-git tag v3.1.0 && git push origin v3.1.0
-```
+**Releasing:** bump `AssemblyVersion` in `src/AssemblyInfo.cs` and update `CHANGELOG.md`. Then either publish a release on GitHub (Releases > Draft a new release > new tag `v3.1.0` > Publish), or push a tag (`git tag v3.1.0 && git push origin v3.1.0`). Either way the workflow builds the exe and attaches it, with its checksum, to the release. It fails if the tag and version don't match.
 
 **Adding a site:** add a `SiteProfile` to `Sites.cs`. A starting page is enough, because detection is generic. Add an `IdPattern` only if the site's ticket numbers have a distinctive format.
 
