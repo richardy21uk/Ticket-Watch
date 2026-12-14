@@ -1,0 +1,85 @@
+# Builds TicketWatch.exe from this repository's source on GitHub's servers, runs the tests,
+# and - for a version tag like v3.1.0 - publishes a release with the exe, its SHA-256 checksum
+# and a signed build-provenance attestation (proof the exe was built from this exact commit).
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write        # create the release (tags only)
+      id-token: write        # sign the provenance attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Mono (C# compiler + .NET Framework 4.8 reference assemblies)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mono-devel
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tag matches the version in the code
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          code=$(grep -oP 'AssemblyVersion\("\K[0-9]+\.[0-9]+\.[0-9]+' src/AssemblyInfo.cs)
+          tag=${GITHUB_REF_NAME#v}
+          echo "code=$code tag=$tag"
+          [ "$code" = "$tag" ] || [ "$code" = "$tag.0" ] || [ "$code.0" = "$tag" ] || { echo "::error::Tag $GITHUB_REF_NAME doesn't match AssemblyVersion $code"; exit 1; }
+
+      - name: Tests
+        run: tests/run.sh
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Checksum
+        run: |
+          cd out
+          sha256sum TicketWatch.exe > TicketWatch.exe.sha256
+          cat TicketWatch.exe.sha256
+          echo "### TicketWatch.exe SHA-256" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat TicketWatch.exe.sha256 >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TicketWatch-${{ github.sha }}
+          path: |
+            out/TicketWatch.exe
+            out/TicketWatch.exe.sha256
+
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: out/TicketWatch.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(cut -d' ' -f1 out/TicketWatch.exe.sha256)
+          cat > notes.md <<NOTES
+          Built automatically from commit ${GITHUB_SHA} by [this workflow run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}).
+
+          **SHA-256 of TicketWatch.exe:** \`${sha}\`
+
+          Verify your download (PowerShell): \`(Get-FileHash .\TicketWatch.exe).Hash\` should match the line above (capitals don't matter).
+          Verify where it was built (GitHub CLI): \`gh attestation verify TicketWatch.exe -R ${GITHUB_REPOSITORY}\`
+
+          See [CHANGELOG.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/CHANGELOG.md) for what's new.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" out/TicketWatch.exe out/TicketWatch.exe.sha256 \
+            --title "TicketWatch ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag

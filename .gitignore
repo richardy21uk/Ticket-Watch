@@ -1,0 +1,5 @@
+out/
+private/
+*.private.cs
+tests/js/node_modules/
+tests/js/cfg.json

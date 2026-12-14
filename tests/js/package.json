@@ -1,0 +1,10 @@
+{
+ "name": "ticketwatch-js-tests",
+ "private": true,
+ "scripts": {
+  "test": "node pages.test.js && node picker.test.js && node outline.test.js"
+ },
+ "devDependencies": {
+  "jsdom": "^24.0.0"
+ }
+}

@@ -1,0 +1,968 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Media;
+using System.Net;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+namespace TicketWatch
+{
+    sealed class CheckResult
+    {
+        public enum Kinds { Ok, LoggedOut, Failure }
+        public Kinds Kind;
+        public string Error = "";
+        public PageData Page;
+        public Tickets Tickets;
+
+        public static CheckResult Ok(PageData p, Tickets t) { return new CheckResult { Kind = Kinds.Ok, Page = p, Tickets = t }; }
+        public static CheckResult Out() { return new CheckResult { Kind = Kinds.LoggedOut }; }
+        public static CheckResult Fail(string why) { return new CheckResult { Kind = Kinds.Failure, Error = string.IsNullOrEmpty(why) ? "unknown error" : why }; }
+    }
+
+    sealed class App : ApplicationContext
+    {
+        public static readonly int[] Intervals = { 5, 10, 15, 30, 60 };
+        const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        const int Orange = 0xFFA500, Red = 0xE74C3C, Blue = 0x3498DB, Green = 0x2ECC71, Grey = 0x95A5A6;
+        const string PickedKey = "Status";
+
+        public static readonly string GrabJs = LoadResourceText("TicketWatch.grab.js");
+        public static readonly string PickJs = LoadResourceText("TicketWatch.pick.js");
+        public static readonly string OutlineJs = LoadResourceText("TicketWatch.outline.js");
+
+        public readonly Config Cfg;
+        readonly NotifyIcon tray;
+        readonly ContextMenuStrip menu;
+        readonly Dictionary<string, Icon> icons = new Dictionary<string, Icon>();
+        readonly Timer checkTimer = new Timer();
+        readonly Timer clockTimer = new Timer { Interval = 1000 };
+        readonly Control marshal = new Control();
+
+        public bool Checking;
+        bool unread, exiting, hadSuccess, retryPending, toastShown;
+        int clockTicks;
+        DateTime nextCheck = DateTime.MinValue;
+        BrowserHost keep;
+        Task<BrowserHost> keepStarting;
+        MainWindow main;
+        readonly SoundBox sound = new SoundBox();
+        readonly Notifier notifier;
+        string pendingClickUrl;          // a notification that should open a web page when clicked
+        SettingsWindow settingsWin;
+
+        ToolStripMenuItem miStatus, miTimes, miCheckNow, miWatches, miPause;
+        readonly List<ToolStripItem> extraTopItems = new List<ToolStripItem>();
+
+        public App()
+        {
+            Cfg = Config.Load();
+            Theme.Resolve(Cfg.Theme);
+            notifier = new Notifier(Cfg);
+            ImportHistoryIfNeeded();
+            var h = marshal.Handle;   // window handle used to bring system events onto this thread
+
+            icons["Watching"] = MakeIcon(Color.FromArgb(0, 116, 224), "T");
+            icons["Setup"] = MakeIcon(Color.FromArgb(120, 120, 120), "T");
+            icons["Changed"] = MakeIcon(Color.FromArgb(255, 140, 0), "!");
+            icons["LoggedOut"] = MakeIcon(Color.FromArgb(200, 50, 50), "?");
+            icons["Error"] = MakeIcon(Color.FromArgb(160, 90, 90), "x");
+            icons["Paused"] = MakeIcon(Color.FromArgb(120, 120, 120), "II");
+
+            menu = BuildMenu();
+            tray = new NotifyIcon { ContextMenuStrip = menu, Icon = icons["Setup"], Text = "TicketWatch" };
+            tray.MouseUp += (s, e) =>
+            {
+                if (e.Button != MouseButtons.Left) return;
+                var mi = typeof(NotifyIcon).GetMethod("ShowContextMenu", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (mi != null) mi.Invoke(tray, null);
+            };
+            tray.MouseDoubleClick += (s, e) => { if (e.Button == MouseButtons.Left) OpenMain(null); };
+            tray.BalloonTipClicked += (s, e) =>
+            {
+                if (pendingClickUrl != null) { string u = pendingClickUrl; pendingClickUrl = null; OpenUrl(u); }
+                else OpenMain(FirstAttentionUrl());
+            };
+            tray.Visible = true;
+
+            checkTimer.Tick += (s, e) => { nextCheck = DateTime.Now.AddMinutes(Cfg.IntervalMinutes); StartCheck(); };
+            SetInterval(Cfg.IntervalMinutes, false);
+            clockTimer.Tick += (s, e) => OnClockTick();
+            clockTimer.Start();
+            SystemEvents.PowerModeChanged += OnPowerModeChanged;
+
+            if (GetAutostart()) SetAutostart(true);   // keep the startup entry pointing at this exe
+            Log.Write("TicketWatch " + Version + " started. Watching " + Cfg.Watches.Count + " page(s).");
+            Cfg.Save();   // writes any upgraded settings
+            UpdateTray();
+            EnsureKeepBrowser();
+
+            if (Cfg.Watches.Count > 0) Later(4000, StartCheck);
+            else Later(300, () => OpenMain(null));
+            Later(15000, DailyPostIfDue);
+            Later(30000, CheckForUpdate);
+        }
+
+        public static string Version
+        {
+            get { var v = Assembly.GetExecutingAssembly().GetName().Version; return v.Major + "." + v.Minor; }
+        }
+
+        // ------------------------------------------------------------------ helpers
+
+        static string LoadResourceText(string name)
+        {
+            using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
+            using (var r = new StreamReader(s, Encoding.UTF8)) return r.ReadToEnd();
+        }
+
+        public static void Later(int ms, Action action)
+        {
+            var t = new Timer { Interval = Math.Max(1, ms) };
+            t.Tick += (s, e) =>
+            {
+                t.Stop();
+                t.Dispose();
+                try { action(); } catch (Exception ex) { Log.Write("Error: " + ex.Message); }
+            };
+            t.Start();
+        }
+
+        static Icon MakeIcon(Color color, string glyph)
+        {
+            using (var bmp = new Bitmap(32, 32))
+            {
+                using (var g = Graphics.FromImage(bmp))
+                using (var brush = new SolidBrush(color))
+                using (var font = new Font("Segoe UI", glyph.Length > 1 ? 14f : 17f, FontStyle.Bold, GraphicsUnit.Pixel))
+                using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+                {
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
+                    g.Clear(Color.Transparent);
+                    g.FillEllipse(brush, 1, 1, 30, 30);
+                    g.DrawString(glyph, font, Brushes.White, new RectangleF(0, 1, 32, 32), sf);
+                }
+                IntPtr hIcon = bmp.GetHicon();
+                try { using (var tmp = Icon.FromHandle(hIcon)) return (Icon)tmp.Clone(); }
+                finally { Native.DestroyIcon(hIcon); }
+            }
+        }
+
+        public void Toast(string title, string text, ToolTipIcon kind = ToolTipIcon.Info, string clickUrl = null)
+        {
+            toastShown = true;
+            pendingClickUrl = clickUrl;
+            if (string.IsNullOrEmpty(title)) title = "TicketWatch";
+            if (string.IsNullOrEmpty(text)) text = " ";   // Windows refuses an empty notification text
+            if (title.Length > 63) title = title.Substring(0, 63);
+            if (text.Length > 255) text = text.Substring(0, 252) + "...";
+            tray.ShowBalloonTip(10000, title, text, kind);
+        }
+
+        public static string Ask(string prompt, string title, string current)
+        {
+            return Microsoft.VisualBasic.Interaction.InputBox(prompt, title, current ?? "");
+        }
+
+        public static void OpenUrl(string url)
+        {
+            try { Process.Start(url); } catch (Exception ex) { Log.Write("Couldn't open " + url + ": " + ex.Message); }
+        }
+
+        // ------------------------------------------------------------------ HQ clocks
+
+        static readonly Dictionary<string, string[]> ZoneAbbr = new Dictionary<string, string[]>
+        {
+            { "Pacific Standard Time", new[] { "PST", "PDT" } }, { "Eastern Standard Time", new[] { "EST", "EDT" } },
+            { "Romance Standard Time", new[] { "CET", "CEST" } }, { "GMT Standard Time", new[] { "GMT", "BST" } },
+        };
+        static readonly Dictionary<string, string> IanaFallback = new Dictionary<string, string>
+        {
+            { "Pacific Standard Time", "America/Los_Angeles" }, { "Eastern Standard Time", "America/New_York" },
+            { "Romance Standard Time", "Europe/Paris" }, { "GMT Standard Time", "Europe/London" },
+        };
+
+        static TimeZoneInfo Zone(string id)
+        {
+            try { return TimeZoneInfo.FindSystemTimeZoneById(id); } catch { }
+            string iana;
+            if (IanaFallback.TryGetValue(id, out iana)) try { return TimeZoneInfo.FindSystemTimeZoneById(iana); } catch { }
+            return null;
+        }
+
+        /// <summary>The HQs of the companies being watched (Blizzard when nothing is watched yet), at most 3.</summary>
+        IEnumerable<SiteProfile> ClockSites()
+        {
+            var list = Cfg.Watches.Select(w => w.Profile).Where(p => p.HqZone != null)
+                          .GroupBy(p => p.HqCity).Select(g => g.First()).Take(3).ToList();
+            if (list.Count == 0) list.Add(Sites.Get("blizzard"));
+            return list;
+        }
+
+        string ClockText(SiteProfile p, bool seconds)
+        {
+            var zone = Zone(p.HqZone);
+            if (zone == null) return p.Name.Split(' ')[0] + " HQ time unavailable";
+            DateTime local = DateTime.Now;
+            DateTime there = TimeZoneInfo.ConvertTime(local, TimeZoneInfo.Local, zone);
+            string[] ab;
+            string abbr = ZoneAbbr.TryGetValue(p.HqZone, out ab) ? ab[zone.IsDaylightSavingTime(there) ? 1 : 0] : "";
+            double diff = Math.Round((local - there).TotalHours * 2) / 2;
+            string rel = diff == 0 ? "same as you" : diff > 0 ? Fmt(diff) + "h behind you" : Fmt(-diff) + "h ahead of you";
+            return p.Name.Split(' ')[0] + " HQ (" + p.HqCity + "): " +
+                   there.ToString(seconds ? "ddd HH:mm:ss" : "ddd HH:mm", CultureInfo.InvariantCulture) + " " + abbr + " - " + rel;
+        }
+
+        static string Fmt(double h) { return h.ToString("0.#", CultureInfo.InvariantCulture); }
+
+        public string ClocksText(bool seconds) { return string.Join("     ", ClockSites().Select(p => ClockText(p, seconds)).ToArray()); }
+
+        void OnClockTick()
+        {
+            if (main != null && !main.IsDisposed) main.SetClock(ClocksText(true));
+            if (++clockTicks % 60 == 0) { DailyPostIfDue(); CheckForUpdate(); }
+        }
+
+        // ------------------------------------------------------------------ sleep / wake
+
+        void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
+        {
+            if (e.Mode != PowerModes.Resume) return;
+            try
+            {
+                marshal.BeginInvoke((Action)(() =>
+                {
+                    Log.Write("PC woke from sleep - checking in 1 minute.");
+                    SetInterval(Cfg.IntervalMinutes, false);
+                    Later(60000, StartCheck);
+                }));
+            }
+            catch { }
+        }
+
+        // ------------------------------------------------------------------ the check (all watches, one browser)
+
+        public async void StartCheck()
+        {
+            if (Checking || exiting || Cfg.Paused || Cfg.Watches.Count == 0) return;
+            Checking = true;
+            UpdateTray();
+            var results = new List<KeyValuePair<Watch, CheckResult>>();
+            BrowserHost b = null;
+            try
+            {
+                b = Cfg.KeepBrowser ? await GetKeepBrowserAsync() : await BrowserHost.CreateHiddenAsync();
+                foreach (var w in Cfg.Watches.ToList())
+                {
+                    if (exiting) break;
+                    CheckResult r;
+                    if (!b.IsAlive) r = CheckResult.Fail("the background browser closed");
+                    else
+                    {
+                        try { r = await ReadWatchAsync(b, w); }
+                        catch (Exception ex) { r = CheckResult.Fail(ex.GetBaseException().Message); }
+                    }
+                    results.Add(new KeyValuePair<Watch, CheckResult>(w, r));
+                }
+            }
+            catch (Exception ex)
+            {
+                string why = ex.GetBaseException().Message;
+                foreach (var w in Cfg.Watches.Where(w => results.All(x => x.Key != w)).ToList())
+                    results.Add(new KeyValuePair<Watch, CheckResult>(w, CheckResult.Fail(why)));
+            }
+
+            if (b != null)
+            {
+                bool isKeep = ReferenceEquals(b, keep);
+                bool failed = results.Any(x => x.Value.Kind == CheckResult.Kinds.Failure);
+                if (!isKeep || (failed && !b.IsAlive) || (failed && results.All(x => x.Value.Kind == CheckResult.Kinds.Failure)))
+                {
+                    if (isKeep) { keep = null; keepStarting = null; }
+                    var dead = b;
+                    Later(500, dead.Dispose);
+                }
+            }
+            try { Complete(results); }
+            catch (Exception ex) { Log.Write("Error handling check results: " + ex); Checking = false; UpdateTray(); }
+        }
+
+        static string ConfigFor(Watch w)
+        {
+            return TicketParser.ScriptConfig(w.Mode == "auto" ? w.Profile.IdPattern : null, w.Mode == "picked" ? w.PickPath : null);
+        }
+
+        public static string GrabScript(string configJson) { return GrabJs.Replace("__CFG__", configJson); }
+
+        async Task<CheckResult> ReadWatchAsync(BrowserHost b, Watch w)
+        {
+            b.NavDone = false;
+            Wv2.Navigate(b.Core, w.Url);
+            string js = GrabScript(ConfigFor(w));
+            bool picked = w.Mode == "picked";
+            bool expectIds = !picked && Tickets.FromStatusString(w.LastStatuses).Count > 0;
+            var sw = Stopwatch.StartNew();
+            int stable = 0, polls = 0;
+            string lastSig = null;
+
+            while (sw.Elapsed.TotalSeconds < 90)
+            {
+                await Task.Delay(1500);
+                if (exiting) return CheckResult.Fail("closing");
+                if (!b.IsAlive) return CheckResult.Fail("the background browser closed");
+                if (!b.NavDone) continue;
+
+                PageData p;
+                try { p = PageData.FromScriptResult(await Wv2.ExecuteScriptAsync(b.Core, js)); }
+                catch (Exception ex) { Log.Write(w.Name + ": page read hiccup: " + ex.GetBaseException().Message); continue; }
+                if (p == null) continue;
+
+                if (TicketParser.IsLoginUrl(p.Url) || TicketParser.LooksLoggedOut(p.Text)) return CheckResult.Out();
+
+                Tickets now;
+                bool ready;
+                if (picked)
+                {
+                    now = new Tickets();
+                    if (p.PickFound && p.PickText.Length > 0) now.Set(PickedKey, p.PickText);
+                    ready = now.Count > 0;
+                }
+                else
+                {
+                    now = TicketParser.Parse(p);
+                    if (now.Count == 0) now = TicketParser.ParseText(p.Text, w.Profile.IdPattern);
+                    // a JavaScript page may still be loading: don't mistake "not drawn yet" for "all tickets gone"
+                    ready = !expectIds || now.Count > 0 || TicketParser.LooksEmpty(p.Text);
+                }
+
+                // finished when what we read (and the page size) stays the same for 2 reads in a row
+                string sig = now.ToStatusString() + "|" + (p.Text.Length / 20);
+                if (p.Text.Length > 150 && sig == lastSig) stable++; else stable = 0;
+                lastSig = sig;
+                polls++;
+
+                if (stable >= 2 && ready) return CheckResult.Ok(p, now);
+                if (polls >= 20)
+                {
+                    if (ready && p.Text.Length > 0) return CheckResult.Ok(p, now);
+                    return CheckResult.Fail(picked ? "couldn't find the status you pointed at (the page may have changed - point at it again)"
+                                                   : "the ticket list did not load");
+                }
+            }
+            return CheckResult.Fail("timed out loading the page");
+        }
+
+        async Task<BrowserHost> GetKeepBrowserAsync()
+        {
+            if (keep != null && keep.IsAlive) return keep;
+            if (keepStarting == null || keepStarting.IsFaulted || keepStarting.IsCanceled) keepStarting = BrowserHost.CreateHiddenAsync();
+            try { keep = await keepStarting; }
+            catch { keepStarting = null; throw; }
+            return keep;
+        }
+
+        async void EnsureKeepBrowser()
+        {
+            if (!Cfg.KeepBrowser || exiting) return;
+            try { await GetKeepBrowserAsync(); }
+            catch (Exception ex) { Log.Write("Could not start background browser: " + ex.GetBaseException().Message); }
+        }
+
+        string Prefix(Watch w) { return Cfg.Watches.Count > 1 || w.Mode == "picked" ? w.Name + " - " : ""; }
+
+        void Complete(List<KeyValuePair<Watch, CheckResult>> results)
+        {
+            Checking = false;
+            toastShown = false;
+            var changes = new List<string>();
+            var problems = new List<string>();
+            var started = new List<string>();
+            string nowIso = DateTime.Now.ToString("o", CultureInfo.InvariantCulture);
+            Cfg.LastChecked = nowIso;
+            bool needRetry = false;
+
+            foreach (var x in results)
+            {
+                Watch w = x.Key;
+                CheckResult r = x.Value;
+                w.LastChecked = nowIso;
+                switch (r.Kind)
+                {
+                    case CheckResult.Kinds.Failure:
+                        w.FailCount++;
+                        w.LastError = r.Error;
+                        Log.Write(w.Name + ": check failed: " + r.Error);
+                        if (w.FailCount >= 3)
+                        {
+                            if (w.State != "Error") problems.Add(w.Name + ": can't check right now (" + r.Error + "). Will keep trying.");
+                            w.State = "Error";
+                        }
+                        if (w.FailCount <= 2) needRetry = true;
+                        break;
+
+                    case CheckResult.Kinds.LoggedOut:
+                        w.FailCount = 0;
+                        if (hadSuccess && !Cfg.KeepBrowser)
+                        {
+                            // Logged in earlier in this run but it didn't survive the browser closing:
+                            // keep one browser open in the background from now on.
+                            Cfg.KeepBrowser = true;
+                            Log.Write("A login was lost when the background browser closed - keeping a background browser open from now on.");
+                        }
+                        if (w.State != "LoggedOut")
+                        {
+                            Log.Write(w.Name + ": signed out - waiting for the user to log in again.");
+                            problems.Add(w.Name + ": you've been signed out. Click here, log in, then close the window.");
+                        }
+                        w.State = "LoggedOut";
+                        break;
+
+                    default:
+                        w.FailCount = 0;
+                        hadSuccess = true;
+                        w.State = "Watching";
+                        Compare(w, r, changes, started);
+                        break;
+                }
+            }
+
+            if (needRetry && !retryPending)
+            {
+                retryPending = true;
+                Later(120000, () => { retryPending = false; StartCheck(); });
+            }
+
+            // one notification per check, most important first
+            if (changes.Count > 0)
+            {
+                Log.Write("STATUS CHANGED: " + string.Join("; ", changes.ToArray()));
+                unread = true;
+                Toast("Ticket status changed!", string.Join("\n", changes.Concat(problems).ToArray()) + "\nClick to open.");
+            }
+            else if (problems.Count > 0) Toast("TicketWatch needs attention", string.Join("\n", problems.ToArray()), ToolTipIcon.Warning);
+            else if (started.Count > 0) Toast("TicketWatch is watching", string.Join("\n", started.ToArray()) + "\nChecking every " + Cfg.IntervalMinutes + " minutes.");
+
+            string when = DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
+            if (Cfg.NotifyEveryCheck && !toastShown) Toast("Checked at " + when + " - no change", AllLines());
+
+            if (changes.Count > 0 && Cfg.HornOnChange) PlaySound(Cfg.SoundChange, true);
+            else if (Cfg.NotifyEveryCheck && Cfg.HornOnEveryCheck) PlaySound(Cfg.SoundEvery, true);
+
+            if (changes.Count > 0 && Cfg.DiscordOnChange)
+                Remote("Ticket status changed!", string.Join("\n", changes.Concat(problems).ToArray()), AlertKind.Change, Orange);
+            else if (problems.Count > 0 && Cfg.DiscordOnProblems)
+                Remote("TicketWatch needs attention", string.Join("\n", problems.ToArray()), AlertKind.Problem, Red);
+            else if (Cfg.DiscordEveryCheck)
+                Remote("Checked at " + when, AllLines(), AlertKind.EveryCheck, Blue);
+
+            if (started.Count > 0 && !notifier.AnyConfigured && !Cfg.DiscordTipShown)
+            {
+                Cfg.DiscordTipShown = true;
+                Later(15000, () => Toast("Tip: alerts on your phone",
+                    "TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord."));
+            }
+
+            Cfg.Save();
+            EnsureKeepBrowser();
+            UpdateTray();
+        }
+
+        void Compare(Watch w, CheckResult r, List<string> changes, List<string> started)
+        {
+            Tickets now = r.Tickets;
+            Tickets prev = Tickets.FromStatusString(w.LastStatuses);
+            string old = w.LastStatus ?? "";
+            string status;
+            if (now.Count > 0) status = now.Join(", ");
+            else if (prev.Count > 0) status = "No tickets listed";
+            else status = "No ticket status found";
+
+            var diffs = prev.Count > 0 ? TicketParser.Changes(prev, now) : new List<TicketChange>();
+            var events = new List<HistoryEvent>();
+            DateTime at = DateTime.Now;
+            Func<string, string> key = id => w.Mode == "picked" ? w.Name : id;
+
+            if (old.Length == 0 || (now.Count > 0 && prev.Count == 0))
+            {
+                Log.Write(w.Name + ": watching. " + status);
+                started.Add(w.Name + ": " + status);
+                foreach (var id in now.Ids) events.Add(new HistoryEvent { Time = at, Watch = w.Name, Ticket = key(id), From = null, To = now[id] });
+            }
+            else if (diffs.Count > 0)
+            {
+                changes.AddRange(diffs.Select(d => Prefix(w) + d.Describe()));
+                foreach (var d in diffs) events.Add(new HistoryEvent { Time = at, Watch = w.Name, Ticket = key(d.Key), From = d.From ?? "", To = d.To });
+            }
+            else if (now.Count == 0 && prev.Count == 0 && status != old)
+            {
+                changes.Add(Prefix(w) + old + " -> " + status);
+                events.Add(new HistoryEvent { Time = at, Watch = w.Name, Ticket = w.Name, From = old, To = status });
+            }
+            if (events.Count > 0) History.Append(Paths.HistoryPath, events);
+
+            w.LastStatus = status;
+            w.LastStatuses = now.ToStatusString();
+        }
+
+        /// <summary>Menu: Test > Simulate a status change - the real alert path, nothing saved.</summary>
+        void SimulateChange()
+        {
+            var w = Cfg.Watches.FirstOrDefault();
+            string text;
+            if (w == null) text = "Example ticket: Open -> Answered  (TEST)";
+            else
+            {
+                var t = Tickets.FromStatusString(w.LastStatuses);
+                string id = t.Count > 0 ? t.Ids[0] : "Example ticket";
+                string from = t.Count > 0 ? t[id] : "Open";
+                string to = string.Equals(from, "Answered", StringComparison.OrdinalIgnoreCase) ? "Resolved" : "Answered";
+                text = Prefix(w) + id + ": " + from + " -> " + to + "  (TEST)";
+            }
+            Log.Write("TEST status change: " + text);
+            unread = true;
+            Toast("Ticket status changed! (TEST)", text + "\nThis is only a test - nothing really changed.");
+            if (Cfg.HornOnChange) PlaySound(Cfg.SoundChange, true);
+            if (Cfg.DiscordOnChange)
+                Remote("TEST - Ticket status changed!", text + "\nThis is only a test - nothing really changed.", AlertKind.Change, Orange);
+            UpdateTray();
+        }
+
+        // ------------------------------------------------------------------ text for menus / tooltips
+
+        public List<string> WatchLines(bool withNames)
+        {
+            var lines = new List<string>();
+            foreach (var w in Cfg.Watches)
+            {
+                string pre = withNames ? w.Name + " - " : "";
+                if (w.State == "LoggedOut") { lines.Add(w.Name + ": signed out - open to log in"); continue; }
+                if (w.State == "Error") { lines.Add(w.Name + ": can't reach the page"); continue; }
+                var t = Tickets.FromStatusString(w.LastStatuses);
+                if (t.Count == 0) lines.Add(w.Name + ": " + (string.IsNullOrEmpty(w.LastStatus) ? "not checked yet" : w.LastStatus));
+                else if (w.Mode == "picked") lines.Add(w.Name + ": " + t[t.Ids[0]]);
+                else foreach (var id in t.Ids) lines.Add(pre + id + ": " + t[id]);
+            }
+            return lines;
+        }
+
+        public string AllLines()
+        {
+            if (Cfg.Watches.Count == 0) return "Nothing watched yet.";
+            return string.Join("\n", WatchLines(Cfg.Watches.Count > 1).ToArray());
+        }
+
+        string OnlyUrl() { return Cfg.Watches.Count == 1 ? Cfg.Watches[0].Url : null; }
+
+        string FirstAttentionUrl()
+        {
+            var w = Cfg.Watches.FirstOrDefault(x => x.State == "LoggedOut") ?? Cfg.Watches.FirstOrDefault();
+            return w == null ? null : w.Url;
+        }
+
+        public static string FormatTime(string iso)
+        {
+            if (string.IsNullOrEmpty(iso)) return "never";
+            DateTime d;
+            if (!DateTime.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out d)) return "unknown";
+            if (d.Kind == DateTimeKind.Utc) d = d.ToLocalTime();
+            return d.Date == DateTime.Today ? d.ToString("HH:mm") : d.ToString("ddd HH:mm");
+        }
+
+        public string SummaryText()
+        {
+            if (Cfg.Watches.Count == 0)
+                return "Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.";
+            string s = string.Join("    ", WatchLines(Cfg.Watches.Count > 1).ToArray());
+            if (Cfg.Paused) s = "PAUSED - " + s;
+            return s + "    |    Last checked: " + FormatTime(Cfg.LastChecked) + (Checking ? " (checking now...)" : "");
+        }
+
+        // ------------------------------------------------------------------ fog horn
+
+        bool InQuietHours() { return Cfg.QuietHours && TicketParser.InQuietHours(DateTime.Now.Hour, Cfg.QuietStart, Cfg.QuietEnd); }
+        string QuietLabel() { return Cfg.QuietStart.ToString("00") + ":00-" + Cfg.QuietEnd.ToString("00") + ":00"; }
+
+        /// <summary>Plays an alert sound at the chosen volume (quiet hours mute it, except for tests).</summary>
+        public void PlaySound(string key, bool respectQuietHours)
+        {
+            if (respectQuietHours && InQuietHours())
+            {
+                Log.Write("Alert sound muted (quiet hours " + QuietLabel() + ").");
+                return;
+            }
+            try { sound.Play(key, Cfg.Volume, Cfg.SoundCustomPath); }
+            catch (Exception ex) { Log.Write("Couldn't play the alert sound: " + ex.Message); SystemSounds.Exclamation.Play(); }
+        }
+
+        public void PlaySoundTest(string key, int volume, string customPath)
+        {
+            try { sound.Play(key, volume, customPath); } catch (Exception ex) { Log.Write("Sound test failed: " + ex.Message); }
+        }
+
+        // ------------------------------------------------------------------ phone / Discord alerts
+
+        string Footer() { return ClocksText(false).Replace("     ", "  |  "); }
+
+        async void Remote(string title, string text, AlertKind kind, int color)
+        {
+            if (!notifier.AnyConfigured) return;
+            try { await notifier.Send(title, text, kind, color, OnlyUrl(), Footer()); }
+            catch (Exception ex) { Log.Write("Phone/Discord alert failed: " + ex.Message); }
+        }
+
+        /// <summary>Settings window "Test" buttons: sends with the settings as typed (not yet saved).</summary>
+        public Task<List<string>> TestRemote(Config trial, string only)
+        {
+            Log.Write("Sending a test alert to " + (only ?? new Notifier(trial).ConfiguredNames()) + ".");
+            return new Notifier(trial).Send("TicketWatch test", "Alerts are working.\n" + AllLines(), AlertKind.Test, Green, OnlyUrl(), Footer(), only);
+        }
+
+        async void TestAllRemote()
+        {
+            if (!notifier.AnyConfigured)
+            {
+                MessageBox.Show("No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.", "TicketWatch");
+                return;
+            }
+            var results = await TestRemote(Cfg, null);
+            Toast("Test alert", string.Join("\n", results.ToArray()), results.Any(r => r.Contains("FAILED")) ? ToolTipIcon.Warning : ToolTipIcon.Info);
+        }
+
+        void DailyPostIfDue()
+        {
+            if (!Cfg.DailyPost || !notifier.AnyConfigured || Cfg.Watches.Count == 0) return;
+            string today = DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            if (DateTime.Now.Hour < Cfg.DailyPostHour || Cfg.LastDailyPost == today) return;
+            Cfg.LastDailyPost = today;
+            Cfg.Save();
+            string state = Cfg.Paused ? "Checking is PAUSED." : "Checking every " + Cfg.IntervalMinutes + " minutes.";
+            Remote("TicketWatch is still watching", AllLines() + "\n" + state + "\nLast checked " + FormatTime(Cfg.LastChecked), AlertKind.Daily, Grey);
+            Log.Write("Daily still-watching post sent.");
+            Log.Trim();
+        }
+
+        // ------------------------------------------------------------------ updates / history
+
+        async void CheckForUpdate()
+        {
+            if (!Cfg.UpdateCheck || !Project.HasRepo) return;
+            string today = DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            if (Cfg.LastUpdateCheck == today) return;
+            Cfg.LastUpdateCheck = today;
+            Cfg.Save();
+            var latest = await Updates.LatestAsync();
+            if (latest == null) return;
+            if (Updates.IsNewer(latest.Value.Key, Assembly.GetExecutingAssembly().GetName().Version))
+            {
+                Log.Write("Update available: " + latest.Value.Key);
+                Toast("TicketWatch update available", "Version " + latest.Value.Key.TrimStart('v') + " is out. Click to open the download page.",
+                      ToolTipIcon.Info, latest.Value.Value);
+            }
+        }
+
+        void ImportHistoryIfNeeded()
+        {
+            try
+            {
+                if (File.Exists(Paths.HistoryPath) || !File.Exists(Paths.LogPath)) return;
+                string name = Cfg.Watches.Count > 0 ? Cfg.Watches[0].Name : "My tickets";
+                var ev = History.ImportFromLog(File.ReadAllLines(Paths.LogPath, Encoding.UTF8), name);
+                History.Save(Paths.HistoryPath, ev);
+                if (ev.Count > 0) Log.Write("Ticket history rebuilt from the log (" + ev.Count + " events).");
+            }
+            catch (Exception ex) { Log.Write("Couldn't import history: " + ex.Message); }
+        }
+
+        // ------------------------------------------------------------------ watches
+
+        public void AddWatch(Watch w)
+        {
+            var same = Cfg.Watches.FirstOrDefault(x => x.Url == w.Url && x.Mode == w.Mode && x.PickPath == w.PickPath);
+            if (same != null) Cfg.Watches.Remove(same);
+            Cfg.Watches.Add(w);
+            unread = false;
+            Cfg.Save();
+            Log.Write("Now watching \"" + w.Name + "\" (" + (w.Mode == "picked" ? "pointed-at status" : "auto-detected tickets") + "): " + w.Url);
+            UpdateTray();
+            Later(500, StartCheck);
+        }
+
+        public void RemoveWatch(Watch w)
+        {
+            if (MessageBox.Show("Stop watching \"" + w.Name + "\"?", "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            Cfg.Watches.Remove(w);
+            Cfg.Save();
+            Log.Write("Stopped watching \"" + w.Name + "\".");
+            UpdateTray();
+        }
+
+        public void RenameWatch(Watch w)
+        {
+            string v = Ask("New name for this watched ticket:", "TicketWatch - rename", w.Name).Trim();
+            if (v.Length == 0 || v == w.Name) return;
+            w.Name = v.Replace(";", ",");
+            Cfg.Save();
+            UpdateTray();
+        }
+
+        // ------------------------------------------------------------------ tray + menu
+
+        public void UpdateTray()
+        {
+            string key = Cfg.Paused ? "Paused"
+                       : Cfg.Watches.Count == 0 ? "Setup"
+                       : Cfg.Watches.Any(w => w.State == "LoggedOut") ? "LoggedOut"
+                       : unread ? "Changed"
+                       : Cfg.Watches.Any(w => w.State == "Error") ? "Error" : "Watching";
+            tray.Icon = icons[key];
+            string tip;
+            switch (key)
+            {
+                case "Paused": tip = "TicketWatch - paused"; break;
+                case "Setup": tip = "TicketWatch - nothing watched yet"; break;
+                case "LoggedOut": tip = "TicketWatch - please log in again"; break;
+                case "Changed": tip = "CHANGED\n" + AllLines(); break;
+                default: tip = AllLines(); break;
+            }
+            if (tip.Length > 63) tip = tip.Substring(0, 60) + "...";
+            tray.Text = tip;
+            if (main != null && !main.IsDisposed) main.SetSummary(SummaryText());
+        }
+
+        static ToolStripMenuItem Item(string text, Action onClick = null)
+        {
+            var i = new ToolStripMenuItem(text);
+            if (onClick != null) i.Click += (s, e) =>
+            {
+                try { onClick(); } catch (Exception ex) { Log.Write("Menu error: " + ex.Message); }
+            };
+            return i;
+        }
+
+        ContextMenuStrip BuildMenu()
+        {
+            var m = new ContextMenuStrip();
+            var bold = new Font(m.Font, FontStyle.Bold);
+
+            miStatus = Item("Status"); miStatus.Enabled = false; miStatus.Font = bold;
+            miTimes = Item("Last checked"); miTimes.Enabled = false;
+
+            var open = Item("Open TicketWatch", () => OpenMain(null)); open.Font = bold;
+            miCheckNow = Item("Check now", StartCheck);
+            miWatches = Item("Watched tickets");
+
+            var test = Item("Test");
+            test.DropDownItems.AddRange(new ToolStripItem[]
+            {
+                Item("Simulate a status change", SimulateChange),
+                Item("Send a test alert to phone/Discord", TestAllRemote),
+                Item("Play the alert sound", () => PlaySound(Cfg.SoundChange, false))
+            });
+
+            miPause = Item("Pause checking", () =>
+            {
+                Cfg.Paused = !Cfg.Paused;
+                Cfg.Save();
+                Log.Write(Cfg.Paused ? "Paused." : "Resumed.");
+                if (!Cfg.Paused) Later(500, StartCheck);
+                UpdateTray();
+            });
+
+            m.Items.AddRange(new ToolStripItem[]
+            {
+                miStatus, miTimes, new ToolStripSeparator(),
+                open, miCheckNow, miWatches, new ToolStripSeparator(),
+                Item("Settings...", () => OpenSettings(null)), test, Item("Ticket history", () => OpenSettings("History")),
+                new ToolStripSeparator(),
+                miPause, Item("Restart", Restart), Item("Exit", ExitApp)
+            });
+            m.Opening += (s, e) => { try { RefreshMenu(m); } catch (Exception ex) { Log.Write("Menu error: " + ex.Message); } };
+            return m;
+        }
+
+        void RefreshMenu(ContextMenuStrip m)
+        {
+            foreach (var x in extraTopItems) { m.Items.Remove(x); x.Dispose(); }
+            extraTopItems.Clear();
+
+            var lines = Cfg.Watches.Count == 0 ? new List<string> { "Nothing watched yet - open TicketWatch to add a ticket" }
+                                               : WatchLines(Cfg.Watches.Count > 1);
+            miStatus.Text = lines[0];
+            int at = 1;
+            foreach (var line in lines.Skip(1).Take(9).Concat(lines.Count > 10 ? new[] { "...and " + (lines.Count - 10) + " more" } : new string[0]))
+            {
+                var it = Item(line); it.Enabled = false; it.Font = miStatus.Font;
+                m.Items.Insert(at++, it); extraTopItems.Add(it);
+            }
+            string next = Cfg.Paused ? "paused" : Checking ? "checking now..." : nextCheck > DateTime.MinValue ? nextCheck.ToString("HH:mm") : "-";
+            miTimes.Text = "Last checked " + FormatTime(Cfg.LastChecked) + "  -  next " + next;
+            int clockAt = m.Items.IndexOf(miTimes) + 1;
+            foreach (var p in ClockSites())
+            {
+                var it = Item(ClockText(p, false)); it.Enabled = false;
+                m.Items.Insert(clockAt++, it); extraTopItems.Add(it);
+            }
+
+            miWatches.DropDownItems.Clear();
+            foreach (var w in Cfg.Watches)
+            {
+                var watch = w;
+                var wi = Item(w.Name + (w.Mode == "picked" ? "  (pointed-at status)" : ""));
+                wi.DropDownItems.AddRange(new ToolStripItem[]
+                {
+                    Item("Open in TicketWatch", () => OpenMain(watch.Url)),
+                    Item("Open in my web browser", () => OpenUrl(watch.Url)),
+                    Item("Rename...", () => RenameWatch(watch)),
+                    Item("Stop watching", () => RemoveWatch(watch))
+                });
+                miWatches.DropDownItems.Add(wi);
+            }
+            if (Cfg.Watches.Count > 0) miWatches.DropDownItems.Add(new ToolStripSeparator());
+            miWatches.DropDownItems.Add(Item("Add a ticket to watch...", () => OpenMain(null)));
+            miWatches.Text = "Watched tickets (" + Cfg.Watches.Count + ")";
+
+            miCheckNow.Enabled = Cfg.Watches.Count > 0 && !Checking && !Cfg.Paused;
+            miPause.Checked = Cfg.Paused;
+        }
+
+        public void OpenSettings(string tab)
+        {
+            if (settingsWin != null && !settingsWin.IsDisposed)
+            {
+                settingsWin.ShowTab(tab);
+                if (settingsWin.WindowState == FormWindowState.Minimized) settingsWin.WindowState = FormWindowState.Normal;
+                settingsWin.Activate();
+                return;
+            }
+            settingsWin = new SettingsWindow(this);
+            settingsWin.FormClosed += (s, e) => settingsWin = null;
+            settingsWin.Show();
+            settingsWin.ShowTab(tab);
+        }
+
+        /// <summary>Called by the Settings window after OK (Cfg already holds the new values).</summary>
+        public void ApplySettings(bool autostart)
+        {
+            if (checkTimer.Interval != Cfg.IntervalMinutes * 60000) SetInterval(Cfg.IntervalMinutes, false);
+            if (autostart != GetAutostart()) SetAutostart(autostart);
+            Theme.Resolve(Cfg.Theme);
+            if (main != null && !main.IsDisposed) main.ApplyTheme();
+            Cfg.Save();
+            Log.Write("Settings saved.");
+            EnsureKeepBrowser();
+            UpdateTray();
+        }
+
+        public bool Autostart { get { return GetAutostart(); } }
+
+        public void OpenDataFolder() { Process.Start("explorer.exe", "\"" + Paths.DataDir + "\""); }
+
+        public void OpenLogFile()
+        {
+            if (!File.Exists(Paths.LogPath)) Log.Write("History started.");
+            Process.Start("notepad.exe", "\"" + Paths.LogPath + "\"");
+        }
+
+        void SetInterval(int minutes, bool save)
+        {
+            Cfg.IntervalMinutes = minutes;
+            checkTimer.Stop();
+            checkTimer.Interval = minutes * 60000;
+            checkTimer.Start();
+            nextCheck = DateTime.Now.AddMinutes(minutes);
+            if (save)
+            {
+                Cfg.Save();
+                Log.Write("Check interval set to " + minutes + " minutes.");
+            }
+        }
+
+        // ------------------------------------------------------------------ window
+
+        public void OpenMain(string url)
+        {
+            unread = false;
+            if (main != null && !main.IsDisposed)
+            {
+                main.ShowAndFocus(url);
+                UpdateTray();
+                return;
+            }
+            main = new MainWindow(this, url ?? (Cfg.Watches.Count > 0 ? Cfg.Watches[0].Url : null));
+            main.FormClosed += (s, e) =>
+            {
+                main = null;
+                if (!exiting && Cfg.Watches.Any(w => w.State != "Watching")) Later(1500, StartCheck);
+            };
+            main.SetSummary(SummaryText());
+            main.SetClock(ClocksText(true));
+            main.Show();
+            main.Activate();
+            UpdateTray();
+        }
+
+        // ------------------------------------------------------------------ autostart / restart / exit
+
+        static bool GetAutostart()
+        {
+            using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) return k != null && k.GetValue(Paths.AppName) != null;
+        }
+
+        static void SetAutostart(bool on)
+        {
+            try
+            {
+                using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
+                {
+                    if (on) k.SetValue(Paths.AppName, "\"" + Paths.ExePath + "\"");
+                    else if (k.GetValue(Paths.AppName) != null) k.DeleteValue(Paths.AppName);
+                }
+            }
+            catch (Exception ex) { Log.Write("Could not change Start with Windows: " + ex.Message); }
+        }
+
+        public void LogOut()
+        {
+            if (MessageBox.Show("Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.",
+                                "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            File.WriteAllText(Paths.ResetFlag, "1");
+            Restart();
+        }
+
+        void Restart()
+        {
+            try { Process.Start(Paths.ExePath, "--restarted"); }
+            catch (Exception ex) { Log.Write("Restart failed: " + ex.Message); return; }
+            ExitApp();
+        }
+
+        void ExitApp()
+        {
+            if (exiting) return;
+            exiting = true;
+            checkTimer.Stop();
+            clockTimer.Stop();
+            SystemEvents.PowerModeChanged -= OnPowerModeChanged;
+            Cfg.Save();
+            if (main != null && !main.IsDisposed) main.Close();
+            if (keep != null) keep.Dispose();
+            tray.Visible = false;
+            tray.Dispose();
+            Log.Write("TicketWatch exited.");
+            ExitThread();
+        }
+    }
+}

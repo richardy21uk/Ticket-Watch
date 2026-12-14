@@ -1,0 +1,49 @@
+const { JSDOM } = require('jsdom');
+const fs = require('fs');
+const grabSrc = fs.readFileSync('../../src/grab.js', 'utf8');
+// mirror of C# patterns (kept in sync by the C# test that prints them)
+const cfgBase = JSON.parse(process.env.TW_CFG || fs.readFileSync('cfg.json', 'utf8'));
+const banner = `<div class="alerts"><div>World of Warcraft Missing Pouch of Violet Dust Toy</div><div>Breaking News Weekly Maintenance Schedule</div></div>`;
+const pages = {
+ blizzardTable: [`<body><nav>Support home <a>My tickets</a> <span>New</span></nav>${banner}<h1>My Active Tickets</h1><table><tr><th>Issue</th><th>Product</th><th>Status</th><th>Last Update</th></tr>
+<tr><td><div>Appeal ban or suspension</div><div>EU107708348</div></td><td><img></td><td><span>Opened</span></td><td>1 week ago</td></tr>
+<tr><td><div>Appeal ban or suspension</div><div>EU107665461</div></td><td><img></td><td><span>Resolved</span></td><td>1 week ago</td></tr></table></body>`, "[A-Z]{2}\\d{6,}"],
+ blizzardDivs: [`<body>${banner}<div class="list"><a class="row"><div><p>Appeal ban or suspension</p><small>EU107708348</small></div><div><b>Opened</b></div><div>1 week ago</div></a>
+<a class="row"><div><p>Appeal ban or suspension</p><small>EU107665461</small></div><div><b>Resolved</b></div><div>1 week ago</div></a></div></body>`, "[A-Z]{2}\\d{6,}"],
+ zendesk: [`<body><header><a>Submit a request</a><span>Open</span></header><h1>My requests</h1>
+<select id="request-status-select"><option>Any</option><option>Open</option><option>Awaiting your reply</option><option>Solved</option></select>
+<table class="requests-table"><thead><tr><th>Subject</th><th>Id</th><th>Created</th><th>Last activity</th><th>Status</th></tr></thead><tbody>
+<tr><td><a href="/hc/requests/1234567">Account banned by mistake</a></td><td>#1234567</td><td>3 days ago</td><td>1 day ago</td><td><span class="status-label">Awaiting your reply</span></td></tr>
+<tr><td><a href="/hc/requests/1230000">Refund question</a></td><td>#1230000</td><td>2 weeks ago</td><td>1 week ago</td><td><span class="status-label">Solved</span></td></tr>
+</tbody></table></body>`, null],
+ eaCases: [`<body><h1>My cases</h1><div class="case"><h3>Missing rewards</h3><p>Case number: 253361987</p><p>Status: <span>Waiting for player</span></p><button>Resume</button></div>
+<div class="case"><h3>Account access</h3><p>Case number: 253300011</p><p>Status: <span>New</span></p></div></body>`, null],
+ steamList: [`<body><div class="help_request_row"><div class="help_request_title">Account recovery</div><div class="help_request_id">HT-ABCD-1234-EF56</div><div class="help_request_status">Waiting on Steam Support</div></div>
+<div class="help_request_row"><div class="help_request_title">Refund</div><div class="help_request_id">HT-ZZZZ-9999-AA11</div><div class="help_request_status">Closed</div></div></body>`, null],
+ noIds: [`<body><ul><li><span>Login problem</span> <em>In progress</em></li><li><span>Payment</span> <em>Closed</em></li></ul></body>`, null],
+ zendeskDe: [`<body><header><span>Neu</span></header><h1>Meine Anfragen</h1><select><option>Offen</option><option>Gelöst</option></select>
+<table><tr><th>Betreff</th><th>ID</th><th>Status</th></tr>
+<tr><td>Konto gesperrt</td><td>#7654321</td><td><span>Wartet auf Ihre Antwort</span></td></tr>
+<tr><td>Rückerstattung</td><td>#7654000</td><td><span>Gelöst</span></td></tr></table></body>`, null],
+ casesFr: [`<body><h1>Mes demandes</h1><ul><li><b>Compte suspendu</b> <i>Dossier 253361111</i> <span>En attente de votre réponse</span></li>
+<li><b>Remboursement</b> <i>Dossier 253360000</i> <span>Résolu</span></li></ul></body>`, null],
+ pick: [`<body><div id="ticket"><div><span>Your appeal</span><span class="weird">Under consideration by team</span></div></div></body>`, null, "#ticket > div:nth-of-type(1) > span:nth-of-type(2)"],
+};
+const expected = {
+  blizzardTable: 'EU107708348=Opened; EU107665461=Resolved', blizzardDivs: 'EU107708348=Opened; EU107665461=Resolved',
+  zendesk: '#1234567=Awaiting your reply; #1230000=Solved', eaCases: '253361987=Waiting for player; 253300011=New',
+  steamList: 'HT-ABCD-1234-EF56=Waiting on Steam Support; HT-ZZZZ-9999-AA11=Closed', noIds: 'Login problem=In progress; Payment=Closed', pick: '',
+  zendeskDe: '#7654321=Wartet auf Ihre Antwort; #7654000=Gelöst', casesFr: '253361111=En attente de votre réponse; 253360000=Résolu' };
+let failures = 0;
+for (const [name, [html, idRe, pick]] of Object.entries(pages)) {
+  const dom = new JSDOM(`<html>${html}</html>`, { url: 'https://example.com/tickets', runScripts: 'outside-only' });
+  const cfg = Object.assign({}, cfgBase, { idRe, pick: pick || null });
+  const out = JSON.parse(dom.window.eval(grabSrc.replace('__CFG__', JSON.stringify(cfg))));
+  const s = out.statusRows.map(r => `${r.key}=${r.status}`).join('; ');
+  const i = out.idRows.map(r => r.id).join(',');
+  console.log(name.padEnd(13), '| status rows:', s || '-', '| id rows:', i || '-', out.pick ? '| pick: ' + JSON.stringify(out.pick) : '');
+  if (s !== expected[name]) { failures++; console.log('  FAIL: expected', expected[name]); }
+  if (name === 'pick' && !(out.pick && out.pick.found && out.pick.text === 'Under consideration by team')) { failures++; console.log('  FAIL: pick'); }
+}
+console.log(failures ? failures + ' page test(s) FAILED' : 'all page tests passed');
+process.exit(failures ? 1 : 0);

@@ -1,0 +1,214 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Linq;
+using TicketWatch;
+
+namespace TicketWatch
+{
+    static class Tests
+    {
+        static int failed, passed;
+
+        static void Eq(string name, object expected, object actual)
+        {
+            if (Equals(expected, actual)) { passed++; return; }
+            failed++;
+            Console.WriteLine("FAIL " + name + "\n   expected: " + expected + "\n   actual:   " + actual);
+        }
+
+        static PageRow Row(string key, string status, params string[] cells)
+        {
+            var r = new PageRow { Key = key, Status = status ?? "" };
+            r.Cells.AddRange(cells);
+            return r;
+        }
+
+        static int Main()
+        {
+            // --- status words
+            foreach (var s in new[] { "Open", "Opened", "Awaiting your reply", "Solved", "Resolved", "Closed", "New", "Pending",
+                                      "Waiting for player", "Waiting on Steam Support", "In progress", "On hold", "Need More Info",
+                                      "Answered", "Under review", "Reply needed", "Escalated", "Reopened" })
+                Eq("status word " + s, true, TicketParser.IsStatus(s));
+            foreach (var s in new[] { "Appeal ban or suspension", "1 week ago", "Submit a request", "My tickets", "Open a ticket",
+                                      "Status", "EU107708348", "Newsletter", "Closed captions are available for this video" })
+                Eq("not status " + s, false, TicketParser.IsStatus(s));
+
+            // --- merging status rows + id rows (Blizzard-style)
+            var p = new PageData();
+            p.StatusRows.Add(Row("EU107708348", "Opened"));
+            p.StatusRows.Add(Row("EU107665461", "Resolved"));
+            p.IdRows.Add(Row("EU107708348", null, "Appeal", "EU107708348", "Opened"));
+            p.IdRows.Add(Row("EU107999999", null, "Appeal", "EU107999999", "With Senior GM", "2 days ago"));
+            var t = TicketParser.Parse(p);
+            Eq("merge", "EU107708348=Opened;EU107665461=Resolved;EU107999999=With Senior GM", t.ToStatusString());
+
+            // --- text fallback only for profiles with an id format
+            string text = "My Active Tickets\nIssue\tProduct\tStatus\tLast Update\nAppeal ban or suspension\nEU107708348\t\tOpened\t1 week ago\n";
+            Eq("text fallback blizzard", "EU107708348=Opened", TicketParser.ParseText(text, Sites.Get("blizzard").IdPattern).ToStatusString());
+            Eq("text fallback none", 0, TicketParser.ParseText(text, null).Count);
+
+            // --- saved form survives odd characters
+            var odd = new Tickets();
+            odd.Set("Refund; part=2", "Waiting = soon");
+            Eq("sanitize roundtrip", odd.ToStatusString(), Tickets.FromStatusString(odd.ToStatusString()).ToStatusString());
+            Eq("sanitize count", 1, Tickets.FromStatusString(odd.ToStatusString()).Count);
+
+            // --- diff
+            var d = TicketParser.Diff(Tickets.FromStatusString("A=Open;B=Solved"), Tickets.FromStatusString("A=Awaiting your reply;C=New"));
+            Eq("diff", "A: Open -> Awaiting your reply|New ticket C: New|B is no longer listed (closed or archived?)", string.Join("|", d.ToArray()));
+
+            // --- login pages of the big platforms
+            foreach (var u in new[] { "https://eu.account.battle.net/login/en/", "https://auth.riotgames.com/authorize?client_id=x",
+                                      "https://store.steampowered.com/login/?redir=", "https://www.epicgames.com/id/login?redirectUrl=x",
+                                      "https://signin.ea.com/p/juno/login", "https://signin.rockstargames.com/signin/user-form",
+                                      "https://login.live.com/oauth20_authorize.srf", "https://connect.ubisoft.com/login?appId=x",
+                                      "https://s.activision.com/activision/login" })
+                Eq("login " + u, true, TicketParser.IsLoginUrl(u));
+            foreach (var u in new[] { "https://eu.support.blizzard.com/en/tickets", "https://support-leagueoflegends.riotgames.com/hc/en-us/requests",
+                                      "https://help.steampowered.com/en/wizard/HelpRequests", "https://help.ea.com/en/my-cases/",
+                                      "https://www.epicgames.com/help/en-US/my-support" })
+                Eq("not login " + u, false, TicketParser.IsLoginUrl(u));
+
+            Eq("empty zendesk", true, TicketParser.LooksEmpty("My requests\nNo requests found"));
+            Eq("empty ea", true, TicketParser.LooksEmpty("You currently do not have any cases with us."));
+            Eq("not empty", false, TicketParser.LooksEmpty("My Active Tickets\nEU107708348 Opened"));
+            Eq("logged out text", true, TicketParser.LooksLoggedOut("Please sign in to view your requests"));
+
+            // --- site profiles
+            Eq("site blizzard", "blizzard", Sites.ForUrl("https://eu.support.blizzard.com/en/tickets").Key);
+            Eq("site riot", "riot", Sites.ForUrl("https://support-valorant.riotgames.com/hc/en-us/requests").Key);
+            Eq("site steam", "steam", Sites.ForUrl("https://help.steampowered.com/en/").Key);
+            Eq("site other", "other", Sites.ForUrl("https://help.example.org/tickets").Key);
+            Eq("site not fooled", "other", Sites.ForUrl("https://notblizzard.com.evil.example/").Key);
+
+            // --- quiet hours
+            Eq("quiet 23-8 at 3", true, TicketParser.InQuietHours(3, 23, 8));
+            Eq("quiet 23-8 at 12", false, TicketParser.InQuietHours(12, 23, 8));
+
+            // --- script result decoding
+            string inner = "{\"u\":\"https://x/\",\"t\":\"hi\",\"statusRows\":[{\"key\":\"#123456\",\"status\":\"Solved\",\"cells\":[\"Refund\",\"#123456\",\"Solved\"]}],\"idRows\":[],\"pick\":{\"found\":true,\"text\":\"Under review\"}}";
+            var pd = PageData.FromScriptResult(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(inner));
+            Eq("decode status rows", "#123456=Solved", TicketParser.Parse(pd).ToStatusString());
+            Eq("decode pick", "Under review", pd.PickText);
+            Eq("decode pick found", true, pd.PickFound);
+
+            // --- settings: 2.0 file (single Blizzard ticket) upgrades to one watch, keeps statuses, no false alert
+            Directory.CreateDirectory(Paths.DataDir);
+            File.WriteAllText(Paths.CfgPath, "{\"TicketUrl\":\"https://eu.support.blizzard.com/en/tickets\",\"IntervalMinutes\":15," +
+                "\"LastStatus\":\"EU107708348: Opened, EU107665461: Resolved\",\"LastStatuses\":\"EU107708348=Opened;EU107665461=Resolved\"," +
+                "\"LastChecked\":\"2026-12-14T09:00:00.0000000+00:00\",\"DiscordWebhook\":\"\",\"DiscordSetByUser\":false,\"KeepBrowser\":true,\"QuietStart\":22}",
+                new UTF8Encoding(true));
+            var c = Config.Load();
+            Eq("upgrade watches", 1, c.Watches.Count);
+            Eq("upgrade site", "blizzard", c.Watches[0].Site);
+            Eq("upgrade name", "Blizzard", c.Watches[0].Name);
+            Eq("upgrade statuses", "EU107708348=Opened;EU107665461=Resolved", c.Watches[0].LastStatuses);
+            Eq("upgrade status line", "EU107708348: Opened, EU107665461: Resolved", c.Watches[0].LastStatus);
+            Eq("upgrade keeps settings", 22, c.QuietStart);
+            Eq("upgrade keepbrowser", true, c.KeepBrowser);
+            c.Watches.Add(new Watch { Name = "Steam refund", Site = "steam", Url = "https://help.steampowered.com/en/wizard/HelpRequests", Mode = "picked", PickPath = "body > div:nth-of-type(2)" });
+            c.Save();
+            var c2 = Config.Load();
+            Eq("save/load watches", 2, c2.Watches.Count);
+            Eq("save/load picked", "picked", c2.Watches[1].Mode);
+            Eq("save/load path", "body > div:nth-of-type(2)", c2.Watches[1].PickPath);
+            Eq("old keys cleared", "", c2.TicketUrl);
+            Eq("public build: no webhook", BuildDefaults.DiscordWebhook, c2.DiscordWebhook);
+            File.Delete(Paths.CfgPath);
+            var fresh = Config.Load();
+            Eq("fresh: no watches", 0, fresh.Watches.Count);
+
+            // --- 3.1: status words in other languages
+            foreach (var s in new[] { "Offen", "Gelöst", "Wartet auf Ihre Antwort", "In Bearbeitung", "Geschlossen",
+                                      "Ouvert", "Résolu", "En attente de votre réponse", "Fermé", "En cours",
+                                      "Abierto", "Resuelto", "Esperando tu respuesta", "Cerrado", "Pendiente",
+                                      "Aberto", "Resolvido", "Aguardando sua resposta", "Em andamento",
+                                      "Aperto", "Risolto", "In attesa di risposta", "Chiuso",
+                                      "Otwarte", "Rozwiązane", "Oczekuje na odpowiedź", "W toku",
+                                      "Opgelost", "In behandeling", "Wacht op jouw reactie", "Gesloten" })
+                Eq("status word " + s, true, TicketParser.IsStatus(s));
+            foreach (var s in new[] { "Ticket öffnen", "Mes demandes", "Mis solicitudes", "Meus pedidos", "Le mie richieste", "Moje zgłoszenia", "Mijn verzoeken" })
+                Eq("not status " + s, false, TicketParser.IsStatus(s));
+            Eq("empty de", true, TicketParser.LooksEmpty("Sie haben keine offenen Tickets."));
+            Eq("empty fr", true, TicketParser.LooksEmpty("Vous n'avez aucune demande."));
+
+            // --- 3.1: structured changes
+            var ch = TicketParser.Changes(Tickets.FromStatusString("A=Open;B=Solved"), Tickets.FromStatusString("A=Answered;C=New"));
+            Eq("changes count", 3, ch.Count);
+            Eq("change from/to", "A Open Answered", ch[0].Key + " " + ch[0].From + " " + ch[0].To);
+            Eq("change new", true, ch[1].From == null && ch[1].To == "New");
+            Eq("change gone", true, ch[2].Key == "B" && ch[2].To == null);
+
+            // --- 3.1: history import from older logs + timelines
+            var log = new[]
+            {
+                "2026-12-14 00:13:05  Started watching. Status: EU107708348: Opened, EU107665461: Resolved",
+                "2026-12-14 01:00:00  TEST STATUS CHANGED: EU107708348: Opened -> Answered  (TEST)",
+                "2026-12-14 09:12:00  STATUS CHANGED: EU107708348: Opened -> Answered",
+                "2026-12-15 10:00:00  Steam refund: watching. Status: Waiting on Steam Support",
+                "2026-12-15 12:00:00  STATUS CHANGED: Blizzard - EU107708348: Answered -> Resolved; Steam refund - Status: Waiting on Steam Support -> Closed",
+                "garbage line",
+            };
+            var ev = History.ImportFromLog(log, "Blizzard");
+            Eq("import events", 6, ev.Count);
+            var tl = History.Timelines(ev);
+            Eq("timelines", 3, tl.Count);
+            Eq("timeline picked", true, tl.Any(l => l.StartsWith("Steam refund (Steam refund): Waiting on Steam Support (first seen Tue 15 Dec 10:00) → Closed (Tue 15 Dec 12:00)")));
+            Eq("timeline blizzard", true, tl.Any(l => l.StartsWith("EU107708348 (Blizzard): Opened (first seen Mon 14 Dec 00:13) → Answered (Mon 14 Dec 09:12) → Resolved (Tue 15 Dec 12:00)")));
+            string hp = Path.Combine(Paths.DataDir, "test-history.json");
+            History.Save(hp, ev);
+            History.Append(hp, new[] { new HistoryEvent { Time = DateTime.Now, Watch = "Riot", Ticket = "#1234567", From = null, To = "Open" } });
+            Eq("history save/load", 7, History.Load(hp).Count);
+            File.Delete(hp);
+
+            // --- 3.1: phone services
+            var js = new System.Web.Script.Serialization.JavaScriptSerializer();
+            var dz = js.Deserialize<Dictionary<string, object>>(Payloads.Discord("T", "body", AlertKind.Change, 1, "https://x/", "foot", "123456789012345678"));
+            Eq("discord ping", "<@123456789012345678>", dz["content"]);
+            var dq = js.Deserialize<Dictionary<string, object>>(Payloads.Discord("T", "body", AlertKind.Daily, 1, null, null, "123456789012345678"));
+            Eq("discord quiet no ping", false, dq.ContainsKey("content"));
+            var nz = js.Deserialize<Dictionary<string, object>>(Payloads.Ntfy("my-topic", "T", "body", AlertKind.Change, "https://x/"));
+            Eq("ntfy topic", "my-topic", nz["topic"]); Eq("ntfy urgent", 4, nz["priority"]); Eq("ntfy click", "https://x/", nz["click"]);
+            var tz = js.Deserialize<Dictionary<string, object>>(Payloads.Telegram("-100123", "T", "body", AlertKind.EveryCheck, null));
+            Eq("telegram chat id numeric", -100123, Convert.ToInt32(tz["chat_id"])); Eq("telegram quiet", true, tz["disable_notification"]);
+            var pz = js.Deserialize<Dictionary<string, object>>(Payloads.Pushover("a", "u", "T", "body", AlertKind.Problem, "https://x/"));
+            Eq("pushover priority", 1, pz["priority"]); Eq("pushover url", "https://x/", pz["url"]);
+            Eq("valid webhook", true, Payloads.IsDiscordWebhook("https://discord.com/api/webhooks/123/abc_DEF-9"));
+            Eq("bad webhook", false, Payloads.IsDiscordWebhook("https://discord.com.evil/api/webhooks/1/x"));
+            Eq("ntfy topic ok", true, Payloads.IsNtfyTopic("tw-ab12_x"));
+            Eq("ntfy topic bad", false, Payloads.IsNtfyTopic("has space"));
+            Eq("telegram token", true, Payloads.IsTelegramToken("123456789:AAHf_kexampleexampleexampleexample12"));
+            Eq("pushover key", true, Payloads.IsPushoverKey("uQiRzpo4DXghDmr9QzzfQu27cmVRsG"));
+
+            // --- 3.1: sounds
+            var wav = new byte[48];
+            System.Text.Encoding.ASCII.GetBytes("RIFF").CopyTo(wav, 0); BitConverter.GetBytes(40).CopyTo(wav, 4);
+            System.Text.Encoding.ASCII.GetBytes("WAVEfmt ").CopyTo(wav, 8); BitConverter.GetBytes(16).CopyTo(wav, 16);
+            BitConverter.GetBytes((short)1).CopyTo(wav, 20); BitConverter.GetBytes((short)1).CopyTo(wav, 22);
+            BitConverter.GetBytes(22050).CopyTo(wav, 24); BitConverter.GetBytes(44100).CopyTo(wav, 28);
+            BitConverter.GetBytes((short)2).CopyTo(wav, 32); BitConverter.GetBytes((short)16).CopyTo(wav, 34);
+            System.Text.Encoding.ASCII.GetBytes("data").CopyTo(wav, 36); BitConverter.GetBytes(4).CopyTo(wav, 40);
+            BitConverter.GetBytes((short)20000).CopyTo(wav, 44); BitConverter.GetBytes((short)-20000).CopyTo(wav, 46);
+            var half = Sounds.ScaleWav(wav, 0.5);
+            Eq("volume half +", (short)10000, BitConverter.ToInt16(half, 44));
+            Eq("volume half -", (short)-10000, BitConverter.ToInt16(half, 46));
+            Eq("volume full untouched", (short)20000, BitConverter.ToInt16(Sounds.ScaleWav(wav, 1.0), 44));
+            Eq("original untouched", (short)20000, BitConverter.ToInt16(wav, 44));
+            foreach (var s in Sounds.BuiltIn)
+                using (var st = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("TicketWatch.sounds." + s.Key + ".wav"))
+                    Eq("sound embedded " + s.Key, true, st != null && st.Length > 10000);
+
+            // --- 3.1: updates
+            Eq("newer", true, Updates.IsNewer("v3.2", new Version(3, 1, 0, 0)));
+            Eq("same", false, Updates.IsNewer("v3.1.0", new Version(3, 1, 0, 0)));
+            Eq("older", false, Updates.IsNewer("3.0", new Version(3, 1, 0, 0)));
+            Eq("garbage tag", false, Updates.IsNewer("latest", new Version(3, 1, 0, 0)));
+
+            Console.WriteLine(passed + " passed, " + failed + " failed");
+            return failed == 0 ? 0 : 1;
+        }
+    }
+}

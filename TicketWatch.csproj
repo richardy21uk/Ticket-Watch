@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows build: dotnet build TicketWatch.csproj -c Release   (Linux/macOS: ./build.sh with Mono) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>TicketWatch</AssemblyName>
+    <RootNamespace>TicketWatch</RootNamespace>
+    <ApplicationIcon>src\app.ico</ApplicationIcon>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <EmbeddedResource Include="src\grab.js" LogicalName="TicketWatch.grab.js" />
+    <EmbeddedResource Include="src\pick.js" LogicalName="TicketWatch.pick.js" />
+    <EmbeddedResource Include="src\outline.js" LogicalName="TicketWatch.outline.js" />
+    <EmbeddedResource Include="src\sounds\*.wav" LogicalName="TicketWatch.sounds.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="Microsoft.VisualBasic" />
+  </ItemGroup>
+</Project>
