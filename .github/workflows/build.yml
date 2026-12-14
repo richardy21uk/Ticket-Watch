@@ -21,7 +21,17 @@ jobs:
       id-token: write        # sign the provenance attestation
       attestations: write
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which actions/checkout@v4 can't fetch,
+      # so check out with plain git (it detects the format by itself).
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --no-checkout --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          echo "Checked out $(git rev-parse HEAD) ($(git rev-parse --show-object-format)) for $GITHUB_REF"
 
       - name: Install Mono (C# compiler + .NET Framework 4.8 reference assemblies)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mono-devel
