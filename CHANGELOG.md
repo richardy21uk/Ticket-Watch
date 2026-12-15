@@ -5,7 +5,6 @@
 - **Vary the check time** (Settings > General, on by default): each check comes up to 2 minutes earlier or later than the set interval (at most 20% of it), so checks aren't robotically regular.
 - **Don't check while a full-screen game or app is running** (on by default): scheduled checks wait, then run as soon as you leave full screen. Covers exclusive full screen, borderless full-screen windows and presentation mode. "Check now" always runs straight away. The tray menu shows "Next check: after the full-screen app closes" while waiting.
 - **Lighter checks** (on by default): the background browser skips images, fonts and video, so each check downloads less. Falls back to normal loading if the WebView2 version doesn't support it.
-- `build.cmd private` builds a personal copy with your own built-in Discord details from `private\PrivateDefaults.cs` (git-ignored; a blank template is created the first time). `./build.sh private` now defaults to `./private` too.
 - GitHub build updated to Node.js 24 actions (upload-artifact v6, attest-build-provenance v3).
 
 ## 3.2
