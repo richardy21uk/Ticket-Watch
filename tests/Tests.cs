@@ -365,6 +365,17 @@ namespace TicketWatch
                Tickets.FromStatusString("An error occurred trying to handle that request. Please give=Open"),
                Tickets.FromStatusString("I am having trouble with Big Picture=Open")));
 
+            // --- 3.5.2: a quiet rename moves the ticket's history too
+            string hist2 = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "tw-hist2-" + Guid.NewGuid().ToString("N") + ".json");
+            History.Save(hist2, new List<HistoryEvent> {
+                new HistoryEvent { Time = new DateTime(2026, 12, 15, 1, 32, 0), Watch = "Steam", Ticket = "Steam Support", To = "Open" },
+                new HistoryEvent { Time = new DateTime(2026, 12, 15, 1, 32, 0), Watch = "Other", Ticket = "Steam Support", To = "Open" } });
+            History.RenameTickets(hist2, "Steam", new Dictionary<string, string> { { "Steam Support", "I am having trouble with Big Picture" } });
+            var h2 = History.Load(hist2);
+            Eq("history follows the rename", "I am having trouble with Big Picture", h2[0].Ticket);
+            Eq("other watches untouched", "Steam Support", h2[1].Ticket);
+            System.IO.File.Delete(hist2);
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

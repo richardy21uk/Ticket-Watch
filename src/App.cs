@@ -605,6 +605,10 @@ namespace TicketWatch
                 if (w.Mode != "picked" && TicketParser.LooksRenamed(prev, now))
                 {
                     Log.Write(w.Name + ": ticket names updated (" + string.Join(", ", prev.Ids.ToArray()) + " -> " + string.Join(", ", now.Ids.ToArray()) + ").");
+                    var renames = new Dictionary<string, string>();
+                    for (int i = 0; i < prev.Count; i++) renames[prev.Ids[i]] = now.Ids[i];
+                    try { History.RenameTickets(Paths.HistoryPath, w.Name, renames); }
+                    catch (Exception ex) { Log.Write("Couldn't rename tickets in the history: " + ex.Message); }
                     prev = now;
                     prevActivity = new Dictionary<string, string>();
                     prevRecent = new Dictionary<string, DateTime>();

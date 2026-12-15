@@ -77,6 +77,20 @@ namespace TicketWatch
             if (any) Save(path, ev);
         }
 
+        /// <summary>When a watch's tickets are renamed (old name -> new name), moves their history to the new names.</summary>
+        public static void RenameTickets(string path, string watch, IDictionary<string, string> renames)
+        {
+            if (!File.Exists(path) || renames == null || renames.Count == 0) return;
+            var ev = Load(path);
+            bool any = false;
+            foreach (var e in ev)
+            {
+                string to;
+                if (e.Watch == watch && e.Ticket != null && renames.TryGetValue(e.Ticket, out to)) { e.Ticket = to; any = true; }
+            }
+            if (any) Save(path, ev);
+        }
+
         public static void Append(string path, IEnumerable<HistoryEvent> add)
         {
             var list = Load(path);
