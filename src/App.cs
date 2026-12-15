@@ -52,7 +52,9 @@ namespace TicketWatch
         readonly Control marshal = new Control();
 
         public bool Checking;
-        bool unread, exiting, hadSuccess, retryPending, toastShown;
+        bool unread, exiting, hadSuccess, retryPending, toastShown, waitingForFullScreen;
+        readonly Random rng = new Random();
+        readonly Timer fullScreenTimer = new Timer { Interval = 30000 };
         int clockTicks;
         DateTime nextCheck = DateTime.MinValue;
         BrowserHost keep;
@@ -97,7 +99,20 @@ namespace TicketWatch
             };
             tray.Visible = true;
 
-            checkTimer.Tick += (s, e) => { nextCheck = DateTime.Now.AddMinutes(Cfg.IntervalMinutes); StartCheck(); };
+            checkTimer.Tick += (s, e) =>
+            {
+                checkTimer.Interval = Schedule.NextIntervalMs(Cfg.IntervalMinutes, Cfg.RandomiseChecks, rng);   // vary the next one
+                nextCheck = DateTime.Now.AddMilliseconds(checkTimer.Interval);
+                StartCheck();
+            };
+            fullScreenTimer.Tick += (s, e) =>
+            {
+                if (Cfg.SkipFullScreen && FullScreen.Active()) return;
+                fullScreenTimer.Stop();
+                waitingForFullScreen = false;
+                Log.Write("Full-screen app closed - checking now.");
+                Later(5000, StartCheck);
+            };
             SetInterval(Cfg.IntervalMinutes, false);
             clockTimer.Tick += (s, e) => OnClockTick();
             clockTimer.Start();
@@ -264,16 +279,32 @@ namespace TicketWatch
 
         // ------------------------------------------------------------------ the check (all watches, one browser)
 
-        public async void StartCheck()
+        /// <summary>A scheduled check: waits while a full-screen game/app runs (if that setting is on).</summary>
+        public void StartCheck() { RunCheck(false); }
+
+        /// <summary>"Check now" from the menu or window: always runs straight away.</summary>
+        public void CheckNow() { RunCheck(true); }
+
+        void WaitForFullScreenToEnd()
+        {
+            if (waitingForFullScreen) return;
+            waitingForFullScreen = true;
+            Log.Write("Check postponed: a full-screen game or app is running. Checking as soon as it closes.");
+            fullScreenTimer.Start();
+            UpdateTray();
+        }
+
+        async void RunCheck(bool manual)
         {
             if (Checking || exiting || Cfg.Paused || Cfg.Watches.Count == 0) return;
+            if (!manual && Cfg.SkipFullScreen && FullScreen.Active()) { WaitForFullScreenToEnd(); return; }
             Checking = true;
             UpdateTray();
             var results = new List<KeyValuePair<Watch, CheckResult>>();
             BrowserHost b = null;
             try
             {
-                b = Cfg.KeepBrowser ? await GetKeepBrowserAsync() : await BrowserHost.CreateHiddenAsync();
+                b = Cfg.KeepBrowser ? await GetKeepBrowserAsync() : await BrowserHost.CreateHiddenAsync(Cfg.LightChecks);
                 foreach (var w in Cfg.Watches.ToList())
                 {
                     if (exiting) break;
@@ -377,7 +408,7 @@ namespace TicketWatch
         async Task<BrowserHost> GetKeepBrowserAsync()
         {
             if (keep != null && keep.IsAlive) return keep;
-            if (keepStarting == null || keepStarting.IsFaulted || keepStarting.IsCanceled) keepStarting = BrowserHost.CreateHiddenAsync();
+            if (keepStarting == null || keepStarting.IsFaulted || keepStarting.IsCanceled) keepStarting = BrowserHost.CreateHiddenAsync(Cfg.LightChecks);
             try { keep = await keepStarting; }
             catch { keepStarting = null; throw; }
             return keep;
@@ -770,7 +801,7 @@ namespace TicketWatch
             miTimes = Item("Last checked"); miTimes.Enabled = false;
 
             var open = Item("Open TicketWatch", () => OpenMain(null)); open.Font = bold;
-            miCheckNow = Item("Check now", StartCheck);
+            miCheckNow = Item("Check now", CheckNow);
             miWatches = Item("Watched tickets");
 
             var test = Item("Test");
@@ -816,7 +847,9 @@ namespace TicketWatch
                 var it = Item(line); it.Enabled = false; it.Font = miStatus.Font;
                 m.Items.Insert(at++, it); extraTopItems.Add(it);
             }
-            string next = Cfg.Paused ? "paused" : Checking ? "checking now..." : nextCheck > DateTime.MinValue ? nextCheck.ToString("HH:mm") : "-";
+            string next = Cfg.Paused ? "paused" : Checking ? "checking now..." :
+                          waitingForFullScreen ? "after the full-screen app closes" :
+                          nextCheck > DateTime.MinValue ? nextCheck.ToString("HH:mm") : "-";
             miTimes.Text = "Last checked " + FormatTime(Cfg.LastChecked) + "  -  next " + next;
             int clockAt = m.Items.IndexOf(miTimes) + 1;
             foreach (var x in ClockSites(false))
@@ -865,7 +898,8 @@ namespace TicketWatch
         /// <summary>Called by the Settings window after OK (Cfg already holds the new values).</summary>
         public void ApplySettings(bool autostart)
         {
-            if (checkTimer.Interval != Cfg.IntervalMinutes * 60000) SetInterval(Cfg.IntervalMinutes, false);
+            SetInterval(Cfg.IntervalMinutes, false);   // restart the countdown with the new interval / variation setting
+            if (!Cfg.SkipFullScreen && waitingForFullScreen) { fullScreenTimer.Stop(); waitingForFullScreen = false; Later(1000, StartCheck); }
             if (autostart != GetAutostart()) SetAutostart(autostart);
             Theme.Resolve(Cfg.Theme);
             if (main != null && !main.IsDisposed) main.ApplyTheme();
@@ -889,9 +923,9 @@ namespace TicketWatch
         {
             Cfg.IntervalMinutes = minutes;
             checkTimer.Stop();
-            checkTimer.Interval = minutes * 60000;
+            checkTimer.Interval = Schedule.NextIntervalMs(minutes, Cfg.RandomiseChecks, rng);
             checkTimer.Start();
-            nextCheck = DateTime.Now.AddMinutes(minutes);
+            nextCheck = DateTime.Now.AddMilliseconds(checkTimer.Interval);
             if (save)
             {
                 Cfg.Save();
@@ -964,6 +998,7 @@ namespace TicketWatch
             exiting = true;
             checkTimer.Stop();
             clockTimer.Stop();
+            fullScreenTimer.Stop();
             SystemEvents.PowerModeChanged -= OnPowerModeChanged;
             Cfg.Save();
             if (main != null && !main.IsDisposed) main.Close();

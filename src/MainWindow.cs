@@ -50,7 +50,7 @@ namespace TicketWatch
             pickBtn = MakeButton("Point at status", PointAtStatus);
             actions.Controls.Add(watchBtn);
             actions.Controls.Add(pickBtn);
-            actions.Controls.Add(MakeButton("Check now", app.StartCheck));
+            actions.Controls.Add(MakeButton("Check now", app.CheckNow));
             actions.Controls.Add(MakeButton("Settings", () => app.OpenSettings(null)));
             var texts = new Panel { Dock = DockStyle.Fill, Tag = "panel" };
             summary = new Label { Dock = DockStyle.Top, Height = 24, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Font = new Font("Segoe UI", 9.75f, FontStyle.Bold) };

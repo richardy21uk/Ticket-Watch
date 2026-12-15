@@ -1,11 +1,11 @@
 #!/bin/sh
 # Builds TicketWatch.exe with Mono's C# compiler against the .NET Framework 4.8 reference assemblies.
 # Usage: ./build.sh            -> out/TicketWatch.exe (public build)
-#        ./build.sh private DIR -> also compiles DIR/*.cs with PRIVATE_BUILD (for a personal copy with built-in defaults)
+#        ./build.sh private [DIR] -> personal build: also compiles DIR/*.cs (default ./private, git-ignored) with PRIVATE_BUILD
 set -e
 A=/usr/lib/mono/4.8-api
 EXTRA=""; DEF=""; OUT=out/TicketWatch.exe
-if [ "$1" = "private" ]; then DEF="-define:PRIVATE_BUILD"; EXTRA="$2/*.cs"; OUT=out/private/TicketWatch.exe; fi
+if [ "$1" = "private" ]; then DEF="-define:PRIVATE_BUILD"; EXTRA="${2:-private}/*.cs"; OUT=out/private/TicketWatch.exe; fi
 mkdir -p "$(dirname "$OUT")"
 SOUNDS=""
 for f in src/sounds/*.wav; do n=$(basename "$f"); SOUNDS="$SOUNDS -resource:$f,TicketWatch.sounds.$n"; done

@@ -145,6 +145,9 @@ namespace TicketWatch
         public string LastUpdateCheck = "";
 
         public bool KeepBrowser = false;
+        public bool RandomiseChecks = true;        // vary each interval by up to +/-2 minutes
+        public bool SkipFullScreen = true;         // postpone scheduled checks while a full-screen app runs
+        public bool LightChecks = true;            // hidden browser skips images, fonts and video
         public string LastStatus = "";         // pre-3.0
         public string LastStatuses = "";       // pre-3.0
         public string LastChecked = "";        // most recent check of anything
@@ -378,6 +381,27 @@ namespace TicketWatch
             core.GetType().GetMethod("Navigate", new[] { typeof(string) }).Invoke(core, new object[] { url });
         }
 
+        /// <summary>Lighter checks: the hidden browser doesn't download images, fonts or video
+        /// (ticket statuses are text). Falls back silently to normal loading if this SDK lacks the API.</summary>
+        public static void BlockHeavyContent(object core)
+        {
+            try
+            {
+                var coreType = core.GetType();
+                var ctxType = coreType.Assembly.GetType("Microsoft.Web.WebView2.Core.CoreWebView2WebResourceContext", true);
+                var add = coreType.GetMethods().First(m => m.Name == "AddWebResourceRequestedFilter" && m.GetParameters().Length == 2);
+                foreach (var name in new[] { "Image", "Font", "Media" }) add.Invoke(core, new object[] { "*", Enum.Parse(ctxType, name) });
+                object env = coreType.GetProperty("Environment").GetValue(core, null);
+                var create = env.GetType().GetMethod("CreateWebResourceResponse");
+                Subscribe(core, "WebResourceRequested", (s, e) =>
+                {
+                    object resp = create.Invoke(env, new object[] { null, 403, "Blocked by TicketWatch (lighter checks)", "" });
+                    e.GetType().GetProperty("Response").SetValue(e, resp, null);
+                });
+            }
+            catch (Exception ex) { Log.Write("Lighter checks unavailable, loading pages normally: " + ex.GetBaseException().Message); }
+        }
+
         public static void NavigateToString(object core, string html)
         {
             core.GetType().GetMethod("NavigateToString", new[] { typeof(string) }).Invoke(core, new object[] { html });
@@ -442,7 +466,7 @@ namespace TicketWatch
         public volatile bool NavDone;
         bool disposed;
 
-        public static async Task<BrowserHost> CreateHiddenAsync()
+        public static async Task<BrowserHost> CreateHiddenAsync(bool light)
         {
             var h = new BrowserHost();
             var f = new QuietForm
@@ -465,6 +489,7 @@ namespace TicketWatch
                 await Wv2.InitAsync(h.View);
                 h.Core = Wv2.Core(h.View);
                 Wv2.TrySet(h.Core, "IsMuted", true);
+                if (light) Wv2.BlockHeavyContent(h.Core);
                 Wv2.Subscribe(h.Core, "NavigationCompleted", (s, e) => h.NavDone = true);
                 return h;
             }

@@ -18,7 +18,7 @@ namespace TicketWatch
         ListView tickets;
         // General
         ComboBox interval, theme;
-        CheckBox autostart, paused, updates, keepBrowser;
+        CheckBox autostart, paused, updates, keepBrowser, randomise, skipFullScreen, lightChecks;
         // Alerts
         CheckBox everyCheckToast, soundOnChange, soundOnEvery, quiet;
         ComboBox soundChange, soundEvery;
@@ -228,6 +228,12 @@ namespace TicketWatch
             Heading(g, "Checking");
             interval = Combo(App.Intervals.Select(n => new Choice { Key = n.ToString(), Text = n + " minutes" }), c.IntervalMinutes.ToString());
             Row(g, "Check every", interval);
+            randomise = Check("Vary the check time slightly (up to 2 minutes either way), so checks aren't robotically regular", c.RandomiseChecks);
+            Row(g, null, randomise);
+            skipFullScreen = Check("Don't check while a full-screen game or app is running - check as soon as it closes", c.SkipFullScreen);
+            Row(g, null, skipFullScreen);
+            lightChecks = Check("Lighter checks - the background browser doesn't load images, fonts or video", c.LightChecks);
+            Row(g, null, lightChecks);
             paused = Check("Pause checking", c.Paused);
             Row(g, null, paused);
             autostart = Check("Start TicketWatch when I log in to Windows", app.Autostart);
@@ -464,6 +470,9 @@ namespace TicketWatch
             c.IntervalMinutes = int.Parse(Key(interval));
             c.Paused = paused.Checked;
             c.KeepBrowser = keepBrowser.Checked;
+            c.RandomiseChecks = randomise.Checked;
+            c.SkipFullScreen = skipFullScreen.Checked;
+            c.LightChecks = lightChecks.Checked;
             c.Theme = Key(theme);
             c.UpdateCheck = updates.Checked && Project.HasRepo;
             c.HornOnChange = soundOnChange.Checked;

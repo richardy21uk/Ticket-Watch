@@ -222,6 +222,28 @@ namespace TicketWatch
             Eq("no hint uses PC time zone", off >= -1.5 && off <= 5 ? "Cork, Ireland" : "Austin, TX", city("https://support.blizzard.com/"));
             Eq("every site has a centre", true, Sites.All.Where(s => s.Key != "other").All(s => s.Centres.Length > 0));
 
+            // --- 3.3: varied check timing and full-screen detection
+            var rnd = new Random(7);
+            Eq("no variation = exact", 900000, Schedule.NextIntervalMs(15, false, rnd));
+            int lo = int.MaxValue, hi = 0;
+            for (int i = 0; i < 5000; i++) { int v = Schedule.NextIntervalMs(15, true, rnd); lo = Math.Min(lo, v); hi = Math.Max(hi, v); }
+            Eq("15 min varies within 13-17", true, lo >= 780000 && hi <= 1020000);
+            Eq("15 min really varies", true, hi - lo > 200000);
+            int lo5 = int.MaxValue, hi5 = 0;
+            for (int i = 0; i < 5000; i++) { int v = Schedule.NextIntervalMs(5, true, rnd); lo5 = Math.Min(lo5, v); hi5 = Math.Max(hi5, v); }
+            Eq("5 min varies within 4-6", true, lo5 >= 240000 && hi5 <= 360000);
+            Eq("1 min never under 48s", true, Enumerable.Range(0, 2000).All(i => Schedule.NextIntervalMs(1, true, rnd) >= 48000));
+            Eq("0 min treated as 1", 60000, Schedule.NextIntervalMs(0, false, rnd));
+            Eq("exact full screen", true, Schedule.CoversMonitor(0, 0, 2560, 1440, 0, 0, 2560, 1440));
+            Eq("full screen 2nd monitor", true, Schedule.CoversMonitor(2560, 0, 4480, 1080, 2560, 0, 4480, 1080));
+            Eq("borderless overhang", true, Schedule.CoversMonitor(-8, -8, 2568, 1448, 0, 0, 2560, 1440));
+            Eq("maximised window (taskbar visible)", false, Schedule.CoversMonitor(0, 0, 2560, 1392, 0, 0, 2560, 1440));
+            Eq("small window", false, Schedule.CoversMonitor(100, 100, 900, 700, 0, 0, 2560, 1440));
+            var cfg33 = new Config();
+            Eq("new settings on by default", true, cfg33.RandomiseChecks && cfg33.SkipFullScreen && cfg33.LightChecks);
+            var old = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Config>("{\"IntervalMinutes\":15}");
+            Eq("3.2 settings file gets new defaults", true, old.RandomiseChecks && old.SkipFullScreen && old.LightChecks);
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

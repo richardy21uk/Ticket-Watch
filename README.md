@@ -32,7 +32,8 @@ You can watch several pages at once, e.g. a Blizzard appeal and a Steam refund.
 - **Ticket history**: each ticket's status timeline, e.g. *Opened (first seen 3 Dec) → Answered (14 Dec 09:12)*
 - **Settings window** (Tickets, General, Alerts, Phone & Discord, History) and **dark mode**
 - Detects when a site signs you out and asks you to log in again
-- Checks off-screen without taking focus, so a full-screen game isn't interrupted
+- Checks off-screen without taking focus, and by default **waits while a full-screen game is running**, then checks as soon as you leave it
+- Light on the PC: the background browser skips images, fonts and video, and the check time varies slightly (up to 2 minutes) so it isn't robotically regular. All three are on by default and can be turned off in Settings
 - Checks 1 minute after the PC wakes from sleep, and retries a failed check after 2 minutes
 - Clock(s) showing the local time where each company's support team works, matched to your region (e.g. Blizzard EU tickets: Cork, Ireland; US: Austin, Texas), or its HQ where no support centre is known
 - **Report a detection problem**: makes a privacy-safe outline of a page for a GitHub issue. You see it before anything is shared.
@@ -90,6 +91,8 @@ tests/run.sh          # C# unit tests + page-reader tests (needs Node for the js
 ```
 
 **Windows, nothing to install:** double-click `build.cmd`. It uses the C# compiler that ships with the .NET Framework in Windows 10/11 and writes `out\TicketWatch.exe`.
+
+**Your own personal copy:** run `build.cmd private` once. It creates `private\PrivateDefaults.cs`; fill in your Discord webhook and user ID, run `build.cmd private` again, and you get `out\private\TicketWatch.exe` with them built in. The `private` folder is in `.gitignore`, so it never goes to GitHub. Don't share that exe publicly.
 
 **Windows with the .NET SDK or Visual Studio:**
 ```sh
