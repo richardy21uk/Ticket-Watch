@@ -4,6 +4,12 @@
 
 Built for the tickets that matter: ban and suspension appeals, hacked-account recovery, missing purchases.
 
+![TicketWatch window showing a Steam support ticket with status Open](docs/screenshots/main-window.png)
+
+| Tray menu | Notification |
+|---|---|
+| ![TicketWatch tray menu with last and next check times and the support centre's local time](docs/screenshots/tray-menu.png) | ![Windows notification: TicketWatch is watching, Steam Support: Open](docs/screenshots/notification.png) |
+
 ## Works with
 
 Built-in starting pages for:
