@@ -172,6 +172,7 @@ namespace TicketWatch
 
         public static string Open(string url) { return Scheme + "://open?url=" + Uri.EscapeDataString(url ?? ""); }
         public const string Update = Scheme + "://update";
+        public static string Remove(string url) { return Scheme + "://remove?url=" + Uri.EscapeDataString(url ?? ""); }
         public static string Settings(string page) { return Scheme + "://settings?page=" + Uri.EscapeDataString(page ?? ""); }
 
         /// <summary>"ticketwatch://open?url=..." -> ("open", value). Null if it isn't one of ours.</summary>
@@ -189,7 +190,7 @@ namespace TicketWatch
                 value = eq >= 0 ? Uri.UnescapeDataString(query.Substring(eq + 1)) : "";
             }
             action = action.ToLowerInvariant();
-            if (action != "open" && action != "update" && action != "settings") return null;
+            if (action != "open" && action != "update" && action != "settings" && action != "remove") return null;
             return new KeyValuePair<string, string>(action, value);
         }
 

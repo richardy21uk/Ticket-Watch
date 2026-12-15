@@ -255,6 +255,28 @@ namespace TicketWatch
         static readonly Regex Digit = new Regex(@"\d");
         static readonly Regex Ago = new Regex(@"\bago\b", RegexOptions.IgnoreCase);
 
+        static readonly Regex ClosedRe = new Regex("^(?:" +
+            @"solved|resolved|closed|completed|cancell?ed|archived|" +
+            @"gelöst|geschlossen|abgeschlossen|" +
+            @"résolue?|fermée?|clôturée?|" +
+            @"resuelt[oa]|cerrad[oa]|solucionad[oa]|" +
+            @"resolvid[oa]|fechad[oa]|encerrad[oa]|" +
+            @"risolt[oa]|chius[oa]|" +
+            @"rozwiązan[ey]|zamknięt[ey]|" +
+            @"opgelost|gesloten" + ")$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>A finished ticket: Closed, Resolved, Solved... (in the 8 languages TicketWatch reads).</summary>
+        public static bool IsClosed(string status)
+        {
+            return ClosedRe.IsMatch((status ?? "").Trim());
+        }
+
+        /// <summary>Every ticket on the page is finished (and there is at least one).</summary>
+        public static bool AllClosed(Tickets t)
+        {
+            return t != null && t.Count > 0 && t.Ids.All(id => IsClosed(t[id]));
+        }
+
         public static bool IsStatus(string s)
         {
             s = (s ?? "").Trim();

@@ -476,7 +476,7 @@ namespace TicketWatch
             var problems = new List<string>();
             var started = new List<string>();
             var recovered = new List<string>();
-            Watch changedWatch = null;
+            Watch changedWatch = null, closedWatch = null;
             string nowIso = DateTime.Now.ToString("o", CultureInfo.InvariantCulture);
             Cfg.LastChecked = nowIso;
             bool needRetry = false;
@@ -524,8 +524,15 @@ namespace TicketWatch
                         else if (w.State == "Error") recovered.Add(w.Name + ": checking works again.");
                         w.State = "Watching";
                         int before = changes.Count;
+                        bool wasClosed = w.AllClosed;
                         Compare(w, r, changes, started);
                         if (changedWatch == null && changes.Count > before) changedWatch = w;
+                        if (!w.AllClosed && w.KeepWhenClosed == "1") w.KeepWhenClosed = "";   // reopened: ask again next time it closes
+                        if (!wasClosed && w.OfferRemove && changes.Count > before)
+                        {
+                            closedWatch = w;
+                            Log.Write(w.Name + ": all its tickets are closed - offering to stop watching it.");
+                        }
                         break;
                 }
             }
@@ -542,11 +549,17 @@ namespace TicketWatch
                 Log.Write("STATUS CHANGED: " + string.Join("; ", changes.ToArray()));
                 unread = true;
                 testUnread = false;
-                var cw = changedWatch ?? Cfg.Watches.FirstOrDefault();
+                var cw = closedWatch ?? changedWatch ?? Cfg.Watches.FirstOrDefault();
                 var spec = new ToastSpec { Launch = LinkHandler.Open(cw == null ? null : cw.Url) };
                 if (cw != null) spec.Button("Open ticket", LinkHandler.Open(cw.Url)).Button("Open in browser", cw.Url);
+                string closedNote = "";
+                if (closedWatch != null)
+                {
+                    spec.Button("Stop watching", LinkHandler.Remove(closedWatch.Url));
+                    closedNote = "\nIt's closed - you can stop watching it from the tray menu.";
+                }
                 Toast(changes.All(c => c.Contains("new reply or update")) ? "New reply or update on your ticket" : "Ticket status changed!",
-                      string.Join("\n", changes.Concat(problems).ToArray()) + "\nClick to open.", ToolTipIcon.Info, null, null, spec);
+                      string.Join("\n", changes.Concat(problems).ToArray()) + closedNote + "\nClick to open.", ToolTipIcon.Info, null, null, spec);
             }
             else if (problems.Count > 0)
             {
@@ -888,7 +901,7 @@ namespace TicketWatch
 
         public void RemoveWatch(Watch w)
         {
-            if (MessageBox.Show("Stop watching \"" + w.Name + "\"?", "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (MessageBox.Show("Stop watching \"" + w.Name + "\"?\n\nIts ticket history is kept.", "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             Cfg.Watches.Remove(w);
             if (Cfg.Watches.Count == 0) unread = testUnread = false;
             Cfg.Save();
@@ -1016,6 +1029,20 @@ namespace TicketWatch
                 m.Items.Insert(clockAt++, it); extraTopItems.Add(it);
             }
 
+            // closed tickets: offer to stop watching (never automatic)
+            int offerAt = m.Items.IndexOf(miTimes);
+            foreach (var cw in Cfg.Watches.Where(x => x.OfferRemove).ToList())
+            {
+                var watch = cw;
+                var offer = Item(watch.Name + " is closed - stop watching?");
+                offer.Font = new Font(miStatus.Font, FontStyle.Bold);
+                offer.DropDownItems.AddRange(new ToolStripItem[] {
+                    Item("Stop watching \"" + watch.Name + "\"", () => RemoveWatch(watch)),
+                    Item("Keep watching (don't ask again)", () => { watch.KeepWhenClosed = "1"; Cfg.Save(); Log.Write("Keeping \"" + watch.Name + "\" after it closed."); }),
+                    Item("Open it", () => OpenMain(watch.Url)) });
+                m.Items.Insert(offerAt++, offer); extraTopItems.Add(offer);
+            }
+
             miWatches.DropDownItems.Clear();
             foreach (var w in Cfg.Watches)
             {
@@ -1092,6 +1119,10 @@ namespace TicketWatch
                     break;
                 case "update":
                     if (availableUpdate != null) InstallUpdate(true); else CheckForUpdateNow(null);
+                    break;
+                case "remove":
+                    var rw = Cfg.Watches.FirstOrDefault(w => w.Url == p.Value.Value);
+                    if (rw != null) RemoveWatch(rw);
                     break;
                 case "settings":
                     var pages = new[] { "Tickets", "Checking", "Alerts", "Phone & Discord", "Install & app", "History" };

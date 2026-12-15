@@ -77,6 +77,16 @@ namespace TicketWatch
         public string LastChecked = "";
         public string LastActivity = "";    // "key=details;..." - other row details, to spot new replies
         public string LastRecent = "";      // "key=ticks;..." - latest possible time of the "... ago" shown, to spot new replies
+        public string KeepWhenClosed = "";
+
+        /// <summary>Every ticket on this watched page is closed/resolved.</summary>
+        public bool AllClosed
+        {
+            get { return Mode == "picked" ? TicketParser.IsClosed(LastStatus) : TicketParser.AllClosed(Tickets.FromStatusString(LastStatuses)); }
+        }
+
+        /// <summary>Offer to stop watching it (closed, and you haven't said to keep it).</summary>
+        public bool OfferRemove { get { return AllClosed && KeepWhenClosed != "1"; } }  // "1" = you chose to keep watching after its tickets closed (asked again if one reopens)
         public string Naming = "";          // "2" = tickets named by the 3.5 rules (see TicketParser.LooksRenamed)
 
         // runtime only (not saved)
@@ -86,7 +96,7 @@ namespace TicketWatch
 
         public SiteProfile Profile { get { return Sites.Get(Site); } }
 
-        static readonly string[] Saved = { "Id", "Name", "Site", "Url", "Mode", "PickPath", "LastStatus", "LastStatuses", "LastChecked", "LastActivity", "LastRecent", "Naming" };
+        static readonly string[] Saved = { "Id", "Name", "Site", "Url", "Mode", "PickPath", "LastStatus", "LastStatuses", "LastChecked", "LastActivity", "LastRecent", "Naming", "KeepWhenClosed" };
 
         public Dictionary<string, object> ToDict()
         {

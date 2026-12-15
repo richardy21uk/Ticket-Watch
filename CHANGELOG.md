@@ -2,6 +2,7 @@
 
 ## 3.5.2
 
+- **Closed tickets:** when every ticket on a watched page is Closed, Resolved or Solved, TicketWatch offers to stop watching it: a **Stop watching** button on the notification, and "... is closed - stop watching?" at the top of the tray menu (with **Keep watching** to stop asking). It always asks before removing anything, and asks again if the ticket reopens and closes later.
 - When a ticket is quietly renamed after an update, its history moves to the new name too, so Ticket history shows one timeline instead of two.
 
 ## 3.5.1

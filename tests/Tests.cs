@@ -376,6 +376,22 @@ namespace TicketWatch
             Eq("other watches untouched", "Steam Support", h2[1].Ticket);
             System.IO.File.Delete(hist2);
 
+            // --- 3.5.2: closed tickets
+            foreach (var cl in new[] { "Closed", "Resolved", "solved", "Geschlossen", "Gelöst", "Résolu", "Cerrado", "Fechado", "Chiuso", "Zamknięte", "Opgelost" })
+                Eq("closed: " + cl, true, TicketParser.IsClosed(cl));
+            foreach (var op in new[] { "Open", "Answered", "Waiting on Steam Support", "Reopened", "In progress", "" })
+                Eq("not closed: " + op, false, TicketParser.IsClosed(op));
+            Eq("all closed", true, TicketParser.AllClosed(Tickets.FromStatusString("A=Closed;B=Resolved")));
+            Eq("one still open", false, TicketParser.AllClosed(Tickets.FromStatusString("A=Closed;B=Open")));
+            Eq("nothing found isn't closed", false, TicketParser.AllClosed(new Tickets()));
+            var cwt = new Watch { Mode = "auto", LastStatuses = "I am having trouble with Big Picture=Closed" };
+            Eq("closed watch offered", true, cwt.OfferRemove);
+            cwt.KeepWhenClosed = "1";
+            Eq("kept after closing: not offered", false, cwt.OfferRemove);
+            Eq("picked status closed", true, new Watch { Mode = "picked", LastStatus = "Resolved" }.AllClosed);
+            var rl = LinkHandler.Parse(LinkHandler.Remove("https://help.steampowered.com/en/wizard/HelpRequests"));
+            Eq("remove link", "remove|https://help.steampowered.com/en/wizard/HelpRequests", rl.Value.Key + "|" + rl.Value.Value);
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }
