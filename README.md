@@ -98,7 +98,6 @@ tests/run.sh          # C# unit tests + page-reader tests (needs Node for the js
 
 **Windows, nothing to install:** double-click `build.cmd`. It uses the C# compiler that ships with the .NET Framework in Windows 10/11 and writes `out\TicketWatch.exe`.
 
-**Your own personal copy:** run `build.cmd private` once. It creates `private\PrivateDefaults.cs`; fill in your Discord webhook and user ID, run `build.cmd private` again, and you get `out\private\TicketWatch.exe` with them built in. The `private` folder is in `.gitignore`, so it never goes to GitHub. Don't share that exe publicly.
 
 **Windows with the .NET SDK or Visual Studio:**
 ```sh
