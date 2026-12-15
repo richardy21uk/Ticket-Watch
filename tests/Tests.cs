@@ -274,6 +274,88 @@ namespace TicketWatch
             System.IO.File.Delete(hist);
             Eq("quiet hours same start/end = never quiet", false, TicketParser.InQuietHours(3, 23, 23));
 
+            // --- 3.5: new replies and quiet renaming
+            Eq("activity drops name, status and relative times", "Steam Support | Dec 15",
+               TicketParser.ActivitySig(new List<string> { "Steam Support", "I am having trouble", "Open", "Dec 15", "2 hours ago" }, "I am having trouble", "Open"));
+            Eq("activity keeps reply counts", "Appeal ban or suspension | 3 replies",
+               TicketParser.ActivitySig(new List<string> { "Appeal ban or suspension", "EU107708348", "Answered", "3 replies", "Last update: yesterday" }, "EU107708348", "Answered"));
+            var pa = new Tickets(); pa.Set("A", "Open"); pa.SetActivity("A", "Dec 15"); pa.Set("B", "Open"); pa.SetActivity("B", "Nov 2");
+            var na = new Tickets(); na.Set("A", "Open"); na.SetActivity("A", "Dec 16"); na.Set("B", "Closed"); na.SetActivity("B", "Dec 16");
+            var ac = TicketParser.ActivityChanges(Tickets.ActivityFromString(pa.ToActivityString()), pa, na);
+            Eq("activity change found once (B is a status change)", 1, ac.Count);
+            Eq("activity described", "A: new reply or update (still Open) - now shows Dec 16", ac[0].Describe());
+            var nb = new Tickets(); nb.Set("A", "Open"); nb.SetActivity("A", "Dec 15");
+            Eq("same details = no alert", 0, TicketParser.ActivityChanges(Tickets.ActivityFromString(pa.ToActivityString()), pa, nb).Count);
+            var nc = new Tickets(); nc.Set("A", "Open");
+            Eq("details missing this time = no alert", 0, TicketParser.ActivityChanges(Tickets.ActivityFromString(pa.ToActivityString()), pa, nc).Count);
+            Eq("activity round trip", "A=Dec 15;B=Nov 2", pa.ToActivityString());
+            var oldK = Tickets.FromStatusString("Steam Support=Open");
+            var newK = Tickets.FromStatusString("I am having trouble with Big Picture=Open");
+            Eq("renamed after update", true, TicketParser.LooksRenamed(oldK, newK));
+            Eq("not renamed when status differs", false, TicketParser.LooksRenamed(oldK, Tickets.FromStatusString("X=Closed")));
+            Eq("not renamed when a name is shared", false, TicketParser.LooksRenamed(Tickets.FromStatusString("A=Open;B=Open"), Tickets.FromStatusString("A=Open;C=Open")));
+            Eq("not renamed when count differs", false, TicketParser.LooksRenamed(oldK, Tickets.FromStatusString("X=Open;Y=Open")));
+            Eq("old watches get new fields", "|", Watch.FromDict(new Dictionary<string, object> { { "Url", "https://x" } }).LastActivity + "|" + Watch.FromDict(new Dictionary<string, object> { { "Url", "https://x" } }).Naming);
+
+            // --- 3.5: "... ago" that jumps back = new activity
+            TimeSpan rlo, rhi;
+            Eq("2 hours ago", true, TicketParser.RelativeBounds("2 hours ago", out rlo, out rhi) && rlo == TimeSpan.FromHours(2) && rhi == TimeSpan.FromHours(3));
+            Eq("an hour ago", true, TicketParser.RelativeBounds("Last update: an hour ago", out rlo, out rhi) && rlo == TimeSpan.FromHours(1));
+            Eq("vor 3 Tagen", true, TicketParser.RelativeBounds("vor 3 Tagen", out rlo, out rhi) && rlo == TimeSpan.FromDays(3) && rhi == TimeSpan.FromDays(4));
+            Eq("just now", true, TicketParser.RelativeBounds("just now", out rlo, out rhi) && rhi == TimeSpan.FromMinutes(2));
+            Eq("a date isn't relative", false, TicketParser.RelativeBounds("Dec 15", out rlo, out rhi));
+            var t0 = new DateTime(2026, 12, 15, 9, 0, 0, DateTimeKind.Local);
+            Func<string, DateTime, Tickets> blizz = (ago, at) => TicketParser.Parse(new PageData { StatusRows = new List<PageRow> {
+                new PageRow { Key = "EU107708348", Status = "Opened", Cells = new List<string> { "Appeal ban or suspension", "EU107708348", "Opened", ago } } } }, at);
+            var b0 = blizz("1 week ago", t0);
+            var prevRecent = Tickets.RecentFromString(b0.ToRecentString());
+            Eq("same '1 week ago' 15 min later = nothing new", 0, TicketParser.ActivityChanges(Tickets.ActivityFromString(b0.ToActivityString()), prevRecent, b0, blizz("1 week ago", t0.AddMinutes(15))).Count);
+            Eq("'1 week ago' -> '2 weeks ago' = nothing new", 0, TicketParser.ActivityChanges(Tickets.ActivityFromString(b0.ToActivityString()), prevRecent, b0, blizz("2 weeks ago", t0.AddDays(2))).Count);
+            var bn = TicketParser.ActivityChanges(Tickets.ActivityFromString(b0.ToActivityString()), prevRecent, b0, blizz("2 hours ago", t0.AddMinutes(15)));
+            Eq("'1 week ago' -> '2 hours ago' = new reply", "EU107708348: new reply or update (still Opened) - now shows 2 hours ago", bn.Count == 1 ? bn[0].Describe() : "none");
+            var bj = blizz("just now", t0);
+            Eq("'just now' twice 15 min apart = new activity", 1, TicketParser.ActivityChanges(new Dictionary<string, string>(), Tickets.RecentFromString(bj.ToRecentString()), bj, blizz("just now", t0.AddMinutes(15))).Count);
+
+            // --- 3.5: one-click updates
+            string relJson = "{\"tag_name\":\"v3.5.0\",\"html_url\":\"https://github.com/richardy21uk/Ticket-Watch/releases/tag/v3.5.0\",\"assets\":[" +
+                "{\"name\":\"TicketWatch.exe\",\"browser_download_url\":\"https://github.com/richardy21uk/Ticket-Watch/releases/download/v3.5.0/TicketWatch.exe\"}," +
+                "{\"name\":\"TicketWatch.exe.sha256\",\"browser_download_url\":\"https://github.com/richardy21uk/Ticket-Watch/releases/download/v3.5.0/TicketWatch.exe.sha256\"}]}";
+            var rel = Updates.ParseRelease(relJson);
+            Eq("release tag", "3.5.0", rel.VersionText);
+            Eq("release exe url", true, rel.ExeUrl.EndsWith("/v3.5.0/TicketWatch.exe"));
+            Eq("release sha url", true, rel.ShaUrl.EndsWith("/TicketWatch.exe.sha256"));
+            var evil = Updates.ParseRelease(relJson.Replace("https://github.com/richardy21uk/Ticket-Watch/releases/download/v3.5.0/TicketWatch.exe\"", "https://evil.example/TicketWatch.exe\""));
+            Eq("download only from this project's releases", "", evil.ExeUrl);
+            Eq("sha file parsed", "b31cb001fc8d2c128751c92f2162eecc3510d3e225259f9a1fbd5e431e3dc538",
+               Updates.ParseSha256File("B31CB001FC8D2C128751C92F2162EECC3510D3E225259F9A1FBD5E431E3DC538  TicketWatch.exe\n"));
+            Eq("bad sha file", null, Updates.ParseSha256File("not a hash"));
+            string swapDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "tw-swap-" + Guid.NewGuid().ToString("N"));
+            System.IO.Directory.CreateDirectory(swapDir);
+            string tgt = System.IO.Path.Combine(swapDir, "TicketWatch.exe"), nw = System.IO.Path.Combine(swapDir, "new.exe");
+            System.IO.File.WriteAllText(tgt, "old"); System.IO.File.WriteAllText(nw, "new");
+            Updates.SwapIn(nw, tgt);
+            Eq("swap: new in place", "new", System.IO.File.ReadAllText(tgt));
+            Eq("swap: old kept as .old", "old", System.IO.File.ReadAllText(tgt + ".old"));
+            System.IO.Directory.Delete(swapDir, true);
+
+            // --- 3.5: notifications with buttons, ticketwatch:// links
+            var spec = new ToastSpec { Launch = LinkHandler.Open("https://help.steampowered.com/en/wizard/HelpRequests"), Tag = "check" }
+                .Button("Open ticket", LinkHandler.Open("https://x/?a=1&b=2")).Button("Open in browser", "https://x/?a=1&b=2");
+            string xml = ModernToasts.BuildXml("Ticket <status> changed!", "A: Open -> Answered\nB: Open -> Closed\nC: Open -> New\nClick to open.", spec);
+            var xd = new System.Xml.XmlDocument(); xd.LoadXml(xml);   // must be valid XML
+            Eq("toast: title escaped", "Ticket <status> changed!", xd.SelectSingleNode("//text[1]").InnerText);
+            Eq("toast: 3 text lines max", 3, xd.SelectNodes("//text").Count);
+            Eq("toast: extra lines folded", "B: Open -> Closed  -  C: Open -> New  -  Click to open.", xd.SelectNodes("//text")[2].InnerText);
+            Eq("toast: buttons", 2, xd.SelectNodes("//action").Count);
+            Eq("toast: & kept in links", "https://x/?a=1&b=2", xd.SelectNodes("//action")[1].Attributes["arguments"].Value);
+            Eq("toast: silent", "true", xd.SelectSingleNode("//audio").Attributes["silent"].Value);
+            var lk = LinkHandler.Parse(LinkHandler.Open("https://help.steampowered.com/en/wizard/HelpRequests?x=1&y=2"));
+            Eq("link: open", "open|https://help.steampowered.com/en/wizard/HelpRequests?x=1&y=2", lk.Value.Key + "|" + lk.Value.Value);
+            Eq("link: update", "update", LinkHandler.Parse(LinkHandler.Update).Value.Key);
+            Eq("link: settings page", "Phone & Discord", LinkHandler.Parse(LinkHandler.Settings("Phone & Discord")).Value.Value);
+            Eq("link: unknown action ignored", false, LinkHandler.Parse("ticketwatch://delete?all=1").HasValue);
+            Eq("link: other schemes ignored", false, LinkHandler.Parse("https://evil.example").HasValue);
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

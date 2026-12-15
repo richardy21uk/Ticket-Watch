@@ -38,6 +38,8 @@ You can watch several pages at once, e.g. a Blizzard appeal and a Steam refund.
 - **Ticket history**: each ticket's status timeline, e.g. *Opened (first seen 3 Dec) → Answered (14 Dec 09:12)*
 - **Settings window** (Tickets, General, Alerts, Phone & Discord, History) and **dark mode**
 - Detects when a site signs you out and asks you to log in again
+- Alerts on new replies and updates too, not only status changes
+- Notifications with Open ticket / Open in browser buttons, and one-click updates checked against the release checksum
 - Checks off-screen without taking focus, and by default **waits while a full-screen game is running**, then checks as soon as you leave it
 - Light on the PC: the background browser skips images, fonts and video, and the check time varies slightly (up to 2 minutes) so it isn't robotically regular. All three are on by default and can be turned off in Settings
 - Checks 1 minute after the PC wakes from sleep, and retries a failed check after 2 minutes

@@ -13,6 +13,11 @@ namespace TicketWatch
     {
         readonly List<string> ids = new List<string>();
         readonly Dictionary<string, string> status = new Dictionary<string, string>(StringComparer.Ordinal);
+        readonly Dictionary<string, string> activity = new Dictionary<string, string>(StringComparer.Ordinal);
+        // from "2 hours ago"-style text: when the last activity happened, at the earliest and at the latest
+        readonly Dictionary<string, DateTime> recentEarliest = new Dictionary<string, DateTime>(StringComparer.Ordinal);
+        readonly Dictionary<string, DateTime> recentLatest = new Dictionary<string, DateTime>(StringComparer.Ordinal);
+        readonly Dictionary<string, string> recentText = new Dictionary<string, string>(StringComparer.Ordinal);
 
         public int Count { get { return ids.Count; } }
         public IList<string> Ids { get { return ids.AsReadOnly(); } }
@@ -26,6 +31,71 @@ namespace TicketWatch
             if (id.Length == 0) return;
             if (!status.ContainsKey(id)) ids.Add(id);
             status[id] = value.Length == 0 ? "Unknown" : value;
+        }
+
+        /// <summary>What else the ticket's row shows (last-updated date, reply count...), used to spot new replies.</summary>
+        public void SetActivity(string id, string sig)
+        {
+            id = Sanitize(id);
+            sig = Sanitize(sig);
+            if (id.Length > 0 && sig.Length > 0) activity[id] = sig;
+        }
+
+        public void SetRecent(string id, DateTime earliest, DateTime latest, string text)
+        {
+            id = Sanitize(id);
+            if (id.Length == 0) return;
+            recentEarliest[id] = earliest; recentLatest[id] = latest; recentText[id] = text ?? "";
+        }
+
+        public bool Recent(string id, out DateTime earliest, out DateTime latest, out string text)
+        {
+            id = Sanitize(id);
+            text = recentText.ContainsKey(id) ? recentText[id] : "";
+            latest = default(DateTime);
+            return recentEarliest.TryGetValue(id, out earliest) & recentLatest.TryGetValue(id, out latest);
+        }
+
+        /// <summary>Saved form: "key=latest-ticks;..." (only the latest possible time is needed next check).</summary>
+        public string ToRecentString()
+        {
+            return string.Join(";", ids.Where(i => recentLatest.ContainsKey(i))
+                                       .Select(i => i + "=" + recentLatest[i].ToUniversalTime().Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray());
+        }
+
+        public static Dictionary<string, DateTime> RecentFromString(string s)
+        {
+            var d = new Dictionary<string, DateTime>(StringComparer.Ordinal);
+            foreach (var kv in ActivityFromString(s))
+            {
+                long ticks;
+                if (long.TryParse(kv.Value, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out ticks) && ticks > 0)
+                    d[kv.Key] = new DateTime(ticks, DateTimeKind.Utc).ToLocalTime();
+            }
+            return d;
+        }
+
+        public string Activity(string id)
+        {
+            string s;
+            return activity.TryGetValue(Sanitize(id), out s) ? s : "";
+        }
+
+        public string ToActivityString()
+        {
+            return string.Join(";", ids.Where(i => activity.ContainsKey(i)).Select(i => i + "=" + activity[i]).ToArray());
+        }
+
+        public static Dictionary<string, string> ActivityFromString(string s)
+        {
+            var d = new Dictionary<string, string>(StringComparer.Ordinal);
+            if (string.IsNullOrEmpty(s)) return d;
+            foreach (var pair in s.Split(';'))
+            {
+                int eq = pair.IndexOf('=');
+                if (eq > 0) d[pair.Substring(0, eq)] = pair.Substring(eq + 1);
+            }
+            return d;
         }
 
         /// <summary>';' and '=' separate entries in the saved form, so keep them out of keys/values.</summary>
@@ -127,9 +197,12 @@ namespace TicketWatch
     public sealed class TicketChange
     {
         public string Key, From, To;
+        public bool Activity;      // status unchanged, but the row shows something new (a reply, a new date)
+        public string Detail = "";
 
         public string Describe()
         {
+            if (Activity) return Key + ": new reply or update (still " + To + ")" + (Detail.Length > 0 ? " - now shows " + Detail : "");
             if (From == null) return "New ticket " + Key + ": " + To;
             if (To == null) return Key + " is no longer listed (closed or archived?)";
             return Key + ": " + From + " -> " + To;
@@ -208,11 +281,19 @@ namespace TicketWatch
         }
 
         /// <summary>Tickets on an auto-detected page: status-word rows, plus ticket-number rows the site profile recognises.</summary>
-        public static Tickets Parse(PageData p)
+        public static Tickets Parse(PageData p) { return Parse(p, DateTime.Now); }
+
+        public static Tickets Parse(PageData p, DateTime now)
         {
             var t = new Tickets();
-            foreach (var r in p.StatusRows) if (!t.Contains(r.Key)) t.Set(r.Key, r.Status);
-            foreach (var kv in ParseIdRows(p.IdRows)) if (!t.Contains(kv.Key)) t.Set(kv.Key, kv.Value);
+            foreach (var r in p.StatusRows) if (!t.Contains(r.Key)) { t.Set(r.Key, r.Status); Describe(t, r.Key, r.Cells, r.Status, now); }
+            foreach (var kv in ParseIdRows(p.IdRows))
+                if (!t.Contains(kv.Key))
+                {
+                    t.Set(kv.Key, kv.Value);
+                    var row = p.IdRows.FirstOrDefault(r => r.Key == kv.Key);
+                    if (row != null) Describe(t, kv.Key, row.Cells, kv.Value, now);
+                }
             return t;
         }
 
@@ -256,6 +337,142 @@ namespace TicketWatch
         }
 
         /// <summary>What changed between two reads. From = null: new ticket. To = null: no longer listed.</summary>
+        static readonly Regex Relative = new Regex(@"\bago\b|\bjust now\b|\btoday\b|\byesterday\b|\bminutes?\b|\bhours?\b|\bmins?\b|\bhrs?\b|" +
+            @"\bvor\b|\bheute\b|\bgestern\b|\bil y a\b|\baujourd|\bhier\b|\bhace\b|\bhoy\b|\bayer\b|\bhá\b|\bhoje\b|\bontem\b|\bfa\b|\boggi\b|\bieri\b|\btemu\b|\bdzisiaj\b|\bwczoraj\b|\bgeleden\b|\bvandaag\b|\bgisteren\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// A ticket row's other details (last-updated date, reply count, latest message...), minus its name, its status and
+        /// anything relative like "2 hours ago" (that changes on its own). If this changes while the status stays the same,
+        /// something new happened on the ticket.
+        /// </summary>
+        public static string ActivitySig(IList<string> cells, string key, string status)
+        {
+            if (cells == null) return "";
+            var keep = new List<string>();
+            foreach (var raw in cells)
+            {
+                string c = Regex.Replace(raw ?? "", @"\s+", " ").Trim();
+                if (c.Length == 0 || c == key || c == status || (key != null && key.Length > 3 && c.Contains(key))) continue;
+                if (IsStatus(c) || Relative.IsMatch(c)) continue;
+                if (!keep.Contains(c)) keep.Add(c);
+            }
+            string s = string.Join(" | ", keep.ToArray());
+            return s.Length > 200 ? s.Substring(0, 200) : s;
+        }
+
+        static void Describe(Tickets t, string key, IList<string> cells, string status, DateTime now)
+        {
+            t.SetActivity(key, ActivitySig(cells, key, status));
+            // the most recent "... ago" on the row (e.g. Last update: 2 hours ago, not Created: 3 weeks ago)
+            TimeSpan bestLo = TimeSpan.Zero, bestHi = TimeSpan.MaxValue;
+            string bestText = null;
+            foreach (var c in cells)
+            {
+                TimeSpan lo, hi;
+                if (RelativeBounds(c, out lo, out hi) && hi < bestHi) { bestLo = lo; bestHi = hi; bestText = c.Trim(); }
+            }
+            if (bestText != null) t.SetRecent(key, now - bestHi, now - bestLo, bestText);
+        }
+
+        static readonly Regex AgoEn = new Regex(@"\b(\d+|an?|one)\s+(second|sec|minute|min|hour|hr|day|week|wk|month|year|yr)s?\s+ago\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex AgoDe = new Regex(@"\bvor\s+(\d+|einem|einer)\s+(Sekunde|Minute|Stunde|Tag|Woche|Monat|Jahr)(?:n|en|e)?\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// "2 hours ago" -> the activity was between 2 and 3 hours ago (sites round down). "just now" -> 0-2 min,
+        /// "today" -> 0-24 h, "yesterday" -> 0-48 h. False if the text isn't a relative time.
+        /// </summary>
+        public static bool RelativeBounds(string s, out TimeSpan lo, out TimeSpan hi)
+        {
+            lo = hi = TimeSpan.Zero;
+            s = (s ?? "").Trim();
+            if (s.Length == 0 || s.Length > 60) return false;
+            string l = s.ToLowerInvariant();
+            if (Regex.IsMatch(l, @"\b(just now|moments? ago|a moment ago|gerade eben)\b")) { hi = TimeSpan.FromMinutes(2); return true; }
+            Match m = AgoEn.Match(s);
+            string unit = null; int n = 0;
+            if (m.Success) { n = Amount(m.Groups[1].Value); unit = m.Groups[2].Value.ToLowerInvariant(); }
+            else if ((m = AgoDe.Match(s)).Success)
+            {
+                n = Amount(m.Groups[1].Value);
+                switch (m.Groups[2].Value.ToLowerInvariant())
+                {
+                    case "sekunde": unit = "second"; break; case "minute": unit = "minute"; break; case "stunde": unit = "hour"; break;
+                    case "tag": unit = "day"; break; case "woche": unit = "week"; break; case "monat": unit = "month"; break; default: unit = "year"; break;
+                }
+            }
+            if (unit != null)
+            {
+                TimeSpan u, uMax;
+                switch (unit)
+                {
+                    case "second": case "sec": u = uMax = TimeSpan.FromSeconds(1); break;
+                    case "minute": case "min": u = uMax = TimeSpan.FromMinutes(1); break;
+                    case "hour": case "hr": u = uMax = TimeSpan.FromHours(1); break;
+                    case "day": u = uMax = TimeSpan.FromDays(1); break;
+                    case "week": case "wk": u = uMax = TimeSpan.FromDays(7); break;
+                    case "month": u = TimeSpan.FromDays(28); uMax = TimeSpan.FromDays(31); break;
+                    default: u = TimeSpan.FromDays(365); uMax = TimeSpan.FromDays(366); break;
+                }
+                lo = TimeSpan.FromTicks(u.Ticks * n);
+                hi = TimeSpan.FromTicks(uMax.Ticks * (n + 1));
+                return true;
+            }
+            if (Regex.IsMatch(l, @"^(?:updated |last update:? )?today\b|^heute\b")) { hi = TimeSpan.FromHours(24); return true; }
+            if (Regex.IsMatch(l, @"^(?:updated |last update:? )?yesterday\b|^gestern\b")) { hi = TimeSpan.FromHours(48); return true; }
+            return false;
+        }
+
+        static int Amount(string s)
+        {
+            int n;
+            return int.TryParse(s, out n) ? n : 1;   // "a", "an", "one", "einem", "einer"
+        }
+
+        /// <summary>Tickets whose status is unchanged but whose row shows something new since last time.</summary>
+        public static List<TicketChange> ActivityChanges(Dictionary<string, string> prevActivity, Tickets prev, Tickets now)
+        {
+            return ActivityChanges(prevActivity, new Dictionary<string, DateTime>(), prev, now);
+        }
+
+        public static List<TicketChange> ActivityChanges(Dictionary<string, string> prevActivity, Dictionary<string, DateTime> prevLatest, Tickets prev, Tickets now)
+        {
+            var list = new List<TicketChange>();
+            foreach (var id in now.Ids)
+            {
+                string before;
+                if (!prev.Contains(id) || prev[id] != now[id]) continue;     // new or status changed: reported already
+                // a "... ago" that's newer than anything possible from last time = new activity (e.g. 1 week ago -> 2 hours ago)
+                DateTime earliest, latest, was;
+                string recentText;
+                if (now.Recent(id, out earliest, out latest, out recentText) && prevLatest.TryGetValue(id, out was) && earliest > was)
+                {
+                    list.Add(new TicketChange { Key = id, From = now[id], To = now[id], Activity = true, Detail = recentText });
+                    continue;
+                }
+                if (!prevActivity.TryGetValue(id, out before) || before.Length == 0) continue;
+                string after = now.Activity(id);
+                if (after.Length == 0 || after == before) continue;
+                var old = new HashSet<string>(before.Split(new[] { " | " }, StringSplitOptions.None));
+                string detail = string.Join(", ", after.Split(new[] { " | " }, StringSplitOptions.None).Where(x => !old.Contains(x)).ToArray());
+                if (detail.Length > 60) detail = detail.Substring(0, 57) + "...";
+                list.Add(new TicketChange { Key = id, From = now[id], To = now[id], Activity = true, Detail = detail });
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// After an update that names tickets differently (e.g. Steam rows by title instead of a label): same number of
+        /// tickets, same statuses in the same order, but no names in common = the same tickets, renamed. Not an alert.
+        /// </summary>
+        public static bool LooksRenamed(Tickets prev, Tickets now)
+        {
+            if (prev.Count == 0 || prev.Count != now.Count) return false;
+            if (prev.Ids.Any(now.Contains)) return false;
+            for (int i = 0; i < prev.Count; i++) if (prev[prev.Ids[i]] != now[now.Ids[i]]) return false;
+            return true;
+        }
+
         public static List<TicketChange> Changes(Tickets prev, Tickets now)
         {
             var list = new List<TicketChange>();

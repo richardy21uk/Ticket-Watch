@@ -39,6 +39,10 @@
     }
     return out;
   }
+  var DATEISH = /^(?:\d{1,4}[\/.\-]\d{1,2}(?:[\/.\-]\d{1,4})?|[A-Za-z]{3,9}\.? \d{1,2}(?:, \d{4})?|\d{1,2} [A-Za-z]{3,9}\.?(?: \d{4})?)(?:,? \d{1,2}:\d{2}.*)?$/;
+  function looksLikeTitle(s) {
+    return s.length >= 8 && s.length <= 120 && s.split(' ').length >= 3 && !DATEISH.test(s) && !/\bago\b/i.test(s) && !statusRe.test(s);
+  }
   function countIn(el, list) { var c = 0; for (var i = 0; i < list.length; i++) if (el.contains(list[i])) c++; return c; }
   // climb from a leaf to the largest ancestor that contains only this one marker = its row
   function rowOf(el, markers) {
@@ -62,7 +66,9 @@
     var row = rowOf(sl[j].el, markers), cells = texts(row), key = null;
     var m = cells.join(' | ').match(keyRe);   // join pieces with a separator so words don't run together
     if (m) key = m[0];
-    if (!key) for (var k = 0; k < cells.length; k++) if (cells[k] !== sl[j].s && cells[k].length > 2) { key = cells[k].slice(0, 60); break; }
+    // no ticket number: use the row's title - the first phrase of 3+ words (a label like "Steam Support" isn't a title)
+    if (!key) for (var k = 0; k < cells.length; k++) if (cells[k] !== sl[j].s && looksLikeTitle(cells[k])) { key = cells[k].slice(0, 60); break; }
+    if (!key) for (var k2 = 0; k2 < cells.length; k2++) if (cells[k2] !== sl[j].s && cells[k2].length > 2) { key = cells[k2].slice(0, 60); break; }
     if (!key) key = 'Ticket';
     var base = key, n = 2;
     while (usedKeys[key]) key = base + ' (' + (n++) + ')';

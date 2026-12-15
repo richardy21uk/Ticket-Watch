@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.5.0
+
+- **New replies and updates.** TicketWatch now also alerts you when a ticket gets a new reply or update while its status stays the same. It notices a changed last-updated date or reply count, and a "... ago" time that jumps back (for example from "1 week ago" to "2 hours ago"). You can turn this off in Settings > Alerts.
+- **Better ticket names.** Tickets without a ticket number are named by their title (for example a Steam request's subject) instead of a short label like "Steam Support". Watches set up before 3.5 switch over quietly, with no false alert.
+- **One-click updates.** When an update is out, click the notification (or Update in the tray menu, or Settings > Install & app > Check now). TicketWatch downloads it from GitHub, checks it against the release's SHA-256 checksum and version number, swaps it in and restarts.
+- **Notifications with buttons** (installed copy): Open ticket and Open in browser on changes, Sign in when you're signed out, Update now for updates. They stay in Windows' notification centre, and each "no change" notification replaces the last one. Switch back to classic tray balloons in Settings > Alerts.
+- **Main window restyled** to match the Settings window.
+- The log now records each check's result and no longer notes a muted sound after every check during quiet hours. Versions now show all three numbers (3.5.0).
+
 ## 3.4.2
 
 Fixes from a full review:

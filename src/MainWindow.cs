@@ -35,38 +35,41 @@ namespace TicketWatch
             this.app = app;
             pendingUrl = startUrl;
             SuspendLayout();
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScaleMode = AutoScaleMode.None;   // sizes are scaled by Ui.S, like the Settings window
             Text = "TicketWatch " + App.Version;
+            Font = Ui.Body;
             var work = Screen.PrimaryScreen.WorkingArea;   // fit on smaller or scaled screens
-            Size = new Size(Math.Min(1200, work.Width * 96 / Math.Max(96, ScreenDpi()) - 20), Math.Min(900, work.Height * 96 / Math.Max(96, ScreenDpi()) - 20));
-            MinimumSize = new Size(760, 480);
+            Size = new Size(Math.Min(Ui.S(1200), work.Width - 20), Math.Min(Ui.S(900), work.Height - 20));
+            MinimumSize = new Size(Math.Min(Ui.S(820), work.Width - 20), Math.Min(Ui.S(520), work.Height - 20));
             StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Paths.ExePath); } catch { }
 
-            // row 1: status + clocks on the left, actions on the right
-            var top = new Panel { Dock = DockStyle.Top, Height = 58, Padding = new Padding(10, 6, 10, 4), Tag = "panel" };
-            var actions = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Padding = new Padding(0, 8, 0, 0), Tag = "panel" };
-            watchBtn = MakeButton("Watch this page", WatchThisPage);
-            pickBtn = MakeButton("Point at status", PointAtStatus);
-            actions.Controls.Add(watchBtn);
-            actions.Controls.Add(pickBtn);
-            actions.Controls.Add(MakeButton("Check now", app.CheckNow));
-            actions.Controls.Add(MakeButton("Settings", () => app.OpenSettings(null)));
-            var texts = new Panel { Dock = DockStyle.Fill, Tag = "panel" };
-            summary = new Label { Dock = DockStyle.Top, Height = 24, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Font = new Font("Segoe UI", 9.75f, FontStyle.Bold) };
-            clock = new Label { Dock = DockStyle.Top, Height = 20, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Font = new Font("Segoe UI", 9f), Tag = "muted" };
+            // row 1: what's being watched + support-centre clocks on the left, actions on the right
+            var top = new Panel { Dock = DockStyle.Top, Height = Ui.S(68), Padding = new Padding(Ui.S(20), Ui.S(12), Ui.S(16), Ui.S(10)), Tag = "nav" };
+            var actions = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false,
+                                                Padding = new Padding(0, Ui.S(4), 0, 0), Tag = "nav" };
+            watchBtn = Ui.Button("Watch this page", WatchThisPage, true);
+            pickBtn = Ui.Button("Point at status", PointAtStatus);
+            foreach (var b in new[] { watchBtn, pickBtn, Ui.Button("Check now", app.CheckNow), Ui.Button("Settings", () => app.OpenSettings(null)) })
+            {
+                b.Margin = new Padding(Ui.S(8), 0, 0, 0);
+                actions.Controls.Add(b);
+            }
+            var texts = new Panel { Dock = DockStyle.Fill, Tag = "nav" };
+            summary = new Label { Dock = DockStyle.Top, Height = Ui.S(24), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Font = Ui.Section, UseMnemonic = false };
+            clock = new Label { Dock = DockStyle.Top, Height = Ui.S(20), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Font = Ui.Small, Tag = "muted", UseMnemonic = false };
             texts.Controls.Add(clock);
             texts.Controls.Add(summary);
             top.Controls.Add(texts);
             top.Controls.Add(actions);
 
             // row 2: Go to (watched tickets and support sites) + a hint for the chosen site
-            var nav = new Panel { Dock = DockStyle.Top, Height = 36, Padding = new Padding(10, 4, 10, 4), Tag = "panel2" };
-            var goLabel = new Label { Text = "Go to:", Dock = DockStyle.Left, Width = 50, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 9f) };
-            goTo = new ComboBox { Dock = DockStyle.Left, Width = 330, DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 9f) };
-            hint = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Padding = new Padding(10, 0, 0, 0), Font = new Font("Segoe UI", 9f), Tag = "muted" };
-            var report = new LinkLabel { Text = "Wrong or no tickets found? Report it", Dock = DockStyle.Right, AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
+            var nav = new Panel { Dock = DockStyle.Top, Height = Ui.S(48), Padding = new Padding(Ui.S(20), Ui.S(8), Ui.S(20), Ui.S(8)), Tag = "page" };
+            var goLabel = new Label { Text = "Go to", Dock = DockStyle.Left, Width = Ui.S(48), TextAlign = ContentAlignment.MiddleLeft, Font = Ui.Body };
+            goTo = Ui.Combo(340);
+            goTo.Dock = DockStyle.Left;
+            hint = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Padding = new Padding(Ui.S(14), 0, 0, 0), Font = Ui.Small, Tag = "muted", UseMnemonic = false };
+            var report = new LinkLabel { Text = "Wrong or no tickets found? Report it", Dock = DockStyle.Right, AutoSize = true, Font = Ui.Small, Padding = new Padding(0, Ui.S(8), 0, 0) };
             report.LinkClicked += (s, e) => ReportProblem();
             nav.Controls.Add(hint);
             nav.Controls.Add(report);
@@ -75,7 +78,9 @@ namespace TicketWatch
             FillGoTo();
             goTo.SelectionChangeCommitted += (s, e) => OnGoTo();
 
+            Controls.Add(new Divider(DockStyle.Top));
             Controls.Add(nav);
+            Controls.Add(new Divider(DockStyle.Top));
             Controls.Add(top);
             ResumeLayout(false);
             PerformLayout();
@@ -135,22 +140,10 @@ namespace TicketWatch
             Go(url);
         }
 
-        static Button MakeButton(string text, Action onClick)
-        {
-            var b = new Button { Text = text, AutoSize = true, Height = 30, Margin = new Padding(6, 0, 0, 0) };
-            b.Click += (s, e) => { try { onClick(); } catch (Exception ex) { Log.Write("Button error: " + ex.Message); } };
-            return b;
-        }
-
         public void ApplyTheme()
         {
             Theme.Apply(this);
             if (IsHandleCreated) Theme.TitleBar(this);
-        }
-
-        static int ScreenDpi()
-        {
-            try { using (var g = Graphics.FromHwnd(IntPtr.Zero)) return (int)g.DpiX; } catch { return 96; }
         }
 
         public void RefreshGoTo() { FillGoTo(); }
@@ -374,12 +367,20 @@ namespace TicketWatch
 
             if (Array.IndexOf(args, "--uninstall") >= 0) { UninstallFromWindows(); return; }
 
+            int ui = Array.IndexOf(args, "--url");
+            string link = ui >= 0 && ui + 1 < args.Length ? args[ui + 1] : null;
+
             bool restarted = Array.IndexOf(args, "--restarted") >= 0;
             using (var mutex = new Mutex(false, MutexName))
             {
                 bool got;
                 try { got = mutex.WaitOne(restarted ? 20000 : 0); }
                 catch (AbandonedMutexException) { got = true; }
+                if (!got && link != null)
+                {
+                    LinkHandler.PassToRunning(link);   // a notification button: the running TicketWatch handles it
+                    return;
+                }
                 if (!got)
                 {
                     var r = MessageBox.Show("TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\n" +

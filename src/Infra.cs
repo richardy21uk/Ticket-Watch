@@ -75,6 +75,9 @@ namespace TicketWatch
         public string LastStatus = "";      // summary line
         public string LastStatuses = "";    // "key=status;key=status"
         public string LastChecked = "";
+        public string LastActivity = "";    // "key=details;..." - other row details, to spot new replies
+        public string LastRecent = "";      // "key=ticks;..." - latest possible time of the "... ago" shown, to spot new replies
+        public string Naming = "";          // "2" = tickets named by the 3.5 rules (see TicketParser.LooksRenamed)
 
         // runtime only (not saved)
         [NonSerialized] public string State = "Watching";   // Watching | LoggedOut | Error
@@ -83,7 +86,7 @@ namespace TicketWatch
 
         public SiteProfile Profile { get { return Sites.Get(Site); } }
 
-        static readonly string[] Saved = { "Id", "Name", "Site", "Url", "Mode", "PickPath", "LastStatus", "LastStatuses", "LastChecked" };
+        static readonly string[] Saved = { "Id", "Name", "Site", "Url", "Mode", "PickPath", "LastStatus", "LastStatuses", "LastChecked", "LastActivity", "LastRecent", "Naming" };
 
         public Dictionary<string, object> ToDict()
         {
@@ -145,6 +148,8 @@ namespace TicketWatch
         public string LastUpdateCheck = "";
 
         public bool KeepBrowser = false;
+        public bool AlertOnActivity = true;
+        public bool ModernNotifications = true;    // Windows 10/11 notifications with buttons (installed copy), else tray balloons        // alert on a new reply/update even when the status stays the same
         public bool InstallOffered = false;        // the first-run "Set up TicketWatch" window has been shown
         public bool KeepIconVisible = true;        // keep the tray icon next to the clock (Windows 11)
         public string UpdateInstalledDeclined = "";   // version the user said "not now" to updating the installed copy

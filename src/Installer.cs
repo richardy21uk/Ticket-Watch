@@ -26,6 +26,15 @@ namespace TicketWatch
         public static bool RunningInstalled { get { return SamePath(Paths.ExePath, InstalledExe); } }
 
         public static bool HasDesktopShortcut { get { return File.Exists(DesktopLink); } }
+        public static bool HasStartMenuShortcut { get { return File.Exists(StartMenuLink); } }
+
+        /// <summary>Re-creates the Start menu shortcut with TicketWatch's app ID (needed for modern notifications;
+        /// copies installed before 3.5 have a shortcut without it).</summary>
+        public static void EnsureStartMenuShortcut()
+        {
+            try { CreateShortcut(StartMenuLink, InstalledExe); }
+            catch (Exception ex) { Log.Write("Couldn't refresh the Start menu shortcut: " + ex.Message); }
+        }
 
         public static bool SamePath(string a, string b)
         {
@@ -84,6 +93,17 @@ namespace TicketWatch
             Log.Write("Installed to " + Dir + ".");
         }
 
+        /// <summary>Keeps Windows' "Installed apps" entry showing the running version (after an in-place update).</summary>
+        public static void RefreshEntry()
+        {
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(UninstallKey, true))
+                    if (k != null) k.SetValue("DisplayVersion", AssemblyName.GetAssemblyName(InstalledExe).Version.ToString(3));
+            }
+            catch (Exception ex) { Log.Write("Couldn't update the Installed apps entry: " + ex.Message); }
+        }
+
         public static void SetDesktopShortcut(bool on)
         {
             try
@@ -119,6 +139,8 @@ namespace TicketWatch
 
         static void CreateShortcut(string link, string target)
         {
+            try { ShellLink.Create(link, target, "Watch your support tickets"); return; }
+            catch (Exception ex) { Log.Write("Shortcut with app ID failed, using a plain one: " + ex.Message); }
             Type t = Type.GetTypeFromProgID("WScript.Shell");
             if (t == null) throw new InvalidOperationException("Windows Script Host isn't available");
             object shell = Activator.CreateInstance(t), sc = null;
@@ -155,6 +177,7 @@ namespace TicketWatch
             }
             catch { }
             try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey); } catch { }
+            LinkHandler.Unregister();
 
             var folders = new System.Collections.Generic.List<string> { Dir };
             if (removeData) { folders.Add(Paths.DataDir); folders.Add(Paths.LocalDir); }

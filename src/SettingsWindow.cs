@@ -23,7 +23,7 @@ namespace TicketWatch
         ComboBox interval;
         Toggle randomise, skipFullScreen, lightChecks, paused, keepBrowser;
         // Alerts
-        Toggle soundOnChange, everyCheckToast, soundOnEvery, quiet;
+        Toggle soundOnChange, everyCheckToast, soundOnEvery, quiet, onActivity, modern;
         ComboBox soundChange, soundEvery, quietFrom, quietTo;
         Button playChange, playEvery;
         TrackBar volume;
@@ -266,6 +266,11 @@ namespace TicketWatch
             Section(p, "When a ticket changes");
             var card = NewCard(p);
             card.Add(new SettingRow("Windows notification", "Always on, so you never miss a change.", Ui.Text("Always on", true)));
+            card.Add(new SettingRow("Notifications with buttons", "Open ticket and Open in browser buttons, kept in the notification centre. " +
+                                    "Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.",
+                                    modern = new Toggle(c.ModernNotifications, "Notifications with buttons")));
+            card.Add(new SettingRow("Also alert on new replies and updates", "When a ticket's details change (like its last-updated date or reply count) but its status stays the same.",
+                                    onActivity = new Toggle(c.AlertOnActivity, "Alert on new replies and updates")));
             card.Add(new SettingRow("Play a sound", null, soundOnChange = new Toggle(c.HornOnChange, "Play a sound when a ticket changes")));
             soundChange = Combo(SoundChoices(false), c.SoundChange, 220);
             playChange = Ui.Button("Play", () => app.PlaySoundTest(Key(soundChange), volume.Value, customPath));
@@ -445,8 +450,11 @@ namespace TicketWatch
             card = NewCard(p);
             updates = new Toggle(c.UpdateCheck && Project.HasRepo, "Check for updates") { Enabled = Project.HasRepo };
             card.Add(new SettingRow("Check for a new version once a day", Project.HasRepo
-                ? "Asks GitHub for the latest release of " + Project.Repo + ". Nothing else is sent."
+                ? "Asks GitHub for the latest release of " + Project.Repo + ". Nothing else is sent. When there's one, click the notification to update."
                 : "Not available in this build.", updates));
+            if (Project.HasRepo)
+                card.Add(new SettingRow("You have version " + App.Version, "Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.",
+                                        Ui.Inline(Link("What's new", Project.Url + "/blob/main/CHANGELOG.md"), Ui.Button("Check now", () => app.CheckForUpdateNow(this)))));
 
             Section(p, "Your data");
             card = NewCard(p);
@@ -554,6 +562,8 @@ namespace TicketWatch
             c.Theme = Key(theme);
             c.UpdateCheck = updates.Checked && Project.HasRepo;
             c.HornOnChange = soundOnChange.Checked;
+            c.AlertOnActivity = onActivity.Checked;
+            c.ModernNotifications = modern.Checked;
             c.SoundChange = Key(soundChange);
             c.NotifyEveryCheck = everyCheckToast.Checked;
             c.HornOnEveryCheck = soundOnEvery.Checked;

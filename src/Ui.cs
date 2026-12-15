@@ -82,6 +82,13 @@ namespace TicketWatch
         }
     }
 
+    /// <summary>A 1-pixel line in the theme's border colour.</summary>
+    sealed class Divider : Control
+    {
+        public Divider(DockStyle dock) { Dock = dock; Height = 1; Width = 1; SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint, true); }
+        protected override void OnPaint(PaintEventArgs e) { e.Graphics.Clear(Theme.CardBorder); }
+    }
+
     /// <summary>Anything a <see cref="PageStack"/> can lay out: says how tall it is at a given width.</summary>
     interface IStackItem { int HeightFor(int width); }
 

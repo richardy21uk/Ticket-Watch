@@ -65,8 +65,11 @@ namespace TicketWatch
         readonly SoundBox sound = new SoundBox();
         readonly Notifier notifier;
         string pendingClickUrl;          // a notification that should open a web page when clicked
+        Action pendingClickAction;       // ...or do something (e.g. install an update)
+        ReleaseInfo availableUpdate;     // a newer release found by the update check
+        ToolStripMenuItem miUpdate;
         SettingsWindow settingsWin;
-        System.Threading.EventWaitHandle exitSignal;
+        System.Threading.EventWaitHandle exitSignal, linkSignal;
 
         ToolStripMenuItem miStatus, miTimes, miCheckNow, miWatches, miPause;
         readonly List<ToolStripItem> extraTopItems = new List<ToolStripItem>();
@@ -97,7 +100,8 @@ namespace TicketWatch
             tray.MouseDoubleClick += (s, e) => { if (e.Button == MouseButtons.Left) OpenMain(null); };
             tray.BalloonTipClicked += (s, e) =>
             {
-                if (pendingClickUrl != null) { string u = pendingClickUrl; pendingClickUrl = null; OpenUrl(u); }
+                if (pendingClickAction != null) { var a = pendingClickAction; pendingClickAction = null; a(); }
+                else if (pendingClickUrl != null) { string u = pendingClickUrl; pendingClickUrl = null; OpenUrl(u); }
                 else OpenMain(FirstAttentionUrl());
             };
             tray.Visible = true;
@@ -123,8 +127,17 @@ namespace TicketWatch
 
             if (GetAutostart() && (Installer.RunningInstalled || !Installer.IsInstalled)) SetAutostart(true);   // keep the startup entry pointing at this exe
             ListenForExitRequest();
+            ListenForLinks();
+            if (Installer.RunningInstalled || !Installer.IsInstalled) LinkHandler.Register();
+            if (Installer.RunningInstalled) Installer.EnsureStartMenuShortcut();
+            string startLink = ArgAfter("--url");
+            if (startLink != null) Later(3000, () => HandleLink(startLink));
             if (Cfg.KeepIconVisible) { Later(4000, () => { if (!Installer.SetTrayIconVisible(true)) Later(60000, () => Installer.SetTrayIconVisible(true)); }); }
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--installed") >= 0)
+            Later(10000, Updates.CleanUp);
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--updated") >= 0)
+                Later(2500, () => Toast("TicketWatch updated to " + Version, "See what's new in Settings > Install & app.", ToolTipIcon.Info,
+                                        Project.Url + "/blob/main/CHANGELOG.md"));
+            else if (Array.IndexOf(Environment.GetCommandLineArgs(), "--installed") >= 0)
                 Later(2500, () => Toast("TicketWatch is installed", "Find it in the Start menu. You can delete the copy you downloaded.", ToolTipIcon.Info));
             else Later(2000, OfferInstall);
             Log.Write("TicketWatch " + Version + " started. Watching " + Cfg.Watches.Count + " page(s).");
@@ -140,7 +153,7 @@ namespace TicketWatch
 
         public static string Version
         {
-            get { var v = Assembly.GetExecutingAssembly().GetName().Version; return v.Major + "." + v.Minor; }
+            get { var v = Assembly.GetExecutingAssembly().GetName().Version; return v.Major + "." + v.Minor + "." + v.Build; }
         }
 
         // ------------------------------------------------------------------ helpers
@@ -184,10 +197,16 @@ namespace TicketWatch
             }
         }
 
-        public void Toast(string title, string text, ToolTipIcon kind = ToolTipIcon.Info, string clickUrl = null)
+        public void Toast(string title, string text, ToolTipIcon kind = ToolTipIcon.Info, string clickUrl = null, Action onClick = null, ToastSpec spec = null)
         {
             toastShown = true;
+            if (Cfg.ModernNotifications)
+            {
+                var s = spec ?? new ToastSpec { Launch = clickUrl ?? LinkHandler.Open(FirstAttentionUrl()) };
+                if (ModernToasts.Show(title, text, s)) return;
+            }
             pendingClickUrl = clickUrl;
+            pendingClickAction = onClick;
             if (string.IsNullOrEmpty(title)) title = "TicketWatch";
             if (string.IsNullOrEmpty(text)) text = " ";   // Windows refuses an empty notification text
             if (title.Length > 63) title = title.Substring(0, 63);
@@ -455,6 +474,7 @@ namespace TicketWatch
             var problems = new List<string>();
             var started = new List<string>();
             var recovered = new List<string>();
+            Watch changedWatch = null;
             string nowIso = DateTime.Now.ToString("o", CultureInfo.InvariantCulture);
             Cfg.LastChecked = nowIso;
             bool needRetry = false;
@@ -501,7 +521,9 @@ namespace TicketWatch
                         if (w.State == "LoggedOut") recovered.Add(w.Name + ": signed in again - watching.");
                         else if (w.State == "Error") recovered.Add(w.Name + ": checking works again.");
                         w.State = "Watching";
+                        int before = changes.Count;
                         Compare(w, r, changes, started);
+                        if (changedWatch == null && changes.Count > before) changedWatch = w;
                         break;
                 }
             }
@@ -518,21 +540,36 @@ namespace TicketWatch
                 Log.Write("STATUS CHANGED: " + string.Join("; ", changes.ToArray()));
                 unread = true;
                 testUnread = false;
-                Toast("Ticket status changed!", string.Join("\n", changes.Concat(problems).ToArray()) + "\nClick to open.");
+                var cw = changedWatch ?? Cfg.Watches.FirstOrDefault();
+                var spec = new ToastSpec { Launch = LinkHandler.Open(cw == null ? null : cw.Url) };
+                if (cw != null) spec.Button("Open ticket", LinkHandler.Open(cw.Url)).Button("Open in browser", cw.Url);
+                Toast(changes.All(c => c.Contains("new reply or update")) ? "New reply or update on your ticket" : "Ticket status changed!",
+                      string.Join("\n", changes.Concat(problems).ToArray()) + "\nClick to open.", ToolTipIcon.Info, null, null, spec);
             }
-            else if (problems.Count > 0) Toast("TicketWatch needs attention", string.Join("\n", problems.ToArray()), ToolTipIcon.Warning);
+            else if (problems.Count > 0)
+            {
+                var pw = Cfg.Watches.FirstOrDefault(x => x.State == "LoggedOut") ?? Cfg.Watches.FirstOrDefault(x => x.State == "Error");
+                var spec = new ToastSpec { Launch = LinkHandler.Open(pw == null ? null : pw.Url) };
+                if (pw != null && pw.State == "LoggedOut") spec.Button("Sign in", LinkHandler.Open(pw.Url));
+                Toast("TicketWatch needs attention", string.Join("\n", problems.ToArray()), ToolTipIcon.Warning, null, null, spec);
+            }
             else if (started.Count > 0) Toast("TicketWatch is watching", string.Join("\n", started.ToArray()) + "\nChecking every " + Cfg.IntervalMinutes + " minutes.");
             else if (recovered.Count > 0) Toast("TicketWatch is back to normal", string.Join("\n", recovered.ToArray()));
             if (recovered.Count > 0) Log.Write("Recovered: " + string.Join("; ", recovered.ToArray()));
 
             string when = DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
-            if (Cfg.NotifyEveryCheck && !toastShown) Toast("Checked at " + when + " - no change", AllLines());
+            if (Cfg.NotifyEveryCheck && !toastShown)
+                Toast("Checked at " + when + " - no change", AllLines(), ToolTipIcon.Info, null, null,
+                      new ToastSpec { Launch = LinkHandler.Open(OnlyUrl()), Tag = "check" });   // each replaces the last
 
             if (changes.Count > 0 && Cfg.HornOnChange) PlaySound(Cfg.SoundChange, true);
-            else if (Cfg.NotifyEveryCheck && Cfg.HornOnEveryCheck) PlaySound(Cfg.SoundEvery, true);
+            else if (Cfg.NotifyEveryCheck && Cfg.HornOnEveryCheck) PlaySound(Cfg.SoundEvery, true, false);
+            if (changes.Count == 0 && problems.Count == 0 && results.Count > 0)
+                Log.Write("Checked: no change. " + string.Join("; ", WatchLines(true).Take(4).ToArray()) + (results.Count > 4 ? "; ..." : ""));
 
             if (changes.Count > 0 && Cfg.DiscordOnChange)
-                Remote("Ticket status changed!", string.Join("\n", changes.Concat(problems).ToArray()), AlertKind.Change, Orange);
+                Remote(changes.All(c => c.Contains("new reply or update")) ? "New reply or update on your ticket" : "Ticket status changed!",
+                       string.Join("\n", changes.Concat(problems).ToArray()), AlertKind.Change, Orange);
             else if (problems.Count > 0 && Cfg.DiscordOnProblems)
                 Remote("TicketWatch needs attention", string.Join("\n", problems.ToArray()), AlertKind.Problem, Red);
             else if (recovered.Count > 0 && Cfg.DiscordOnProblems)   // the problem was reported there, so report the all-clear too
@@ -557,13 +594,28 @@ namespace TicketWatch
         {
             Tickets now = r.Tickets;
             Tickets prev = Tickets.FromStatusString(w.LastStatuses);
+            var prevActivity = Tickets.ActivityFromString(w.LastActivity);
+            var prevRecent = Tickets.RecentFromString(w.LastRecent);
             string old = w.LastStatus ?? "";
+            if (w.Naming != "2")
+            {
+                // first check since 3.5 changed how untitled tickets are named: carry the old names over quietly
+                if (w.Mode != "picked" && TicketParser.LooksRenamed(prev, now))
+                {
+                    Log.Write(w.Name + ": ticket names updated (" + string.Join(", ", prev.Ids.ToArray()) + " -> " + string.Join(", ", now.Ids.ToArray()) + ").");
+                    prev = now;
+                    prevActivity = new Dictionary<string, string>();
+                    prevRecent = new Dictionary<string, DateTime>();
+                }
+                w.Naming = "2";
+            }
             string status;
             if (now.Count > 0) status = now.Join(", ");
             else if (prev.Count > 0) status = "No tickets listed";
             else status = "No ticket status found";
 
             var diffs = prev.Count > 0 ? TicketParser.Changes(prev, now) : new List<TicketChange>();
+            if (prev.Count > 0 && Cfg.AlertOnActivity && w.Mode != "picked") diffs.AddRange(TicketParser.ActivityChanges(prevActivity, prevRecent, prev, now));
             var events = new List<HistoryEvent>();
             DateTime at = DateTime.Now;
             Func<string, string> key = id => w.Mode == "picked" ? w.Name : id;
@@ -577,7 +629,9 @@ namespace TicketWatch
             else if (diffs.Count > 0)
             {
                 changes.AddRange(diffs.Select(d => Prefix(w) + d.Describe()));
-                foreach (var d in diffs) events.Add(new HistoryEvent { Time = at, Watch = w.Name, Ticket = key(d.Key), From = d.From ?? "", To = d.To });
+                foreach (var d in diffs)
+                    events.Add(new HistoryEvent { Time = at, Watch = w.Name, Ticket = key(d.Key), From = d.From ?? "",
+                                                  To = d.Activity ? d.To + " (new reply or update)" : d.To });
             }
             else if (now.Count == 0 && prev.Count == 0 && status != old)
             {
@@ -588,6 +642,8 @@ namespace TicketWatch
 
             w.LastStatus = status;
             w.LastStatuses = now.ToStatusString();
+            w.LastActivity = now.ToActivityString();
+            w.LastRecent = now.ToRecentString();
         }
 
         /// <summary>Menu: Test > Simulate a status change - the real alert path, nothing saved.</summary>
@@ -610,7 +666,9 @@ namespace TicketWatch
                 unread = testUnread = true;   // show the orange "!" like a real change, then put it back
                 Later(20000, () => { if (testUnread) { testUnread = unread = false; UpdateTray(); } });
             }
-            Toast("Ticket status changed! (TEST)", text + "\nThis is only a test - nothing really changed.");
+            var spec = new ToastSpec { Launch = LinkHandler.Open(w == null ? null : w.Url) };
+            if (w != null) spec.Button("Open ticket", LinkHandler.Open(w.Url)).Button("Open in browser", w.Url);
+            Toast("Ticket status changed! (TEST)", text + "\nThis is only a test - nothing really changed.", ToolTipIcon.Info, null, null, spec);
             if (Cfg.HornOnChange) PlaySound(Cfg.SoundChange, true);
             if (Cfg.DiscordOnChange)
                 Remote("TEST - Ticket status changed!", text + "\nThis is only a test - nothing really changed.", AlertKind.Change, Orange);
@@ -673,11 +731,11 @@ namespace TicketWatch
         string QuietLabel() { return Cfg.QuietStart.ToString("00") + ":00-" + Cfg.QuietEnd.ToString("00") + ":00"; }
 
         /// <summary>Plays an alert sound at the chosen volume (quiet hours mute it, except for tests).</summary>
-        public void PlaySound(string key, bool respectQuietHours)
+        public void PlaySound(string key, bool respectQuietHours, bool logMuted = true)
         {
             if (respectQuietHours && InQuietHours())
             {
-                Log.Write("Alert sound muted (quiet hours " + QuietLabel() + ").");
+                if (logMuted) Log.Write("Alert sound muted (quiet hours " + QuietLabel() + ").");
                 return;
             }
             try { sound.Play(key, Cfg.Volume, Cfg.SoundCustomPath); }
@@ -741,13 +799,57 @@ namespace TicketWatch
             Cfg.LastUpdateCheck = today;
             Cfg.Save();
             var latest = await Updates.LatestAsync();
-            if (latest == null) return;
-            if (Updates.IsNewer(latest.Value.Key, Assembly.GetExecutingAssembly().GetName().Version))
+            if (latest == null || !Updates.IsNewer(latest.Tag, Assembly.GetExecutingAssembly().GetName().Version)) return;
+            availableUpdate = latest;
+            Log.Write("Update available: " + latest.Tag);
+            Toast("TicketWatch " + latest.VersionText + " is available", "Click to update now - it takes a few seconds and keeps your tickets and settings.",
+                  ToolTipIcon.Info, null, () => InstallUpdate(true),
+                  new ToastSpec { Launch = LinkHandler.Update }.Button("Update now", LinkHandler.Update).Button("What's new", Project.Url + "/blob/main/CHANGELOG.md"));
+        }
+
+        /// <summary>Settings > Install & app > Check now.</summary>
+        public async void CheckForUpdateNow(IWin32Window owner)
+        {
+            var latest = await Updates.LatestAsync();
+            if (latest == null) { MessageBox.Show(owner, "Couldn't reach GitHub to check for updates. Try again later.", "TicketWatch"); return; }
+            if (!Updates.IsNewer(latest.Tag, Assembly.GetExecutingAssembly().GetName().Version))
             {
-                Log.Write("Update available: " + latest.Value.Key);
-                Toast("TicketWatch update available", "Version " + latest.Value.Key.TrimStart('v') + " is out. Click to open the download page.",
-                      ToolTipIcon.Info, latest.Value.Value);
+                MessageBox.Show(owner, "You have the latest version (" + Version + ").", "TicketWatch", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+            availableUpdate = latest;
+            InstallUpdate(true, owner);
+        }
+
+        bool updating;
+
+        /// <summary>Downloads the new version, checks it, swaps it in and restarts. Falls back to the download page if anything fails.</summary>
+        public async void InstallUpdate(bool ask, IWin32Window owner = null)
+        {
+            var r = availableUpdate;
+            if (r == null || updating) return;
+            if (ask && MessageBox.Show(owner, "Update TicketWatch from " + Version + " to " + r.VersionText + " now?\n\n" +
+                                       "TicketWatch restarts. Your tickets, logins and settings are kept.", "TicketWatch",
+                                       MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            updating = true;
+            try
+            {
+                Toast("Updating TicketWatch", "Downloading version " + r.VersionText + "...");
+                string file = await Updates.DownloadAsync(r);
+                Updates.SwapIn(file, Paths.ExePath);
+                if (Installer.RunningInstalled) Installer.RefreshEntry();
+                Log.Write("Updated to " + r.VersionText + " - restarting.");
+                Process.Start(Paths.ExePath, "--restarted --updated");
+                ExitApp();
+            }
+            catch (Exception ex)
+            {
+                Log.Write("Update failed: " + ex.GetBaseException().Message);
+                if (MessageBox.Show(owner, "The update couldn't be installed automatically:\n" + ex.GetBaseException().Message +
+                                    "\n\nOpen the download page instead?", "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                    OpenUrl(r.PageUrl);
+            }
+            finally { updating = false; }
         }
 
         void ImportHistoryIfNeeded()
@@ -769,6 +871,7 @@ namespace TicketWatch
         {
             var same = Cfg.Watches.FirstOrDefault(x => x.Url == w.Url && x.Mode == w.Mode && x.PickPath == w.PickPath);
             if (same != null) Cfg.Watches.Remove(same);
+            w.Naming = "2";
             Cfg.Watches.Add(w);
             unread = false;
             Cfg.Save();
@@ -869,6 +972,7 @@ namespace TicketWatch
                 miStatus, miTimes, new ToolStripSeparator(),
                 open, miCheckNow, miWatches, new ToolStripSeparator(),
                 Item("Settings...", () => OpenSettings(null)), test, Item("Ticket history", () => OpenSettings("History")),
+                (miUpdate = Item("Update", () => InstallUpdate(true))),
                 new ToolStripSeparator(),
                 miPause, Item("Restart", Restart), Item("Exit", ExitApp)
             });
@@ -925,6 +1029,8 @@ namespace TicketWatch
 
             miCheckNow.Enabled = Cfg.Watches.Count > 0 && !Checking;   // when paused it offers to resume
             miPause.Checked = Cfg.Paused;
+            miUpdate.Visible = availableUpdate != null;
+            if (availableUpdate != null) miUpdate.Text = "Update to " + availableUpdate.VersionText + "...";
         }
 
         public void OpenSettings(string tab)
@@ -943,6 +1049,49 @@ namespace TicketWatch
         }
 
         // ------------------------------------------------------------------ install / uninstall
+
+        static string ArgAfter(string name)
+        {
+            var a = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(a, name);
+            return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
+        }
+
+        /// <summary>Notification buttons start "TicketWatch.exe --url ticketwatch://..."; that copy hands the link to us.</summary>
+        void ListenForLinks()
+        {
+            try
+            {
+                linkSignal = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.AutoReset, LinkHandler.SignalName);
+                System.Threading.ThreadPool.RegisterWaitForSingleObject(linkSignal, (st, timedOut) =>
+                {
+                    string link = LinkHandler.TakeRequest();
+                    if (link != null) try { marshal.BeginInvoke((Action)(() => HandleLink(link))); } catch { }
+                }, null, -1, false);
+            }
+            catch (Exception ex) { Log.Write("Notification buttons unavailable: " + ex.Message); }
+        }
+
+        /// <summary>Only TicketWatch's own few actions; "open" only opens pages you watch (a web page can't make it open anything else).</summary>
+        void HandleLink(string link)
+        {
+            var p = LinkHandler.Parse(link);
+            if (p == null || exiting) return;
+            switch (p.Value.Key)
+            {
+                case "open":
+                    string url = p.Value.Value;
+                    OpenMain(Cfg.Watches.Any(w => w.Url == url) ? url : null);
+                    break;
+                case "update":
+                    if (availableUpdate != null) InstallUpdate(true); else CheckForUpdateNow(null);
+                    break;
+                case "settings":
+                    var pages = new[] { "Tickets", "Checking", "Alerts", "Phone & Discord", "Install & app", "History" };
+                    OpenSettings(pages.Contains(p.Value.Value) ? p.Value.Value : null);
+                    break;
+            }
+        }
 
         /// <summary>Another TicketWatch (an upgrade, or the uninstaller) can ask this one to exit.</summary>
         void ListenForExitRequest()
@@ -1143,6 +1292,7 @@ namespace TicketWatch
             tray.Visible = false;
             tray.Dispose();
             if (exitSignal != null) exitSignal.Dispose();
+            if (linkSignal != null) linkSignal.Dispose();
             Log.Write("TicketWatch exited.");
             ExitThread();
         }
