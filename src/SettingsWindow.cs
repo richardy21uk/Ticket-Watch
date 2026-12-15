@@ -57,7 +57,8 @@ namespace TicketWatch
             AutoScaleMode = AutoScaleMode.None;   // sizes are scaled by Ui.S
             Text = "TicketWatch settings";
             Font = Ui.Body;
-            Size = new Size(Ui.S(980), Ui.S(720));
+            var work = Screen.PrimaryScreen.WorkingArea;
+            Size = new Size(Math.Min(Ui.S(980), work.Width - 40), Math.Min(Ui.S(860), work.Height - 40));
             MinimumSize = new Size(Ui.S(760), Ui.S(520));
             StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Paths.ExePath); } catch { }

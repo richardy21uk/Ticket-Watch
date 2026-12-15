@@ -124,6 +124,7 @@ namespace TicketWatch
             }
             var min = new Size(0, y + scrolled + Inset.Bottom);
             if (AutoScrollMinSize != min) AutoScrollMinSize = min;
+            base.OnLayout(e);   // shows/updates the scrollbar
         }
 
         protected override void OnResize(EventArgs e) { base.OnResize(e); PerformLayout(); }

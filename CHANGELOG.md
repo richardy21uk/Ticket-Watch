@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.1
+
+- Settings pages now scroll, so everything below the window's edge (volume, quiet hours, your own sound, and more on other pages) can be reached. The window also opens taller when the screen has room.
+
 ## 3.4.0
 
 - **New Settings window.** Pages down the left (Tickets, Checking, Alerts, Phone & Discord, Install & app, History) and one setting per row with a switch or control on the right, in light or dark. Fixes the sound lists and volume slider that weren't showing, and the "Phone _Discord" tab name.
