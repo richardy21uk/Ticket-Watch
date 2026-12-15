@@ -156,7 +156,16 @@ namespace TicketWatch
 
         static TextBox Box(string value, bool secret = false, int width = 330)
         {
-            return new TextBox { Text = value ?? "", Width = Ui.S(width), Font = Ui.Body, UseSystemPasswordChar = secret };
+            var b = new TextBox { Text = value ?? "", Width = Ui.S(width), Font = Ui.Body, UseSystemPasswordChar = secret };
+            // Ctrl+A selects everything (Windows' hidden-text boxes don't do it by themselves)
+            b.KeyDown += (s, e) => { if (e.Control && e.KeyCode == Keys.A) { b.SelectAll(); e.SuppressKeyPress = true; } };
+            return b;
+        }
+
+        /// <summary>A text box with a Clear button beside it, so secrets can be removed without selecting hidden text.</summary>
+        static Control WithClear(TextBox b)
+        {
+            return Ui.Inline(b, Ui.Button("Clear", () => { b.Clear(); b.Focus(); }));
         }
 
         static LinkLabel Link(string text, string url)
@@ -360,8 +369,8 @@ namespace TicketWatch
             Section(p, "Discord", "In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. " +
                                   "For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.");
             card = NewCard(p);
-            card.Add(new SettingRow("Webhook address", null, discordHook = Box(c.DiscordWebhook, true)));
-            card.Add(new SettingRow("Your user ID (to ping you)", null, discordUser = Box(c.DiscordUserId)));
+            card.Add(new SettingRow("Webhook address", null, WithClear(discordHook = Box(c.DiscordWebhook, true, 260))));
+            card.Add(new SettingRow("Your user ID (to ping you)", null, WithClear(discordUser = Box(c.DiscordUserId, false, 260))));
             card.Add(new SettingRow("Send a test message", null, Ui.Button("Test Discord", () => Test("Discord"))));
 
             Section(p, "ntfy (free phone notifications)", "Install the ntfy app, subscribe to a topic name only you know, and enter it here.");
@@ -372,14 +381,14 @@ namespace TicketWatch
 
             Section(p, "Telegram", "Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.");
             card = NewCard(p);
-            card.Add(new SettingRow("Bot token", null, tgToken = Box(c.TelegramToken, true)));
+            card.Add(new SettingRow("Bot token", null, WithClear(tgToken = Box(c.TelegramToken, true, 260))));
             card.Add(new SettingRow("Chat ID", null, tgChat = Box(c.TelegramChatId)));
             card.Add(new SettingRow("Send a test message", null, Ui.Inline(Link("How?", "https://core.telegram.org/bots/tutorial#obtain-your-bot-token"), Ui.Button("Test Telegram", () => Test("Telegram")))));
 
             Section(p, "Pushover", "Paid app with a free trial. Use your user key and an application token you create on pushover.net.");
             card = NewCard(p);
-            card.Add(new SettingRow("User key", null, poUser = Box(c.PushoverUser, true)));
-            card.Add(new SettingRow("App token", null, poToken = Box(c.PushoverToken, true)));
+            card.Add(new SettingRow("User key", null, WithClear(poUser = Box(c.PushoverUser, true, 260))));
+            card.Add(new SettingRow("App token", null, WithClear(poToken = Box(c.PushoverToken, true, 260))));
             card.Add(new SettingRow("Send a test message", null, Ui.Inline(Link("pushover.net", "https://pushover.net/"), Ui.Button("Test Pushover", () => Test("Pushover")))));
 
             p.Add(new TextBlock("Keep these addresses and keys private - anyone with them can send messages to you.", Ui.Small, true), Ui.S(16));

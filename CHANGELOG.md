@@ -7,6 +7,7 @@
 - **One-click updates.** When an update is out, click the notification (or Update in the tray menu, or Settings > Install & app > Check now). TicketWatch downloads it from GitHub, checks it against the release's SHA-256 checksum and version number, swaps it in and restarts.
 - **Notifications with buttons** (installed copy): Open ticket and Open in browser on changes, Sign in when you're signed out, Update now for updates. They stay in Windows' notification centre, and each "no change" notification replaces the last one. Switch back to classic tray balloons in Settings > Alerts.
 - **Main window restyled** to match the Settings window.
+- Settings > Phone & Discord: **Clear** buttons beside each address, token and key, and Ctrl+A now works in the hidden boxes, so details can be removed reliably.
 - The log now records each check's result and no longer notes a muted sound after every check during quiet hours. Versions now show all three numbers (3.5.0).
 
 ## 3.4.2
