@@ -182,53 +182,62 @@ namespace TicketWatch
             try { Process.Start(url); } catch (Exception ex) { Log.Write("Couldn't open " + url + ": " + ex.Message); }
         }
 
-        // ------------------------------------------------------------------ HQ clocks
+        // ------------------------------------------------------------------ support-centre clocks
 
-        static readonly Dictionary<string, string[]> ZoneAbbr = new Dictionary<string, string[]>
+        static TimeZoneInfo Zone(string[] z)
         {
-            { "Pacific Standard Time", new[] { "PST", "PDT" } }, { "Eastern Standard Time", new[] { "EST", "EDT" } },
-            { "Romance Standard Time", new[] { "CET", "CEST" } }, { "GMT Standard Time", new[] { "GMT", "BST" } },
-        };
-        static readonly Dictionary<string, string> IanaFallback = new Dictionary<string, string>
-        {
-            { "Pacific Standard Time", "America/Los_Angeles" }, { "Eastern Standard Time", "America/New_York" },
-            { "Romance Standard Time", "Europe/Paris" }, { "GMT Standard Time", "Europe/London" },
-        };
-
-        static TimeZoneInfo Zone(string id)
-        {
-            try { return TimeZoneInfo.FindSystemTimeZoneById(id); } catch { }
-            string iana;
-            if (IanaFallback.TryGetValue(id, out iana)) try { return TimeZoneInfo.FindSystemTimeZoneById(iana); } catch { }
+            try { return TimeZoneInfo.FindSystemTimeZoneById(z[0]); } catch { }
+            try { return TimeZoneInfo.FindSystemTimeZoneById(z[1]); } catch { }
             return null;
         }
 
-        /// <summary>The HQs of the companies being watched (Blizzard when nothing is watched yet), at most 3.</summary>
-        IEnumerable<SiteProfile> ClockSites()
+        /// <summary>
+        /// Clocks to show: the site open in the TicketWatch window first (if any), then the watched pages',
+        /// one per support centre, at most 3. Each page gets the centre for its region (e.g. Blizzard EU -> Cork).
+        /// </summary>
+        List<KeyValuePair<SiteProfile, SupportCentre>> ClockSites(bool includeWindow)
         {
-            var list = Cfg.Watches.Select(w => w.Profile).Where(p => p.HqZone != null)
-                          .GroupBy(p => p.HqCity).Select(g => g.First()).Take(3).ToList();
-            if (list.Count == 0) list.Add(Sites.Get("blizzard"));
+            var urls = new List<string>();
+            if (includeWindow && main != null && !main.IsDisposed)
+            {
+                string u = main.BrowsingUrl;
+                if (!string.IsNullOrEmpty(u)) urls.Add(u);
+            }
+            urls.AddRange(Cfg.Watches.Select(w => w.Url));
+            var list = new List<KeyValuePair<SiteProfile, SupportCentre>>();
+            foreach (var u in urls)
+            {
+                var p = Sites.ForUrl(u);
+                var c = p.CentreFor(u);
+                if (c == null || list.Any(x => x.Value.City == c.City && x.Key.Key == p.Key)) continue;
+                list.Add(new KeyValuePair<SiteProfile, SupportCentre>(p, c));
+                if (list.Count == 3) break;
+            }
             return list;
         }
 
-        string ClockText(SiteProfile p, bool seconds)
+        /// <summary>e.g. "Blizzard EU customer service (Cork, Ireland): Tue 00:55 GMT - same as you"</summary>
+        static string ClockText(SiteProfile p, SupportCentre c, bool seconds)
         {
-            var zone = Zone(p.HqZone);
-            if (zone == null) return p.Name.Split(' ')[0] + " HQ time unavailable";
+            string who = p.Name.Split(' ')[0] + " " + c.Label + " (" + c.City + ")";
+            var zone = Zone(c.Zone);
+            if (zone == null) return who + ": time unavailable";
             DateTime local = DateTime.Now;
             DateTime there = TimeZoneInfo.ConvertTime(local, TimeZoneInfo.Local, zone);
-            string[] ab;
-            string abbr = ZoneAbbr.TryGetValue(p.HqZone, out ab) ? ab[zone.IsDaylightSavingTime(there) ? 1 : 0] : "";
+            string abbr = c.Zone[zone.IsDaylightSavingTime(there) ? 3 : 2];
             double diff = Math.Round((local - there).TotalHours * 2) / 2;
             string rel = diff == 0 ? "same as you" : diff > 0 ? Fmt(diff) + "h behind you" : Fmt(-diff) + "h ahead of you";
-            return p.Name.Split(' ')[0] + " HQ (" + p.HqCity + "): " +
-                   there.ToString(seconds ? "ddd HH:mm:ss" : "ddd HH:mm", CultureInfo.InvariantCulture) + " " + abbr + " - " + rel;
+            return who + ": " + there.ToString(seconds ? "ddd HH:mm:ss" : "ddd HH:mm", CultureInfo.InvariantCulture) + " " + abbr + " - " + rel;
         }
 
         static string Fmt(double h) { return h.ToString("0.#", CultureInfo.InvariantCulture); }
 
-        public string ClocksText(bool seconds) { return string.Join("     ", ClockSites().Select(p => ClockText(p, seconds)).ToArray()); }
+        public string ClocksText(bool seconds, bool includeWindow = true)
+        {
+            var sites = ClockSites(includeWindow);
+            if (sites.Count == 0) return includeWindow ? "Choose a support site in 'Go to' to see the local time where its support team works." : "";
+            return string.Join("     ", sites.Select(x => ClockText(x.Key, x.Value, seconds)).ToArray());
+        }
 
         void OnClockTick()
         {
@@ -614,7 +623,7 @@ namespace TicketWatch
 
         // ------------------------------------------------------------------ phone / Discord alerts
 
-        string Footer() { return ClocksText(false).Replace("     ", "  |  "); }
+        string Footer() { return ClocksText(false, false).Replace("     ", "  |  "); }
 
         async void Remote(string title, string text, AlertKind kind, int color)
         {
@@ -810,9 +819,9 @@ namespace TicketWatch
             string next = Cfg.Paused ? "paused" : Checking ? "checking now..." : nextCheck > DateTime.MinValue ? nextCheck.ToString("HH:mm") : "-";
             miTimes.Text = "Last checked " + FormatTime(Cfg.LastChecked) + "  -  next " + next;
             int clockAt = m.Items.IndexOf(miTimes) + 1;
-            foreach (var p in ClockSites())
+            foreach (var x in ClockSites(false))
             {
-                var it = Item(ClockText(p, false)); it.Enabled = false;
+                var it = Item(ClockText(x.Key, x.Value, false)); it.Enabled = false;
                 m.Items.Insert(clockAt++, it); extraTopItems.Add(it);
             }
 

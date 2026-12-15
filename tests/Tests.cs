@@ -207,6 +207,21 @@ namespace TicketWatch
             Eq("older", false, Updates.IsNewer("3.0", new Version(3, 1, 0, 0)));
             Eq("garbage tag", false, Updates.IsNewer("latest", new Version(3, 1, 0, 0)));
 
+            // --- 3.2: support-centre clocks (region from the address, else this PC's time zone)
+            Func<string, string> city = u => { var sc = Sites.ForUrl(u).CentreFor(u); return sc == null ? null : sc.City; };
+            Eq("blizzard eu", "Cork, Ireland", city("https://eu.support.blizzard.com/en/tickets"));
+            Eq("blizzard us", "Austin, TX", city("https://us.support.blizzard.com/en/tickets"));
+            Eq("ea en-gb", "Galway, Ireland", city("https://help.ea.com/en-gb/my-cases/"));
+            Eq("ea en-us", "Austin, TX", city("https://help.ea.com/en-us/my-cases/"));
+            Eq("ubisoft gb", "Newcastle, UK", city("https://www.ubisoft.com/en-gb/help"));
+            Eq("ubisoft us", "Cary, NC", city("https://www.ubisoft.com/en-us/help"));
+            Eq("steam everywhere", "Bellevue, WA", city("https://help.steampowered.com/en/wizard/HelpRequests"));
+            Eq("activision", "El Segundo, CA", city("https://support.activision.com/uk/en/my-cases"));
+            Eq("unknown site", null, city("https://help.example.org/tickets"));
+            double off = TimeZoneInfo.Local.BaseUtcOffset.TotalHours;
+            Eq("no hint uses PC time zone", off >= -1.5 && off <= 5 ? "Cork, Ireland" : "Austin, TX", city("https://support.blizzard.com/"));
+            Eq("every site has a centre", true, Sites.All.Where(s => s.Key != "other").All(s => s.Centres.Length > 0));
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

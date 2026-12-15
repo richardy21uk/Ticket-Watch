@@ -34,7 +34,7 @@ You can watch several pages at once, e.g. a Blizzard appeal and a Steam refund.
 - Detects when a site signs you out and asks you to log in again
 - Checks off-screen without taking focus, so a full-screen game isn't interrupted
 - Checks 1 minute after the PC wakes from sleep, and retries a failed check after 2 minutes
-- Clock(s) showing the local time at the HQ of the companies you're watching
+- Clock(s) showing the local time where each company's support team works, matched to your region (e.g. Blizzard EU tickets: Cork, Ireland; US: Austin, Texas), or its HQ where no support centre is known
 - **Report a detection problem**: makes a privacy-safe outline of a page for a GitHub issue. You see it before anything is shared.
 - Optional update check (off by default)
 - One small `.exe` with no installer; needs Windows 10/11 (.NET Framework 4.8 and Edge WebView2 are built in)
@@ -104,7 +104,7 @@ The source is in `src/`:
 | `MainWindow.cs` | The window, Go to, Watch this page, Point at status, Report |
 | `SettingsWindow.cs` | The Settings window and the report preview |
 | `TicketParser.cs` | Status words (8 languages), ticket numbers, change detection (no Windows code; unit-tested) |
-| `Sites.cs` | Site profiles: starting page, hint, ticket-number format, HQ time zone |
+| `Sites.cs` | Site profiles: starting page, hint, ticket-number format, support centres and their time zones |
 | `Notifier.cs` | ntfy / Telegram / Pushover / Discord messages |
 | `History.cs` | Status timelines |
 | `Sound.cs` | Alert sounds |

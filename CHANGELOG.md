@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2
+- The clock now shows the local time where each company's support team works, by region: Blizzard (Cork / Austin), EA (Galway / Austin), Ubisoft (Newcastle / Cary), Riot (Dublin / Los Angeles), Activision (El Segundo), Rockstar (New York); other sites show their HQ, labelled as such
+- The region comes from the support site's address (e.g. eu.support.blizzard.com), otherwise from your PC's time zone
+- Fixed: the window's clock always showed Blizzard; it now follows the site you're on
+
 ## 3.1
 - 8 alert sounds (fog horn, ship's bell, klaxon, siren, alarm clock, gong, retro jingle, gentle chime) or your own .wav, with a volume setting; separate sounds for changes and every check
 - Phone alerts via ntfy, Telegram and Pushover, alongside Discord

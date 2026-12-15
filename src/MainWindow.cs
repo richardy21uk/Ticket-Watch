@@ -169,6 +169,16 @@ namespace TicketWatch
             Activate();
         }
 
+        /// <summary>The http(s) page showing in the window right now, for the support-centre clock.</summary>
+        public string BrowsingUrl
+        {
+            get
+            {
+                try { string u = CurrentUrl(); return u != null && u.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? u : null; }
+                catch { return null; }
+            }
+        }
+
         string CurrentUrl()
         {
             Uri src = view == null ? null : Wv2.Source(view);
