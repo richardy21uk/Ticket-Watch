@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.1
+
+- Fixed: on a page with one ticket, TicketWatch could take the site's error banner (Steam's "An error occurred... Try Again") as the ticket's name, and count page furniture as ticket details. A ticket's row now stops at a real row, before headings and column titles, and error banners are never used. Tickets named wrongly by 3.5.0 get their proper name back quietly, with no false alert.
+- Fixed: a harmless error logged when the old copy closed during an update.
+- Notifications with buttons: if Windows hasn't registered the Start menu shortcut yet (right after installing or updating), TicketWatch tries again a couple of minutes later instead of using tray balloons until restart.
+
 ## 3.5.0
 
 - **New replies and updates.** TicketWatch now also alerts you when a ticket gets a new reply or update while its status stays the same. It notices a changed last-updated date or reply count, and a "... ago" time that jumps back (for example from "1 week ago" to "2 hours ago"). You can turn this off in Settings > Alerts.

@@ -22,6 +22,10 @@ const pages = {
 <div class="help_request_row"><div class="help_request_title">Refund</div><div class="help_request_id">HT-ZZZZ-9999-AA11</div><div class="help_request_status">Closed</div></div></body>`, null],
  steamReal: [`<body><div class="help_request_list"><a class="help_request_row" href="/en/tickets/ticket/1234-ABCD-5678"><div>Steam Support</div><div>I am having trouble with Big Picture</div><div>Open</div><div>Dec 15</div></a>
 <a class="help_request_row" href="/en/tickets/ticket/9999-ZZZZ-0000"><div>Steam Support</div><div>Refund for a game I bought</div><div>Closed</div><div>Nov 2, 2026</div></a></div></body>`, null],
+ steamOneWithError: [`<body><div class="page_content"><div class="breadcrumbs"><a href="/">Home</a> <span>&gt;</span> <span>Error</span></div>
+<div class="error_box"><div>An error occurred trying to handle that request. Please give it another try.</div><a href="#">Try Again</a></div>
+<h2>My Recent Help Requests</h2><div class="help_request_list"><div class="hdr"><div>DATE CREATED</div><div>STATUS</div><div>MESSAGE</div></div>
+<div class="help_request"><div>Dec 15</div><div>Open</div><div>I am having trouble with Big Picture</div><div>Steam</div></div></div></div></body>`, null],
  noIds: [`<body><ul><li><span>Login problem</span> <em>In progress</em></li><li><span>Payment</span> <em>Closed</em></li></ul></body>`, null],
  zendeskDe: [`<body><header><span>Neu</span></header><h1>Meine Anfragen</h1><select><option>Offen</option><option>Gelöst</option></select>
 <table><tr><th>Betreff</th><th>ID</th><th>Status</th></tr>
@@ -35,6 +39,7 @@ const expected = {
   blizzardTable: 'EU107708348=Opened; EU107665461=Resolved', blizzardDivs: 'EU107708348=Opened; EU107665461=Resolved',
   zendesk: '#1234567=Awaiting your reply; #1230000=Solved', eaCases: '253361987=Waiting for player; 253300011=New',
   steamList: 'HT-ABCD-1234-EF56=Waiting on Steam Support; HT-ZZZZ-9999-AA11=Closed', noIds: 'Login problem=In progress; Payment=Closed',
+  steamOneWithError: 'I am having trouble with Big Picture=Open',
   steamReal: 'I am having trouble with Big Picture=Open; Refund for a game I bought=Closed', pick: '',
   zendeskDe: '#7654321=Wartet auf Ihre Antwort; #7654000=Gelöst', casesFr: '253361111=En attente de votre réponse; 253360000=Résolu' };
 let failures = 0;

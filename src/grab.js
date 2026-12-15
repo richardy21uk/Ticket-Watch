@@ -41,15 +41,29 @@
   }
   var DATEISH = /^(?:\d{1,4}[\/.\-]\d{1,2}(?:[\/.\-]\d{1,4})?|[A-Za-z]{3,9}\.? \d{1,2}(?:, \d{4})?|\d{1,2} [A-Za-z]{3,9}\.?(?: \d{4})?)(?:,? \d{1,2}:\d{2}.*)?$/;
   function looksLikeTitle(s) {
-    return s.length >= 8 && s.length <= 120 && s.split(' ').length >= 3 && !DATEISH.test(s) && !/\bago\b/i.test(s) && !statusRe.test(s);
+    return s.length >= 8 && s.length <= 120 && s.split(' ').length >= 3 && !DATEISH.test(s) && !/\bago\b/i.test(s) && !statusRe.test(s) && !ERRORISH.test(s);
   }
+  // a site's error banner, not a ticket (a ticket titled "Error 51 when I log in" is still a title)
+  var ERRORISH = /\ban error (?:has )?occurred\b|\berror occurred\b|\btry again\b|\bsomething went wrong\b|\bplease give it another\b/i;
+  var HEADERWORD = /^(status|state|ticket status|request status|estado|statut|stato|zustand)$/i;
+  var ROWTAG = /^(TR|LI|A|ARTICLE)$/, ROWROLE = /^(row|listitem|article)$/;
   function countIn(el, list) { var c = 0; for (var i = 0; i < list.length; i++) if (el.contains(list[i])) c++; return c; }
-  // climb from a leaf to the largest ancestor that contains only this one marker = its row
+  // a section with headings or column titles (like "STATUS") is bigger than one ticket's row
+  function hasHeading(el) {
+    if (el.querySelector && el.querySelector('h1,h2,th,[role=columnheader]')) return true;   // h3+ can be a card's own title
+    var all = el.getElementsByTagName ? el.getElementsByTagName('*') : [];
+    for (var i = 0; i < all.length && i < 400; i++)
+      if (!all[i].children.length && HEADERWORD.test(clean(all[i].textContent))) return true;
+    return false;
+  }
+  // climb from a status leaf to its ticket's row: stop at a real row (table row, list item, link),
+  // before a section with headings or column titles, before another ticket's status, or when it gets long
   function rowOf(el, markers) {
     var row = el;
     for (var d = 0; d < 12 && row.parentElement && row.parentElement !== document.body; d++) {
+      if (row !== el && (ROWTAG.test(row.tagName) || ROWROLE.test(row.getAttribute && row.getAttribute('role') || ''))) break;
       var p = row.parentElement;
-      if (countIn(p, markers) > 1 || (p.textContent || '').length > 3000) break;
+      if (countIn(p, markers) > 1 || (p.textContent || '').length > 1500 || hasHeading(p)) break;
       row = p;
     }
     return row;
@@ -66,9 +80,13 @@
     var row = rowOf(sl[j].el, markers), cells = texts(row), key = null;
     var m = cells.join(' | ').match(keyRe);   // join pieces with a separator so words don't run together
     if (m) key = m[0];
-    // no ticket number: use the row's title - the first phrase of 3+ words (a label like "Steam Support" isn't a title)
-    if (!key) for (var k = 0; k < cells.length; k++) if (cells[k] !== sl[j].s && looksLikeTitle(cells[k])) { key = cells[k].slice(0, 60); break; }
-    if (!key) for (var k2 = 0; k2 < cells.length; k2++) if (cells[k2] !== sl[j].s && cells[k2].length > 2) { key = cells[k2].slice(0, 60); break; }
+    // no ticket number: use the row's title - the phrase of 3+ words nearest the status
+    // (a label like "Steam Support" isn't a title, and an error message never is)
+    var si = cells.indexOf(sl[j].s), best = -1;
+    if (!key) for (var k = 0; k < cells.length; k++)
+      if (k !== si && looksLikeTitle(cells[k]) && (best < 0 || Math.abs(k - si) < Math.abs(best - si))) best = k;
+    if (!key && best >= 0) key = cells[best].slice(0, 60);
+    if (!key) for (var k2 = 0; k2 < cells.length; k2++) if (k2 !== si && cells[k2].length > 2 && !ERRORISH.test(cells[k2])) { key = cells[k2].slice(0, 60); break; }
     if (!key) key = 'Ticket';
     var base = key, n = 2;
     while (usedKeys[key]) key = base + ' (' + (n++) + ')';

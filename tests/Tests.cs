@@ -356,6 +356,15 @@ namespace TicketWatch
             Eq("link: unknown action ignored", false, LinkHandler.Parse("ticketwatch://delete?all=1").HasValue);
             Eq("link: other schemes ignored", false, LinkHandler.Parse("https://evil.example").HasValue);
 
+            // --- 3.5.1: error banners never count as ticket details
+            Eq("error banner left out of details", "Dec 15",
+               TicketParser.ActivitySig(new List<string> { "An error occurred trying to handle that request. Please give it another try.", "Try Again", "Dec 15", "Open", "I am having trouble" }, "I am having trouble", "Open"));
+            Eq("a title mentioning an error is kept", "Error 51 when I launch the game",
+               TicketParser.ActivitySig(new List<string> { "Error 51 when I launch the game", "Open" }, "X", "Open"));
+            Eq("bad 3.5.0 name renamed quietly in 3.5.1", true, TicketParser.LooksRenamed(
+               Tickets.FromStatusString("An error occurred trying to handle that request. Please give=Open"),
+               Tickets.FromStatusString("I am having trouble with Big Picture=Open")));
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

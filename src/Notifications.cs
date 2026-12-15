@@ -37,7 +37,7 @@ namespace TicketWatch
 
         static object notifier;
         static Type xmlType, toastType;
-        static bool initTried;
+        static DateTime nextTry = DateTime.MinValue;
 
         /// <summary>The notification XML (pure, for tests). Text is escaped; at most 3 buttons.</summary>
         public static string BuildXml(string title, string text, ToastSpec spec)
@@ -87,8 +87,8 @@ namespace TicketWatch
         public static bool Init()
         {
             if (notifier != null) return true;
-            if (initTried) return false;
-            initTried = true;
+            if (DateTime.Now < nextTry) return false;
+            nextTry = DateTime.Now.AddMinutes(2);   // Windows can take a moment to register a new Start menu shortcut: try again later
             try
             {
                 if (!Installer.RunningInstalled || !Installer.HasStartMenuShortcut) return false;
@@ -135,7 +135,7 @@ namespace TicketWatch
             catch (Exception ex)
             {
                 Log.Write("Couldn't show a Windows notification, using a tray balloon: " + ex.GetBaseException().Message);
-                notifier = null;   // don't keep trying this run
+                notifier = null;
                 return false;
             }
         }

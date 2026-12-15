@@ -53,7 +53,8 @@ namespace TicketWatch
 
         public bool Checking;
         bool unread, exiting, hadSuccess, retryPending, toastShown, waitingForFullScreen;
-        bool testUnread;        // the orange "!" is only from Test > Simulate, so it clears itself
+        bool testUnread;
+        const string NamingVersion = "3";   // bump when ticket naming rules change (3.5.0 = "2", 3.5.1 = "3")        // the orange "!" is only from Test > Simulate, so it clears itself
         bool recheckWanted;     // a check was asked for while one was running: run another straight after
         readonly Random rng = new Random();
         readonly Timer fullScreenTimer = new Timer { Interval = 30000 };
@@ -468,6 +469,7 @@ namespace TicketWatch
 
         void Complete(List<KeyValuePair<Watch, CheckResult>> results)
         {
+            if (exiting) { Checking = false; return; }   // closing (e.g. switching to the installed copy): nothing to show
             Checking = false;
             toastShown = false;
             var changes = new List<string>();
@@ -597,9 +599,9 @@ namespace TicketWatch
             var prevActivity = Tickets.ActivityFromString(w.LastActivity);
             var prevRecent = Tickets.RecentFromString(w.LastRecent);
             string old = w.LastStatus ?? "";
-            if (w.Naming != "2")
+            if (w.Naming != NamingVersion)
             {
-                // first check since 3.5 changed how untitled tickets are named: carry the old names over quietly
+                // first check since an update changed how untitled tickets are named: carry the old names over quietly
                 if (w.Mode != "picked" && TicketParser.LooksRenamed(prev, now))
                 {
                     Log.Write(w.Name + ": ticket names updated (" + string.Join(", ", prev.Ids.ToArray()) + " -> " + string.Join(", ", now.Ids.ToArray()) + ").");
@@ -607,7 +609,7 @@ namespace TicketWatch
                     prevActivity = new Dictionary<string, string>();
                     prevRecent = new Dictionary<string, DateTime>();
                 }
-                w.Naming = "2";
+                w.Naming = NamingVersion;
             }
             string status;
             if (now.Count > 0) status = now.Join(", ");
@@ -871,7 +873,7 @@ namespace TicketWatch
         {
             var same = Cfg.Watches.FirstOrDefault(x => x.Url == w.Url && x.Mode == w.Mode && x.PickPath == w.PickPath);
             if (same != null) Cfg.Watches.Remove(same);
-            w.Naming = "2";
+            w.Naming = NamingVersion;
             Cfg.Watches.Add(w);
             unread = false;
             Cfg.Save();
@@ -908,6 +910,7 @@ namespace TicketWatch
 
         public void UpdateTray()
         {
+            if (exiting) return;
             string key = Cfg.Paused ? "Paused"
                        : Cfg.Watches.Count == 0 ? "Setup"
                        : Cfg.Watches.Any(w => w.State == "LoggedOut") ? "LoggedOut"

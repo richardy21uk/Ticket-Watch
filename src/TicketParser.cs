@@ -341,6 +341,8 @@ namespace TicketWatch
             @"\bvor\b|\bheute\b|\bgestern\b|\bil y a\b|\baujourd|\bhier\b|\bhace\b|\bhoy\b|\bayer\b|\bhá\b|\bhoje\b|\bontem\b|\bfa\b|\boggi\b|\bieri\b|\btemu\b|\bdzisiaj\b|\bwczoraj\b|\bgeleden\b|\bvandaag\b|\bgisteren\b",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+        static readonly Regex Errorish = new Regex(@"\ban error (?:has )?occurred\b|\berror occurred\b|\btry again\b|something went wrong|please give it another", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
         /// <summary>
         /// A ticket row's other details (last-updated date, reply count, latest message...), minus its name, its status and
         /// anything relative like "2 hours ago" (that changes on its own). If this changes while the status stays the same,
@@ -354,7 +356,7 @@ namespace TicketWatch
             {
                 string c = Regex.Replace(raw ?? "", @"\s+", " ").Trim();
                 if (c.Length == 0 || c == key || c == status || (key != null && key.Length > 3 && c.Contains(key))) continue;
-                if (IsStatus(c) || Relative.IsMatch(c)) continue;
+                if (IsStatus(c) || Relative.IsMatch(c) || Errorish.IsMatch(c)) continue;
                 if (!keep.Contains(c)) keep.Add(c);
             }
             string s = string.Join(" | ", keep.ToArray());
