@@ -64,6 +64,7 @@ namespace TicketWatch
         readonly Notifier notifier;
         string pendingClickUrl;          // a notification that should open a web page when clicked
         SettingsWindow settingsWin;
+        System.Threading.EventWaitHandle exitSignal;
 
         ToolStripMenuItem miStatus, miTimes, miCheckNow, miWatches, miPause;
         readonly List<ToolStripItem> extraTopItems = new List<ToolStripItem>();
@@ -118,7 +119,12 @@ namespace TicketWatch
             clockTimer.Start();
             SystemEvents.PowerModeChanged += OnPowerModeChanged;
 
-            if (GetAutostart()) SetAutostart(true);   // keep the startup entry pointing at this exe
+            if (GetAutostart() && (Installer.RunningInstalled || !Installer.IsInstalled)) SetAutostart(true);   // keep the startup entry pointing at this exe
+            ListenForExitRequest();
+            if (Cfg.KeepIconVisible) { Later(4000, () => { if (!Installer.SetTrayIconVisible(true)) Later(60000, () => Installer.SetTrayIconVisible(true)); }); }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--installed") >= 0)
+                Later(2500, () => Toast("TicketWatch is installed", "Find it in the Start menu. You can delete the copy you downloaded.", ToolTipIcon.Info));
+            else Later(2000, OfferInstall);
             Log.Write("TicketWatch " + Version + " started. Watching " + Cfg.Watches.Count + " page(s).");
             Cfg.Save();   // writes any upgraded settings
             UpdateTray();
@@ -895,9 +901,98 @@ namespace TicketWatch
             settingsWin.ShowTab(tab);
         }
 
+        // ------------------------------------------------------------------ install / uninstall
+
+        /// <summary>Another TicketWatch (an upgrade, or the uninstaller) can ask this one to exit.</summary>
+        void ListenForExitRequest()
+        {
+            try
+            {
+                exitSignal = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.AutoReset, Installer.ExitEventName);
+                System.Threading.ThreadPool.RegisterWaitForSingleObject(exitSignal, (st, timedOut) =>
+                {
+                    try { marshal.BeginInvoke((Action)(() => { Log.Write("Asked to exit by another TicketWatch."); ExitApp(); })); } catch { }
+                }, null, -1, true);
+            }
+            catch (Exception ex) { Log.Write("Exit listener unavailable: " + ex.Message); }
+        }
+
+        /// <summary>First run from a download: offer to install. Running an older/newer copy: offer to update the installed one.</summary>
+        void OfferInstall()
+        {
+            if (exiting || Installer.RunningInstalled) { MarkOffered(); return; }
+            if (Installer.ThisIsNewerThanInstalled)
+            {
+                string mine = Installer.ThisVersion.ToString(3);
+                if (Cfg.UpdateInstalledDeclined == mine) return;
+                var v = Installer.InstalledVersion;
+                var r = MessageBox.Show("TicketWatch " + (v == null ? "" : v.ToString(3) + " ") + "is installed on this PC.\n\nUpdate it to version " + mine + "?",
+                                        "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (r == DialogResult.Yes) Install(Installer.HasDesktopShortcut, GetAutostart(), Cfg.KeepIconVisible);
+                else { Cfg.UpdateInstalledDeclined = mine; Cfg.Save(); }
+                return;
+            }
+            if (Installer.IsInstalled || Cfg.InstallOffered) return;
+            MarkOffered();
+            using (var w = new WelcomeWindow())
+            {
+                w.ShowDialog();
+                if (!w.SetUp) return;
+                Cfg.KeepIconVisible = w.TrayIcon.Checked;
+                Cfg.Save();
+                if (w.Install.Checked) { Install(w.Desktop.Checked, w.Startup.Checked, w.TrayIcon.Checked); return; }
+                SetAutostart(w.Startup.Checked);
+                Installer.SetTrayIconVisible(w.TrayIcon.Checked);
+            }
+        }
+
+        void MarkOffered() { if (!Cfg.InstallOffered) { Cfg.InstallOffered = true; Cfg.Save(); } }
+
+        /// <summary>Installs (or updates) the per-user copy, then restarts from it.</summary>
+        public void Install(bool desktopShortcut, bool startWithWindows, bool keepIconVisible)
+        {
+            Cfg.InstallOffered = true;
+            Cfg.KeepIconVisible = keepIconVisible;
+            Cfg.Save();
+            try { Installer.Install(desktopShortcut, startWithWindows); }
+            catch (Exception ex)
+            {
+                Log.Write("Install failed: " + ex);
+                MessageBox.Show("TicketWatch couldn't be installed:\n\n" + ex.GetBaseException().Message, "TicketWatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (Installer.RunningInstalled) { Toast("TicketWatch", "Install settings updated."); return; }
+            SwitchTo(Installer.InstalledExe, "--restarted --installed");
+        }
+
+        /// <summary>Close this copy and start the installed one.</summary>
+        public void SwitchToInstalled() { SwitchTo(Installer.InstalledExe, "--restarted"); }
+
+        void SwitchTo(string exe, string args)
+        {
+            try { Process.Start(exe, args); }
+            catch (Exception ex) { Log.Write("Couldn't start " + exe + ": " + ex.Message); MessageBox.Show("Couldn't start the installed TicketWatch:\n\n" + ex.Message, "TicketWatch"); return; }
+            ExitApp();
+        }
+
+        /// <summary>Asks, then uninstalls. Returns true if TicketWatch is closing.</summary>
+        public bool Uninstall(IWin32Window owner)
+        {
+            if (MessageBox.Show(owner, "Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.",
+                                "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return false;
+            bool data = MessageBox.Show(owner, "Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.",
+                                        "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+            try { Installer.Uninstall(data); }
+            catch (Exception ex) { MessageBox.Show(owner, "Uninstall failed:\n\n" + ex.Message, "TicketWatch"); return false; }
+            MessageBox.Show(owner, "TicketWatch has been uninstalled. It will close now.", "TicketWatch", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ExitApp();
+            return true;
+        }
+
         /// <summary>Called by the Settings window after OK (Cfg already holds the new values).</summary>
         public void ApplySettings(bool autostart)
         {
+            Installer.SetTrayIconVisible(Cfg.KeepIconVisible);
             SetInterval(Cfg.IntervalMinutes, false);   // restart the countdown with the new interval / variation setting
             if (!Cfg.SkipFullScreen && waitingForFullScreen) { fullScreenTimer.Stop(); waitingForFullScreen = false; Later(1000, StartCheck); }
             if (autostart != GetAutostart()) SetAutostart(autostart);
@@ -1005,6 +1100,7 @@ namespace TicketWatch
             if (keep != null) keep.Dispose();
             tray.Visible = false;
             tray.Dispose();
+            if (exitSignal != null) exitSignal.Dispose();
             Log.Write("TicketWatch exited.");
             ExitThread();
         }

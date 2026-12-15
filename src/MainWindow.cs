@@ -335,6 +335,27 @@ namespace TicketWatch
 
     static class Program
     {
+        const string MutexName = @"Local\TicketWatch_SingleInstance";
+
+        /// <summary>Run by Windows Settings > Apps > TicketWatch > Uninstall.</summary>
+        static void UninstallFromWindows()
+        {
+            if (MessageBox.Show("Uninstall TicketWatch from this PC?", "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            bool data = MessageBox.Show("Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.",
+                                        "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+            using (var mutex = new Mutex(false, MutexName))
+            {
+                bool free;
+                try { free = mutex.WaitOne(0); } catch (AbandonedMutexException) { free = true; }
+                if (!free) free = Installer.CloseOtherInstance(mutex, 20000);
+                if (!free) { MessageBox.Show("Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.", "TicketWatch"); return; }
+                try { Installer.Uninstall(data); }
+                catch (Exception ex) { MessageBox.Show("Uninstall failed:\n\n" + ex.Message, "TicketWatch"); return; }
+                finally { try { mutex.ReleaseMutex(); } catch { } }
+            }
+            MessageBox.Show("TicketWatch has been uninstalled.", "TicketWatch", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         [STAThread]
         static void Main(string[] args)
         {
@@ -343,18 +364,26 @@ namespace TicketWatch
             Application.SetCompatibleTextRenderingDefault(false);
             System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
 
+            if (Array.IndexOf(args, "--uninstall") >= 0) { UninstallFromWindows(); return; }
+
             bool restarted = Array.IndexOf(args, "--restarted") >= 0;
-            using (var mutex = new Mutex(false, @"Local\TicketWatch_SingleInstance"))
+            using (var mutex = new Mutex(false, MutexName))
             {
                 bool got;
                 try { got = mutex.WaitOne(restarted ? 20000 : 0); }
                 catch (AbandonedMutexException) { got = true; }
                 if (!got)
                 {
-                    MessageBox.Show("TicketWatch is already running.\n\nLook for its icon in the system tray (click the ^ arrow next to the clock).\n\n" +
-                                    "If you're upgrading from an older version, right-click its tray icon and choose Exit first.",
-                                    "TicketWatch", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
+                    var r = MessageBox.Show("TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\n" +
+                                            "Close that one and start this copy instead?",
+                                            "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button2);
+                    if (r != DialogResult.Yes) return;
+                    if (!Installer.CloseOtherInstance(mutex, 20000))
+                    {
+                        MessageBox.Show("The running TicketWatch didn't close (older versions can't be closed this way).\n\n" +
+                                        "Right-click its tray icon, choose Exit, then start this copy again.", "TicketWatch");
+                        return;
+                    }
                 }
                 try
                 {

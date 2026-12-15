@@ -7,29 +7,38 @@ using System.Windows.Forms;
 
 namespace TicketWatch
 {
-    /// <summary>Settings: Tickets, General, Alerts, Phone &amp; Discord, History. OK saves; Cancel discards
-    /// (ticket rename/remove on the Tickets tab take effect straight away).</summary>
+    /// <summary>Settings, laid out like Windows 11's own: pages listed on the left, each setting on its own row with the
+    /// switch or control on the right. Save applies everything; Cancel discards (ticket rename/remove and
+    /// install/uninstall take effect straight away).</summary>
     sealed class SettingsWindow : Form
     {
         readonly App app;
-        readonly TabControl tabs = new TabControl { Dock = DockStyle.Fill };
+        readonly NavList nav = new NavList();
+        readonly Panel host = new Panel { Dock = DockStyle.Fill, Tag = "page" };
+        readonly List<KeyValuePair<string, Control>> pages = new List<KeyValuePair<string, Control>>();
 
         // Tickets
         ListView tickets;
-        // General
-        ComboBox interval, theme;
-        CheckBox autostart, paused, updates, keepBrowser, randomise, skipFullScreen, lightChecks;
+        // Checking
+        ComboBox interval;
+        Toggle randomise, skipFullScreen, lightChecks, paused, keepBrowser;
         // Alerts
-        CheckBox everyCheckToast, soundOnChange, soundOnEvery, quiet;
-        ComboBox soundChange, soundEvery;
+        Toggle soundOnChange, everyCheckToast, soundOnEvery, quiet;
+        ComboBox soundChange, soundEvery, quietFrom, quietTo;
+        Button playChange, playEvery;
         TrackBar volume;
-        Label volumeLabel, customLabel;
-        NumericUpDown quietFrom, quietTo;
+        Label volumeLabel;
+        SettingRow customRow;
         string customPath;
         // Phone & Discord
-        CheckBox onChange, onProblems, onEvery, daily;
-        NumericUpDown dailyHour;
+        Toggle onChange, onProblems, onEvery, daily;
+        ComboBox dailyHour;
         TextBox discordHook, discordUser, ntfyServer, ntfyTopic, tgToken, tgChat, poUser, poToken;
+        // Install & app
+        Toggle autostart, keepIconVisible, desktopShortcut, updates;
+        ComboBox theme;
+        SettingRow installRow;
+        Button installButton;
         // History
         TextBox history;
 
@@ -45,159 +54,162 @@ namespace TicketWatch
             var c = app.Cfg;
             customPath = c.SoundCustomPath;
             SuspendLayout();
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScaleMode = AutoScaleMode.None;   // sizes are scaled by Ui.S
             Text = "TicketWatch settings";
-            Size = new Size(860, 640);
-            MinimumSize = new Size(720, 520);
+            Font = Ui.Body;
+            Size = new Size(Ui.S(980), Ui.S(720));
+            MinimumSize = new Size(Ui.S(760), Ui.S(520));
             StartPosition = FormStartPosition.CenterScreen;
-            Font = new Font("Segoe UI", 9f);
             try { Icon = Icon.ExtractAssociatedIcon(Paths.ExePath); } catch { }
 
-            tabs.TabPages.Add(TicketsTab());
-            tabs.TabPages.Add(GeneralTab(c));
-            tabs.TabPages.Add(AlertsTab(c));
-            tabs.TabPages.Add(PhoneTab(c));
-            tabs.TabPages.Add(HistoryTab());
-            tabs.SelectedIndexChanged += (s, e) => { if (tabs.SelectedTab.Text == "History") LoadHistory(); if (tabs.SelectedTab.Text == "Tickets") LoadTickets(); };
+            nav.Header = "TicketWatch";
+            nav.SubHeader = "Settings  -  version " + App.Version;
+            AddPage("Tickets", TicketsPage());
+            AddPage("Checking", CheckingPage(c));
+            AddPage("Alerts", AlertsPage(c));
+            AddPage("Phone & Discord", PhonePage(c));
+            AddPage("Install & app", AppPage(c));
+            AddPage("History", HistoryPage());
+            nav.SelectedChanged += ShowPage;
 
-            var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, Height = 46, Padding = new Padding(8), Tag = "panel" };
-            var cancel = new Button { Text = "Cancel", Width = 90, Height = 28, DialogResult = DialogResult.Cancel };
-            var ok = new Button { Text = "Save", Width = 90, Height = 28 };
-            ok.Click += (s, e) => SaveAndClose();
-            cancel.Click += (s, e) => Close();
+            var bottom = new Panel { Dock = DockStyle.Bottom, Height = Ui.S(60), Tag = "nav" };
+            var save = Ui.Button("Save", SaveAndClose, true);
+            var cancel = Ui.Button("Cancel", Close);
+            bottom.Controls.Add(save);
             bottom.Controls.Add(cancel);
-            bottom.Controls.Add(ok);
-            AcceptButton = ok;
+            bottom.Resize += (s, e) =>
+            {
+                cancel.Location = new Point(bottom.Width - Ui.S(24) - cancel.Width, (bottom.Height - cancel.Height) / 2);
+                save.Location = new Point(cancel.Left - Ui.S(10) - save.Width, cancel.Top);
+            };
             CancelButton = cancel;
 
-            Controls.Add(tabs);
+            Controls.Add(host);
+            Controls.Add(nav);
             Controls.Add(bottom);
             ResumeLayout(false);
-            PerformLayout();
 
             Theme.Apply(this);
-            Theme.StyleTabs(tabs);
             HandleCreated += (s, e) => Theme.TitleBar(this);
-            LoadTickets();
+            nav.Selected = 0;
+        }
+
+        void AddPage(string name, Control page)
+        {
+            page.Visible = false;
+            page.Dock = DockStyle.Fill;
+            host.Controls.Add(page);
+            pages.Add(new KeyValuePair<string, Control>(name, page));
+            nav.AddItem(name);
+        }
+
+        void ShowPage(int i)
+        {
+            for (int n = 0; n < pages.Count; n++) pages[n].Value.Visible = n == i;
+            string name = pages[i].Key;
+            if (name == "History") LoadHistory();
+            if (name == "Tickets") LoadTickets();
+            if (name == "Install & app") RefreshInstall();
         }
 
         public void ShowTab(string name)
         {
             if (string.IsNullOrEmpty(name)) return;
-            foreach (TabPage p in tabs.TabPages) if (p.Text == name) tabs.SelectedTab = p;
-            if (name == "History") LoadHistory();
+            if (name == "General") name = "Checking";
+            int i = pages.FindIndex(p => p.Key == name);
+            if (i >= 0) nav.Selected = i;
         }
 
-        // ------------------------------------------------------------------ layout helpers
+        // ------------------------------------------------------------------ helpers
 
-        static TableLayoutPanel Grid()
+        static PageStack Page(string title, string intro)
         {
-            var g = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, AutoScroll = true, Padding = new Padding(14, 12, 14, 12) };
-            g.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            g.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            g.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            return g;
+            var p = new PageStack();
+            p.Add(new TextBlock(title, Ui.PageTitle));
+            if (intro != null) p.Add(new TextBlock(intro, Ui.Body, true), Ui.S(4));
+            return p;
         }
 
-        static void Row(TableLayoutPanel g, string label, Control c, Control extra = null)
+        static void Section(PageStack p, string title, string note = null)
         {
-            int r = g.RowCount++;
-            g.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            if (label != null) g.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 7, 10, 3) }, 0, r);
-            c.Margin = new Padding(0, 3, 6, 3);
-            if (label == null) { g.Controls.Add(c, 0, r); g.SetColumnSpan(c, extra == null ? 3 : 2); }
-            else g.Controls.Add(c, 1, r);
-            if (extra != null) { extra.Margin = new Padding(0, 2, 0, 2); g.Controls.Add(extra, 2, r); }
+            p.Add(new TextBlock(title, Ui.Section), Ui.S(26));
+            if (note != null) p.Add(new TextBlock(note, Ui.Small, true), Ui.S(2));
         }
 
-        static void Heading(TableLayoutPanel g, string text, string sub = null)
-        {
-            int r = g.RowCount++;
-            g.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            var l = new Label { Text = text, AutoSize = true, Font = new Font("Segoe UI", 10f, FontStyle.Bold), Margin = new Padding(0, r == 0 ? 0 : 14, 0, 2) };
-            g.Controls.Add(l, 0, r);
-            g.SetColumnSpan(l, 3);
-            if (sub != null) Note(g, sub);
-        }
+        static Card NewCard(PageStack p, int gap = 8) { return p.Add(new Card(), Ui.S(gap)); }
 
-        static void Note(TableLayoutPanel g, string text)
+        static ComboBox Combo(IEnumerable<Choice> items, string selectedKey, int width = 240)
         {
-            int r = g.RowCount++;
-            g.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            var l = new Label { Text = text, AutoSize = true, MaximumSize = new Size(760, 0), Tag = "muted", Margin = new Padding(0, 0, 0, 4) };
-            g.Controls.Add(l, 0, r);
-            g.SetColumnSpan(l, 3);
-        }
-
-        static CheckBox Check(string text, bool value) { return new CheckBox { Text = text, Checked = value, AutoSize = true }; }
-
-        static Button Btn(string text, Action click)
-        {
-            var b = new Button { Text = text, AutoSize = true, Height = 27 };
-            b.Click += (s, e) => { try { click(); } catch (Exception ex) { Log.Write("Settings button error: " + ex.Message); } };
-            return b;
-        }
-
-        static LinkLabel Link(string text, string url)
-        {
-            var l = new LinkLabel { Text = text, AutoSize = true, Margin = new Padding(0, 7, 0, 3) };
-            l.LinkClicked += (s, e) => App.OpenUrl(url);
-            return l;
-        }
-
-        static TextBox Box(string value, bool secret = false)
-        {
-            return new TextBox { Text = value ?? "", Dock = DockStyle.Fill, UseSystemPasswordChar = secret };
-        }
-
-        static ComboBox Combo(IEnumerable<Choice> items, string selectedKey)
-        {
-            var cb = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
+            var cb = Ui.Combo(width);
             foreach (var i in items) cb.Items.Add(i);
             cb.SelectedItem = cb.Items.Cast<Choice>().FirstOrDefault(i => i.Key == selectedKey) ?? cb.Items[0];
             return cb;
         }
 
+        static IEnumerable<Choice> Hours()
+        {
+            return Enumerable.Range(0, 24).Select(h => new Choice { Key = h.ToString(), Text = h.ToString("00") + ":00" });
+        }
+
         static string Key(ComboBox cb) { var c = cb.SelectedItem as Choice; return c == null ? null : c.Key; }
+
+        static TextBox Box(string value, bool secret = false, int width = 330)
+        {
+            return new TextBox { Text = value ?? "", Width = Ui.S(width), Font = Ui.Body, UseSystemPasswordChar = secret };
+        }
+
+        static LinkLabel Link(string text, string url)
+        {
+            var l = new LinkLabel { Text = text, AutoSize = true, Font = Ui.Body, UseMnemonic = false };
+            l.LinkClicked += (s, e) => App.OpenUrl(url);
+            return l;
+        }
+
+        /// <summary>A page with a title at the top, buttons at the bottom and one control filling the middle.</summary>
+        static Panel FillPage(string title, string intro, Control fill, params Control[] buttons)
+        {
+            var page = new Panel { Tag = "page", Padding = new Padding(Ui.S(32), Ui.S(24), Ui.S(32), Ui.S(20)) };
+            var top = new PageStack { Dock = DockStyle.Top, AutoScroll = false, Inset = Padding.Empty, Height = Ui.S(84) };
+            top.Add(new TextBlock(title, Ui.PageTitle));
+            if (intro != null) top.Add(new TextBlock(intro, Ui.Body, true), Ui.S(4));
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = Ui.S(48), Padding = new Padding(0, Ui.S(12), 0, 0), WrapContents = false };
+            foreach (var b in buttons) { b.Margin = new Padding(0, 0, Ui.S(8), 0); bar.Controls.Add(b); }
+            var gap = new Panel { Dock = DockStyle.Top, Height = Ui.S(12) };
+            fill.Dock = DockStyle.Fill;
+            page.Controls.Add(fill);
+            page.Controls.Add(gap);
+            page.Controls.Add(top);
+            page.Controls.Add(bar);
+            return page;
+        }
 
         // ------------------------------------------------------------------ Tickets
 
-        TabPage TicketsTab()
+        Control TicketsPage()
         {
-            var page = new TabPage("Tickets");
-            tickets = new ListView { Dock = DockStyle.Fill, View = View.Details, FullRowSelect = true, MultiSelect = false, HideSelection = false };
-            tickets.Columns.Add("Name", 150);
-            tickets.Columns.Add("Site", 150);
-            tickets.Columns.Add("How", 110);
-            tickets.Columns.Add("Status", 260);
-            tickets.Columns.Add("Last checked", 100);
+            tickets = new ListView { View = View.Details, FullRowSelect = true, MultiSelect = false, HideSelection = false, BorderStyle = BorderStyle.FixedSingle, Font = Ui.Body };
+            tickets.Columns.Add("Name", Ui.S(150));
+            tickets.Columns.Add("Site", Ui.S(120));
+            tickets.Columns.Add("How", Ui.S(125));
+            tickets.Columns.Add("Status", Ui.S(165));
+            tickets.Columns.Add("Last checked", Ui.S(105));
             tickets.OwnerDraw = true;
             tickets.DrawColumnHeader += (s, e) =>
             {
                 using (var bg = new SolidBrush(Theme.Panel2)) e.Graphics.FillRectangle(bg, e.Bounds);
-                TextRenderer.DrawText(e.Graphics, e.Header.Text, tickets.Font, e.Bounds, Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+                TextRenderer.DrawText(e.Graphics, "  " + e.Header.Text, Ui.Bold, e.Bounds, Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPrefix);
             };
             tickets.DrawItem += (s, e) => e.DrawDefault = true;
             tickets.DrawSubItem += (s, e) => e.DrawDefault = true;
             tickets.DoubleClick += (s, e) => { var w = Selected(); if (w != null) app.OpenMain(w.Url); };
-
-            var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 44, Padding = new Padding(10, 8, 10, 4) };
-            buttons.Controls.Add(Btn("Add a ticket...", () => app.OpenMain(null)));
-            buttons.Controls.Add(Btn("Open", () => { var w = Selected(); if (w != null) app.OpenMain(w.Url); }));
-            buttons.Controls.Add(Btn("Open in my browser", () => { var w = Selected(); if (w != null) App.OpenUrl(w.Url); }));
-            buttons.Controls.Add(Btn("Rename...", () => { var w = Selected(); if (w != null) { app.RenameWatch(w); LoadTickets(); } }));
-            buttons.Controls.Add(Btn("Stop watching", () => { var w = Selected(); if (w != null) { app.RemoveWatch(w); LoadTickets(); } }));
-
-            var note = new Label
-            {
-                Dock = DockStyle.Top, Height = 34, Padding = new Padding(12, 8, 12, 0), Tag = "muted",
-                Text = "Pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page or Point at status."
-            };
-            page.Controls.Add(tickets);
-            page.Controls.Add(note);
-            page.Controls.Add(buttons);
-            return page;
+            return FillPage("Tickets",
+                "The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).",
+                tickets,
+                Ui.Button("Add a ticket...", () => app.OpenMain(null), true),
+                Ui.Button("Open", () => { var w = Selected(); if (w != null) app.OpenMain(w.Url); }),
+                Ui.Button("Open in my browser", () => { var w = Selected(); if (w != null) App.OpenUrl(w.Url); }),
+                Ui.Button("Rename...", () => { var w = Selected(); if (w != null) { app.RenameWatch(w); LoadTickets(); } }),
+                Ui.Button("Stop watching", () => { var w = Selected(); if (w != null) { app.RemoveWatch(w); LoadTickets(); } }));
         }
 
         Watch Selected()
@@ -219,98 +231,87 @@ namespace TicketWatch
 
         static string HostOf(string url) { Uri u; return Uri.TryCreate(url, UriKind.Absolute, out u) ? u.Host : url; }
 
-        // ------------------------------------------------------------------ General
+        // ------------------------------------------------------------------ Checking
 
-        TabPage GeneralTab(Config c)
+        Control CheckingPage(Config c)
         {
-            var page = new TabPage("General");
-            var g = Grid();
-            Heading(g, "Checking");
-            interval = Combo(App.Intervals.Select(n => new Choice { Key = n.ToString(), Text = n + " minutes" }), c.IntervalMinutes.ToString());
-            Row(g, "Check every", interval);
-            randomise = Check("Vary the check time slightly (up to 2 minutes either way), so checks aren't robotically regular", c.RandomiseChecks);
-            Row(g, null, randomise);
-            skipFullScreen = Check("Don't check while a full-screen game or app is running - check as soon as it closes", c.SkipFullScreen);
-            Row(g, null, skipFullScreen);
-            lightChecks = Check("Lighter checks - the background browser doesn't load images, fonts or video", c.LightChecks);
-            Row(g, null, lightChecks);
-            paused = Check("Pause checking", c.Paused);
-            Row(g, null, paused);
-            autostart = Check("Start TicketWatch when I log in to Windows", app.Autostart);
-            Row(g, null, autostart);
-            keepBrowser = Check("Keep a background browser open between checks (uses ~150 MB; only needed if a site keeps signing you out)", c.KeepBrowser);
-            Row(g, null, keepBrowser);
+            var p = Page("Checking", "How often and how TicketWatch looks at your tickets.");
+            var card = NewCard(p, 20);
+            interval = Combo(App.Intervals.Select(n => new Choice { Key = n.ToString(), Text = "Every " + n + " minutes" }), c.IntervalMinutes.ToString(), 200);
+            card.Add(new SettingRow("Check every", "How often each ticket page is checked.", interval));
+            card.Add(new SettingRow("Vary the check time", "Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.", randomise = new Toggle(c.RandomiseChecks, "Vary the check time")));
+            card.Add(new SettingRow("Pause checking", "Stops checking until you turn this off again.", paused = new Toggle(c.Paused, "Pause checking")));
 
-            Heading(g, "Appearance");
-            theme = Combo(new[] { new Choice { Key = "system", Text = "Same as Windows" }, new Choice { Key = "light", Text = "Light" }, new Choice { Key = "dark", Text = "Dark" } }, c.Theme);
-            Row(g, "Theme", theme);
+            Section(p, "While you're gaming");
+            card = NewCard(p);
+            card.Add(new SettingRow("Wait while a full-screen game is running", "Scheduled checks wait until you leave the game, then run straight away. Check now always runs.",
+                                    skipFullScreen = new Toggle(c.SkipFullScreen, "Wait while a full-screen game is running")));
+            card.Add(new SettingRow("Lighter checks", "The background browser skips images, fonts and video, so each check uses less data and CPU.",
+                                    lightChecks = new Toggle(c.LightChecks, "Lighter checks")));
 
-            Heading(g, "Updates");
-            updates = Check("Check for a new version once a day", c.UpdateCheck);
-            updates.Enabled = Project.HasRepo;
-            Row(g, null, updates);
-            Note(g, Project.HasRepo
-                ? "Off by default. When on, TicketWatch asks GitHub once a day for the latest release of " + Project.Repo + " - nothing else is sent."
-                : "Not available in this build (no project page configured).");
-
-            Heading(g, "Logins and data");
-            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
-            row.Controls.Add(Btn("Log out of all sites...", () => app.LogOut()));
-            row.Controls.Add(Btn("Open data folder", app.OpenDataFolder));
-            row.Controls.Add(Btn("Open log file", app.OpenLogFile));
-            Row(g, null, row);
-            Note(g, "Settings, ticket history and the log are in " + Paths.DataDir + ". Saved logins are in " + Paths.ProfileDir + ".");
-            page.Controls.Add(g);
-            return page;
+            Section(p, "Advanced");
+            card = NewCard(p);
+            card.Add(new SettingRow("Keep a background browser open", "Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.",
+                                    keepBrowser = new Toggle(c.KeepBrowser, "Keep a background browser open")));
+            return p;
         }
 
         // ------------------------------------------------------------------ Alerts
 
-        TabPage AlertsTab(Config c)
+        Control AlertsPage(Config c)
         {
-            var page = new TabPage("Alerts");
-            var g = Grid();
-            Heading(g, "When a ticket changes", "You always get a Windows notification. You can also play a sound.");
-            soundOnChange = Check("Play a sound", c.HornOnChange);
-            soundChange = Combo(SoundChoices(false), c.SoundChange);
-            Row(g, null, soundOnChange);
-            Row(g, "Sound", soundChange, Btn("Test", () => app.PlaySoundTest(Key(soundChange), volume.Value, customPath)));
+            var p = Page("Alerts", "How TicketWatch gets your attention on this PC.");
 
-            Heading(g, "After every check");
-            everyCheckToast = Check("Show a notification after every check, even with no change", c.NotifyEveryCheck);
-            Row(g, null, everyCheckToast);
-            soundOnEvery = Check("Also play a sound after every check", c.HornOnEveryCheck);
-            soundEvery = Combo(SoundChoices(true), c.SoundEvery);
-            Row(g, null, soundOnEvery);
-            Row(g, "Sound", soundEvery, Btn("Test", () => app.PlaySoundTest(Key(soundEvery), volume.Value, customPath)));
-            Action syncEvery = () => { soundOnEvery.Enabled = everyCheckToast.Checked; soundEvery.Enabled = everyCheckToast.Checked && soundOnEvery.Checked; };
-            everyCheckToast.CheckedChanged += (s, e) => syncEvery();
-            soundOnEvery.CheckedChanged += (s, e) => syncEvery();
-            syncEvery();
+            Section(p, "When a ticket changes");
+            var card = NewCard(p);
+            card.Add(new SettingRow("Windows notification", "Always on, so you never miss a change.", Ui.Text("Always on", true)));
+            card.Add(new SettingRow("Play a sound", null, soundOnChange = new Toggle(c.HornOnChange, "Play a sound when a ticket changes")));
+            soundChange = Combo(SoundChoices(false), c.SoundChange, 220);
+            playChange = Ui.Button("Play", () => app.PlaySoundTest(Key(soundChange), volume.Value, customPath));
+            card.Add(new SettingRow("Sound", "Played when a ticket's status changes.", Ui.Inline(soundChange, playChange)));
 
-            Heading(g, "Volume and quiet hours");
-            volume = new TrackBar { Minimum = 0, Maximum = 100, TickFrequency = 10, Value = c.Volume, Width = 300, AutoSize = false, Height = 32 };
-            volumeLabel = new Label { AutoSize = true, Text = c.Volume + "%", Margin = new Padding(0, 8, 0, 0) };
+            Section(p, "After every check");
+            card = NewCard(p);
+            card.Add(new SettingRow("Show a notification after every check", "Even when nothing changed - handy to know it's working.",
+                                    everyCheckToast = new Toggle(c.NotifyEveryCheck, "Notification after every check")));
+            card.Add(new SettingRow("Also play a sound", null, soundOnEvery = new Toggle(c.HornOnEveryCheck, "Sound after every check")));
+            soundEvery = Combo(SoundChoices(true), c.SoundEvery, 220);
+            playEvery = Ui.Button("Play", () => app.PlaySoundTest(Key(soundEvery), volume.Value, customPath));
+            card.Add(new SettingRow("Sound", "Played after each check.", Ui.Inline(soundEvery, playEvery)));
+
+            Section(p, "Volume and quiet hours");
+            card = NewCard(p);
+            volume = new TrackBar { Minimum = 0, Maximum = 100, TickFrequency = 10, SmallChange = 5, LargeChange = 10, Value = Math.Max(0, Math.Min(100, c.Volume)),
+                                    AutoSize = false, Width = Ui.S(220), Height = Ui.S(32), TickStyle = TickStyle.None };
+            volumeLabel = new Label { AutoSize = false, Width = Ui.S(44), Height = Ui.S(24), Text = volume.Value + "%", Font = Ui.Body, TextAlign = ContentAlignment.MiddleRight };
             volume.ValueChanged += (s, e) => volumeLabel.Text = volume.Value + "%";
-            Row(g, "Volume", volume, volumeLabel);
-            quiet = Check("Quiet hours - no sounds from", c.QuietHours);
-            quietFrom = new NumericUpDown { Minimum = 0, Maximum = 23, Value = c.QuietStart, Width = 60 };
-            quietTo = new NumericUpDown { Minimum = 0, Maximum = 23, Value = c.QuietEnd, Width = 60 };
-            var qrow = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
-            qrow.Controls.Add(quiet);
-            qrow.Controls.Add(quietFrom);
-            qrow.Controls.Add(new Label { Text = ":00   to", AutoSize = true, Margin = new Padding(2, 7, 6, 0) });
-            qrow.Controls.Add(quietTo);
-            qrow.Controls.Add(new Label { Text = ":00", AutoSize = true, Margin = new Padding(2, 7, 0, 0) });
-            Row(g, null, qrow);
-            Note(g, "Notifications and phone/Discord alerts still arrive during quiet hours.");
+            card.Add(new SettingRow("Volume", "For TicketWatch's sounds only.", Ui.Inline(volume, volumeLabel)));
+            card.Add(new SettingRow("Quiet hours", "No sounds overnight. Notifications and phone/Discord alerts still arrive.", quiet = new Toggle(c.QuietHours, "Quiet hours")));
+            quietFrom = Combo(Hours(), c.QuietStart.ToString(), 90);
+            quietTo = Combo(Hours(), c.QuietEnd.ToString(), 90);
+            card.Add(new SettingRow("Quiet from", null, Ui.Inline(quietFrom, Ui.Text("to"), quietTo)));
 
-            Heading(g, "Your own sound");
-            customLabel = new Label { AutoSize = true, Tag = "muted", Margin = new Padding(0, 7, 0, 0), Text = string.IsNullOrEmpty(customPath) ? "No file chosen" : customPath };
-            Row(g, null, customLabel, Btn("Choose .wav file...", ChooseCustom));
-            Note(g, "Pick 'Custom .wav file' in a Sound list to use it.");
-            page.Controls.Add(g);
-            return page;
+            Section(p, "Your own sound");
+            card = NewCard(p);
+            customRow = card.Add(new SettingRow("Custom sound file", CustomText(), Ui.Button("Choose .wav file...", ChooseCustom)));
+
+            Action sync = () =>
+            {
+                soundChange.Enabled = playChange.Enabled = soundOnChange.Checked;
+                soundOnEvery.Enabled = everyCheckToast.Checked;
+                soundEvery.Enabled = playEvery.Enabled = everyCheckToast.Checked && soundOnEvery.Checked;
+                quietFrom.Enabled = quietTo.Enabled = quiet.Checked;
+            };
+            foreach (var t in new[] { soundOnChange, everyCheckToast, soundOnEvery, quiet }) t.CheckedChanged += (s, e) => sync();
+            sync();
+            return p;
+        }
+
+        string CustomText()
+        {
+            return string.IsNullOrEmpty(customPath)
+                ? "No file chosen. Choose one, then pick 'Custom .wav file' as a sound above."
+                : customPath;
         }
 
         static IEnumerable<Choice> SoundChoices(bool withNone)
@@ -327,62 +328,59 @@ namespace TicketWatch
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 customPath = dlg.FileName;
-                customLabel.Text = customPath;
+                customRow.Description = CustomText();
                 soundChange.SelectedItem = soundChange.Items.Cast<Choice>().First(i => i.Key == Sounds.Custom);
+                soundOnChange.Checked = true;
             }
         }
 
         // ------------------------------------------------------------------ Phone & Discord
 
-        TabPage PhoneTab(Config c)
+        Control PhonePage(Config c)
         {
-            var page = new TabPage("Phone & Discord");
-            var g = Grid();
-            Heading(g, "Send to your phone / Discord when...", "Changes and problems are sent as urgent alerts (with a ping); the others arrive quietly.");
-            onChange = Check("a ticket status changes", c.DiscordOnChange);
-            onProblems = Check("there's a problem (signed out, can't reach a page)", c.DiscordOnProblems);
-            onEvery = Check("after every check", c.DiscordEveryCheck);
-            daily = Check("once a day, 'still watching', at", c.DailyPost);
-            dailyHour = new NumericUpDown { Minimum = 0, Maximum = 23, Value = c.DailyPostHour, Width = 60 };
-            Row(g, null, onChange);
-            Row(g, null, onProblems);
-            Row(g, null, onEvery);
-            var drow = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
-            drow.Controls.Add(daily);
-            drow.Controls.Add(dailyHour);
-            drow.Controls.Add(new Label { Text = ":00", AutoSize = true, Margin = new Padding(2, 7, 0, 0) });
-            Row(g, null, drow);
+            var p = Page("Phone & Discord", "Get alerts away from your PC. Set up any of the services below - you only need one.");
 
-            Heading(g, "ntfy (free push notifications)", "Install the ntfy app, subscribe to a topic name only you know, and enter it here.");
-            ntfyServer = Box(c.NtfyServer);
-            ntfyTopic = Box(c.NtfyTopic);
-            Row(g, "Server", ntfyServer, Link("What's ntfy?", "https://ntfy.sh/"));
-            Row(g, "Topic", ntfyTopic, Btn("Test", () => Test("ntfy")));
+            Section(p, "Send an alert when...", "Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.");
+            var card = NewCard(p);
+            card.Add(new SettingRow("A ticket's status changes", null, onChange = new Toggle(c.DiscordOnChange, "Alert when a status changes")));
+            card.Add(new SettingRow("There's a problem", "Signed out, or a page can't be reached.", onProblems = new Toggle(c.DiscordOnProblems, "Alert on problems")));
+            card.Add(new SettingRow("After every check", null, onEvery = new Toggle(c.DiscordEveryCheck, "Alert after every check")));
+            card.Add(new SettingRow("Once a day: 'still watching'", null, daily = new Toggle(c.DailyPost, "Daily still-watching message")));
+            dailyHour = Combo(Hours(), c.DailyPostHour.ToString(), 90);
+            card.Add(new SettingRow("Daily message time", null, dailyHour));
+            daily.CheckedChanged += (s, e) => dailyHour.Enabled = daily.Checked;
+            dailyHour.Enabled = daily.Checked;
 
-            Heading(g, "Telegram", "Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.");
-            tgToken = Box(c.TelegramToken, true);
-            tgChat = Box(c.TelegramChatId);
-            Row(g, "Bot token", tgToken, Link("How?", "https://core.telegram.org/bots/tutorial#obtain-your-bot-token"));
-            Row(g, "Chat ID", tgChat, Btn("Test", () => Test("Telegram")));
+            Section(p, "Discord", "In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. " +
+                                  "For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.");
+            card = NewCard(p);
+            card.Add(new SettingRow("Webhook address", null, discordHook = Box(c.DiscordWebhook, true)));
+            card.Add(new SettingRow("Your user ID (to ping you)", null, discordUser = Box(c.DiscordUserId)));
+            card.Add(new SettingRow("Send a test message", null, Ui.Button("Test Discord", () => Test("Discord"))));
 
-            Heading(g, "Pushover", "Paid app with a free trial. Use your user key and an application token you create on pushover.net.");
-            poUser = Box(c.PushoverUser, true);
-            poToken = Box(c.PushoverToken, true);
-            Row(g, "User key", poUser, Link("pushover.net", "https://pushover.net/"));
-            Row(g, "App token", poToken, Btn("Test", () => Test("Pushover")));
+            Section(p, "ntfy (free phone notifications)", "Install the ntfy app, subscribe to a topic name only you know, and enter it here.");
+            card = NewCard(p);
+            card.Add(new SettingRow("Server", null, ntfyServer = Box(c.NtfyServer)));
+            card.Add(new SettingRow("Topic", null, ntfyTopic = Box(c.NtfyTopic)));
+            card.Add(new SettingRow("Send a test message", null, Ui.Inline(Link("What's ntfy?", "https://ntfy.sh/"), Ui.Button("Test ntfy", () => Test("ntfy")))));
 
-            Heading(g, "Discord", "In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. " +
-                                   "For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.");
-            discordHook = Box(c.DiscordWebhook, true);
-            discordUser = Box(c.DiscordUserId);
-            Row(g, "Webhook", discordHook);
-            Row(g, "User ID to ping", discordUser, Btn("Test", () => Test("Discord")));
-            Note(g, "Keep these addresses and keys private - anyone with them can send messages to you.");
-            page.Controls.Add(g);
-            return page;
+            Section(p, "Telegram", "Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.");
+            card = NewCard(p);
+            card.Add(new SettingRow("Bot token", null, tgToken = Box(c.TelegramToken, true)));
+            card.Add(new SettingRow("Chat ID", null, tgChat = Box(c.TelegramChatId)));
+            card.Add(new SettingRow("Send a test message", null, Ui.Inline(Link("How?", "https://core.telegram.org/bots/tutorial#obtain-your-bot-token"), Ui.Button("Test Telegram", () => Test("Telegram")))));
+
+            Section(p, "Pushover", "Paid app with a free trial. Use your user key and an application token you create on pushover.net.");
+            card = NewCard(p);
+            card.Add(new SettingRow("User key", null, poUser = Box(c.PushoverUser, true)));
+            card.Add(new SettingRow("App token", null, poToken = Box(c.PushoverToken, true)));
+            card.Add(new SettingRow("Send a test message", null, Ui.Inline(Link("pushover.net", "https://pushover.net/"), Ui.Button("Test Pushover", () => Test("Pushover")))));
+
+            p.Add(new TextBlock("Keep these addresses and keys private - anyone with them can send messages to you.", Ui.Small, true), Ui.S(16));
+            return p;
         }
 
-        /// <summary>Copies the Phone tab's fields into a config (validating them). Returns an error or null.</summary>
+        /// <summary>Copies the Phone page's fields into a config (validating them). Returns an error or null.</summary>
         string ReadPhone(Config t)
         {
             string hook = discordHook.Text.Trim(), user = discordUser.Text.Trim(), srv = ntfyServer.Text.Trim(), topic = ntfyTopic.Text.Trim();
@@ -422,18 +420,90 @@ namespace TicketWatch
             finally { UseWaitCursor = false; }
         }
 
+        // ------------------------------------------------------------------ Install & app
+
+        Control AppPage(Config c)
+        {
+            var p = Page("Install & app", null);
+
+            Section(p, "Install");
+            var card = NewCard(p);
+            installButton = Ui.Button("Install", InstallClicked, true);
+            installRow = card.Add(new SettingRow("Install TicketWatch on this PC", "", installButton));
+            card.Add(new SettingRow("Start with Windows", "TicketWatch starts quietly in the system tray when you sign in.", autostart = new Toggle(app.Autostart, "Start with Windows")));
+            card.Add(new SettingRow("Always show the icon in the system tray", "Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. " +
+                                    "Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.", keepIconVisible = new Toggle(c.KeepIconVisible, "Always show the tray icon")));
+            card.Add(new SettingRow("Desktop shortcut", null, desktopShortcut = new Toggle(Installer.HasDesktopShortcut, "Desktop shortcut")));
+
+            Section(p, "Appearance");
+            card = NewCard(p);
+            theme = Combo(new[] { new Choice { Key = "system", Text = "Same as Windows" }, new Choice { Key = "light", Text = "Light" }, new Choice { Key = "dark", Text = "Dark" } }, c.Theme, 200);
+            card.Add(new SettingRow("Theme", "Light or dark windows.", theme));
+
+            Section(p, "Updates");
+            card = NewCard(p);
+            updates = new Toggle(c.UpdateCheck && Project.HasRepo, "Check for updates") { Enabled = Project.HasRepo };
+            card.Add(new SettingRow("Check for a new version once a day", Project.HasRepo
+                ? "Asks GitHub for the latest release of " + Project.Repo + ". Nothing else is sent."
+                : "Not available in this build.", updates));
+
+            Section(p, "Your data");
+            card = NewCard(p);
+            card.Add(new SettingRow("Settings, history and log", Paths.DataDir, Ui.Inline(Ui.Button("Open folder", app.OpenDataFolder), Ui.Button("Open log", app.OpenLogFile))));
+            card.Add(new SettingRow("Saved logins", "Sign-ins to support sites, kept in " + Paths.ProfileDir + ".", Ui.Button("Log out of all sites...", () => app.LogOut())));
+            if (Project.HasRepo)
+            {
+                card = NewCard(p, 26);
+                card.Add(new SettingRow("TicketWatch " + App.Version, "Free and open source (MIT licence).", Link("Project page", "https://github.com/" + Project.Repo)));
+            }
+            return p;
+        }
+
+        void RefreshInstall()
+        {
+            if (installRow == null) return;
+            if (Installer.RunningInstalled)
+            {
+                installRow.TitleLabel.Text = "Installed on this PC";
+                installRow.Description = "In " + Installer.Dir + ", with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.";
+                installButton.Text = "Uninstall...";
+                installButton.Tag = null;
+            }
+            else if (Installer.IsInstalled)
+            {
+                var v = Installer.InstalledVersion;
+                installRow.TitleLabel.Text = "Installed copy found";
+                installRow.Description = "Version " + (v == null ? "?" : v.ToString(3)) + " is installed in " + Installer.Dir + ", but you're running a copy from " + Paths.ExeDir + ". " +
+                                         (Installer.ThisIsNewerThanInstalled ? "Update it to this version?" : "Switch to the installed copy?");
+                installButton.Text = Installer.ThisIsNewerThanInstalled ? "Update" : "Switch";
+                installButton.Tag = "primary";
+            }
+            else
+            {
+                installRow.TitleLabel.Text = "Install TicketWatch on this PC";
+                installRow.Description = "Copies TicketWatch to " + Installer.Dir + " and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.";
+                installButton.Text = "Install";
+                installButton.Tag = "primary";
+            }
+            Theme.Apply(installButton);
+            installRow.Relayout();
+        }
+
+        void InstallClicked()
+        {
+            if (Installer.RunningInstalled) { if (app.Uninstall(this)) Close(); return; }
+            if (Installer.IsInstalled && !Installer.ThisIsNewerThanInstalled) { app.SwitchToInstalled(); Close(); return; }
+            app.Install(desktopShortcut.Checked, autostart.Checked, keepIconVisible.Checked);   // restarts from the installed copy
+            Close();
+        }
+
         // ------------------------------------------------------------------ History
 
-        TabPage HistoryTab()
+        Control HistoryPage()
         {
-            var page = new TabPage("History");
-            history = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Font = new Font("Consolas", 9.5f) };
-            var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 44, Padding = new Padding(10, 8, 10, 4) };
-            buttons.Controls.Add(Btn("Refresh", LoadHistory));
-            buttons.Controls.Add(Btn("Open full log", app.OpenLogFile));
-            page.Controls.Add(history);
-            page.Controls.Add(buttons);
-            return page;
+            history = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Font = new Font("Consolas", 10f), BorderStyle = BorderStyle.FixedSingle };
+            return FillPage("History", "Each ticket's status over time, newest activity first.", history,
+                            Ui.Button("Refresh", LoadHistory), Ui.Button("Open full log", app.OpenLogFile));
         }
 
         void LoadHistory()
@@ -441,7 +511,7 @@ namespace TicketWatch
             var lines = History.Timelines(History.Load(Paths.HistoryPath));
             history.Text = lines.Count == 0
                 ? "No status history yet. It fills in as TicketWatch checks your tickets."
-                : "Each ticket's status over time (newest activity first):\r\n\r\n" + string.Join("\r\n\r\n", lines.ToArray());
+                : string.Join("\r\n\r\n", lines.ToArray());
             history.SelectionStart = 0;
         }
 
@@ -453,16 +523,16 @@ namespace TicketWatch
             string err = ReadPhone(c.Clone());   // validate first, without changing anything
             if (err != null)
             {
-                tabs.SelectedTab = tabs.TabPages.Cast<TabPage>().First(p => p.Text == "Phone & Discord");
+                ShowTab("Phone & Discord");
                 MessageBox.Show(this, err, "TicketWatch");
                 return;
             }
-            if (Key(soundChange) == Sounds.Custom || Key(soundEvery) == Sounds.Custom)
+            if ((soundOnChange.Checked && Key(soundChange) == Sounds.Custom) || (soundOnEvery.Checked && Key(soundEvery) == Sounds.Custom))
             {
                 if (string.IsNullOrEmpty(customPath) || !File.Exists(customPath))
                 {
-                    tabs.SelectedTab = tabs.TabPages.Cast<TabPage>().First(p => p.Text == "Alerts");
-                    MessageBox.Show(this, "Choose a .wav file for 'Custom .wav file' first.", "TicketWatch");
+                    ShowTab("Alerts");
+                    MessageBox.Show(this, "Choose a .wav file for 'Custom .wav file' first (under Your own sound).", "TicketWatch");
                     return;
                 }
             }
@@ -483,13 +553,15 @@ namespace TicketWatch
             c.Volume = volume.Value;
             c.SoundCustomPath = customPath ?? "";
             c.QuietHours = quiet.Checked;
-            c.QuietStart = (int)quietFrom.Value;
-            c.QuietEnd = (int)quietTo.Value;
+            c.QuietStart = int.Parse(Key(quietFrom));
+            c.QuietEnd = int.Parse(Key(quietTo));
             c.DiscordOnChange = onChange.Checked;
             c.DiscordOnProblems = onProblems.Checked;
             c.DiscordEveryCheck = onEvery.Checked;
             c.DailyPost = daily.Checked;
-            c.DailyPostHour = (int)dailyHour.Value;
+            c.DailyPostHour = int.Parse(Key(dailyHour));
+            c.KeepIconVisible = keepIconVisible.Checked;
+            if (desktopShortcut.Checked != Installer.HasDesktopShortcut) Installer.SetDesktopShortcut(desktopShortcut.Checked);
             app.ApplySettings(autostart.Checked);
             Close();
         }

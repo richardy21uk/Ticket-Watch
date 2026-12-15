@@ -145,6 +145,9 @@ namespace TicketWatch
         public string LastUpdateCheck = "";
 
         public bool KeepBrowser = false;
+        public bool InstallOffered = false;        // the first-run "Set up TicketWatch" window has been shown
+        public bool KeepIconVisible = true;        // keep the tray icon next to the clock (Windows 11)
+        public string UpdateInstalledDeclined = "";   // version the user said "not now" to updating the installed copy
         public bool RandomiseChecks = true;        // vary each interval by up to +/-2 minutes
         public bool SkipFullScreen = true;         // postpone scheduled checks while a full-screen app runs
         public bool LightChecks = true;            // hidden browser skips images, fonts and video

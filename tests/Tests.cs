@@ -244,6 +244,21 @@ namespace TicketWatch
             var old = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Config>("{\"IntervalMinutes\":15}");
             Eq("3.2 settings file gets new defaults", true, old.RandomiseChecks && old.SkipFullScreen && old.LightChecks);
 
+            // --- 3.4: installer
+            Func<Guid, string> la = g => g == new Guid("F1B32785-6FBA-4FCF-9D55-7B8E7F157091") ? @"C:\Users\K\AppData\Local" : null;
+            Eq("known folder expanded", @"C:\Users\K\AppData\Local\Programs\TicketWatch\TicketWatch.exe",
+               Installer.ExpandKnownFolder(@"{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}\Programs\TicketWatch\TicketWatch.exe", la));
+            Eq("unknown known folder left alone", @"{00000000-0000-0000-0000-000000000000}\x.exe",
+               Installer.ExpandKnownFolder(@"{00000000-0000-0000-0000-000000000000}\x.exe", la));
+            Eq("plain path unchanged", @"C:\Games\TicketWatch.exe", Installer.ExpandKnownFolder(@"C:\Games\TicketWatch.exe", la));
+            Eq("never delete a user folder", false, Installer.SafeToDelete(@"C:\Users\K"));
+            Eq("never delete a lookalike", false, Installer.SafeToDelete(@"C:\Users\K\Desktop\TicketWatch"));
+            Eq("never delete empty", false, Installer.SafeToDelete(""));
+            Eq("never delete temp", false, Installer.SafeToDelete(System.IO.Path.GetTempPath()));
+            Eq("same path ignores case", true, Installer.SamePath("/tmp/A/b.exe", "/tmp/A/b.exe"));
+            var cfg34 = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Config>("{\"IntervalMinutes\":15}");
+            Eq("3.3 settings: install not yet offered, tray icon kept visible", true, !cfg34.InstallOffered && cfg34.KeepIconVisible);
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

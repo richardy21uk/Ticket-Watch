@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.0
+
+- **New Settings window.** Pages down the left (Tickets, Checking, Alerts, Phone & Discord, Install & app, History) and one setting per row with a switch or control on the right, in light or dark. Fixes the sound lists and volume slider that weren't showing, and the "Phone _Discord" tab name.
+- **Install on this PC** (offered the first time you run TicketWatch, or in Settings > Install & app): copies TicketWatch to `%LOCALAPPDATA%\Programs\TicketWatch`, adds a Start menu shortcut (and a desktop one if you like), and lists it in Windows Settings > Apps so it can be uninstalled from there. No admin rights needed. Running a newer download offers to update the installed copy.
+- **Always show the icon in the system tray** (on by default): keeps the TicketWatch icon next to the clock instead of under the ^ arrow on Windows 11.
+- Starting TicketWatch while it's already running now offers to close the running copy and start the new one (handy for updates).
+
 ## 3.3.0
 
 - **Vary the check time** (Settings > General, on by default): each check comes up to 2 minutes earlier or later than the set interval (at most 20% of it), so checks aren't robotically regular.

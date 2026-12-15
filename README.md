@@ -44,7 +44,7 @@ You can watch several pages at once, e.g. a Blizzard appeal and a Steam refund.
 - Clock(s) showing the local time where each company's support team works, matched to your region (e.g. Blizzard EU tickets: Cork, Ireland; US: Austin, Texas), or its HQ where no support centre is known
 - **Report a detection problem**: makes a privacy-safe outline of a page for a GitHub issue. You see it before anything is shared.
 - Optional update check (off by default)
-- One small `.exe` with no installer; needs Windows 10/11 (.NET Framework 4.8 and Edge WebView2 are built in)
+- One small `.exe`. Run it straight from your download, or let it **install itself** (no admin rights) with a Start menu shortcut, start with Windows and keep its icon visible in the tray. Uninstall from Settings or Windows Settings > Apps. Needs Windows 10/11 (.NET Framework 4.8 and Edge WebView2 are built in)
 
 ## Install
 
