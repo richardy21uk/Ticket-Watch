@@ -26,6 +26,14 @@ const pages = {
 <div class="error_box"><div>An error occurred trying to handle that request. Please give it another try.</div><a href="#">Try Again</a></div>
 <h2>My Recent Help Requests</h2><div class="help_request_list"><div class="hdr"><div>DATE CREATED</div><div>STATUS</div><div>MESSAGE</div></div>
 <div class="help_request"><div>Dec 15</div><div>Open</div><div>I am having trouble with Big Picture</div><div>Steam</div></div></div></div></body>`, null],
+ russianBlizzard: [`<body><h1>Мои обращения</h1><table><tr><th>Тема</th><th>Номер</th><th>Статус</th><th>Обновлено</th></tr>
+<tr><td>Обжалование блокировки аккаунта</td><td>EU107708348</td><td>Открыт</td><td>3 часа назад</td></tr>
+<tr><td>Проблема с оплатой</td><td>EU107665461</td><td>Решено</td><td>2 недели назад</td></tr></table></body>`, null],
+ japaneseNoSpaces: [`<body><div class="err">エラーが発生しました。もう一度お試しください。</div><h2>お問い合わせ履歴</h2>
+<div class="list"><div class="hdr"><div>件名</div><div>ステータス</div></div><div class="row"><div>12月15日</div><div>対応中</div><div>ビッグピクチャーモードで問題が発生しています</div></div></div></body>`, null],
+ koreanOne: [`<body><h2>내 문의 내역</h2><ul><li><span>계정 복구 요청이 처리되지 않습니다</span><span>답변 대기 중</span><span>3시간 전</span></li></ul></body>`, null],
+ chineseTwo: [`<body><h1>我的工单</h1><ul><li><a href="/t/1">无法登录我的账户</a><span>处理中</span><span>2026年12月15日</span></li>
+<li><a href="/t/2">退款申请</a><span>已解决</span><span>12月2日</span></li></ul></body>`, null],
  noIds: [`<body><ul><li><span>Login problem</span> <em>In progress</em></li><li><span>Payment</span> <em>Closed</em></li></ul></body>`, null],
  zendeskDe: [`<body><header><span>Neu</span></header><h1>Meine Anfragen</h1><select><option>Offen</option><option>Gelöst</option></select>
 <table><tr><th>Betreff</th><th>ID</th><th>Status</th></tr>
@@ -39,6 +47,10 @@ const expected = {
   blizzardTable: 'EU107708348=Opened; EU107665461=Resolved', blizzardDivs: 'EU107708348=Opened; EU107665461=Resolved',
   zendesk: '#1234567=Awaiting your reply; #1230000=Solved', eaCases: '253361987=Waiting for player; 253300011=New',
   steamList: 'HT-ABCD-1234-EF56=Waiting on Steam Support; HT-ZZZZ-9999-AA11=Closed', noIds: 'Login problem=In progress; Payment=Closed',
+  russianBlizzard: 'EU107708348=Открыт; EU107665461=Решено',
+  japaneseNoSpaces: 'ビッグピクチャーモードで問題が発生しています=対応中',
+  koreanOne: '계정 복구 요청이 처리되지 않습니다=답변 대기 중',
+  chineseTwo: '无法登录我的账户=处理中; 退款申请=已解决',
   steamOneWithError: 'I am having trouble with Big Picture=Open',
   steamReal: 'I am having trouble with Big Picture=Open; Refund for a game I bought=Closed', pick: '',
   zendeskDe: '#7654321=Wartet auf Ihre Antwort; #7654000=Gelöst', casesFr: '253361111=En attente de votre réponse; 253360000=Résolu' };

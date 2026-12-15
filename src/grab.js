@@ -39,13 +39,16 @@
     }
     return out;
   }
-  var DATEISH = /^(?:\d{1,4}[\/.\-]\d{1,2}(?:[\/.\-]\d{1,4})?|[A-Za-z]{3,9}\.? \d{1,2}(?:, \d{4})?|\d{1,2} [A-Za-z]{3,9}\.?(?: \d{4})?)(?:,? \d{1,2}:\d{2}.*)?$/;
+  var DATEISH = /^(?:\d{1,4}[\/.\-]\d{1,2}(?:[\/.\-]\d{1,4})?\.?|[^\s\d]{3,12}\.? \d{1,2}(?:, \d{4})?|\d{1,2}\.? [^\s\d]{3,12}\.?(?: \d{4})?|(?:\d{4}\s*[年년.]\s*)?\d{1,2}\s*[月월.]\s*\d{1,2}\s*[日일.]?)(?:,? \d{1,2}:\d{2}.*)?$/;
+  var AGO = /\bago\b|назад|тому|önce|前$|전$|\bfa$|temu|geleden|\bvor\b|il y a|\bhace\b|\bhá\b/i;
   function looksLikeTitle(s) {
-    return s.length >= 8 && s.length <= 120 && s.split(' ').length >= 3 && !DATEISH.test(s) && !/\bago\b/i.test(s) && !statusRe.test(s) && !ERRORISH.test(s);
+    var wordy = s.split(' ').length >= 3 || (NOSPACE.test(s) && s.length >= 6);   // CJK/Thai titles have no spaces
+    return s.length >= (NOSPACE.test(s) ? 6 : 8) && s.length <= 120 && wordy && !DATEISH.test(s) && !AGO.test(s) && !statusRe.test(s) && !ERRORISH.test(s);
   }
-  // a site's error banner, not a ticket (a ticket titled "Error 51 when I log in" is still a title)
-  var ERRORISH = /\ban error (?:has )?occurred\b|\berror occurred\b|\btry again\b|\bsomething went wrong\b|\bplease give it another\b/i;
-  var HEADERWORD = /^(status|state|ticket status|request status|estado|statut|stato|zustand)$/i;
+  // a site's error banner, not a ticket (a ticket titled "Error 51 when I log in" is still a title); the list comes from TicketParser.ErrorPattern
+  var ERRORISH = cfg.errorRe ? new RegExp(cfg.errorRe, 'i') : /an error (?:has )?occurred|try again|something went wrong/i;
+  var HEADERWORD = /^(status|state|ticket status|request status|estado|statut|stato|zustand|statusu?|статус|стан|durum|stav|tila|tilstand|ステータス|状態|상태|状态|狀態|trạng thái|สถานะ|الحالة)$/i;
+  var NOSPACE = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\u0e00-\u0e7f]/;   // Japanese, Chinese, Thai: no spaces between words
   var ROWTAG = /^(TR|LI|A|ARTICLE)$/, ROWROLE = /^(row|listitem|article)$/;
   function countIn(el, list) { var c = 0; for (var i = 0; i < list.length; i++) if (el.contains(list[i])) c++; return c; }
   // a section with headings or column titles (like "STATUS") is bigger than one ticket's row

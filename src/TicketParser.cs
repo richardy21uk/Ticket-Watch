@@ -244,7 +244,40 @@ namespace TicketWatch
             @"w trakcie(?: realizacji)?|w realizacji|odpowiedziano|ponownie otwart[ey]|" +
             // Dutch
             @"nieuw|opgelost|gesloten|in behandeling|wacht(?:end)?(?: op(?:\s[^\d\n|]{0,30})?)?|" +
-            @"in afwachting(?:\s[^\d\n|]{0,30})?|beantwoord|heropend" +
+            @"in afwachting(?:\s[^\d\n|]{0,30})?|beantwoord|heropend|" +
+            // Russian
+            @"открыт[оаы]?|открыт повторно|повторно открыт[оа]?|нов(?:ый|ая|ое)|решен[оа]?|решён|закрыт[оаы]?|в обработке|в работе|" +
+            @"на рассмотрении|рассматривается|приостановлен[оа]?|отвечен[оа]?|получен ответ|выполнен[оа]?|отмен[её]н[оа]?|" +
+            @"ожида(?:ет|ние|ются)(?:\s[^\d\n|]{0,30})?|в ожидании(?:\s[^\d\n|]{0,30})?|требуется (?:ваш )?ответ|" +
+            // Ukrainian
+            @"відкрит(?:о|ий|а)|нов(?:ий|а|е)|вирішен(?:о|а|ий)|закрит(?:о|а|ий)|в обробці|на розгляді|" +
+            @"очіку(?:є|ється|вання)(?:\s[^\d\n|]{0,30})?|надано відповідь|" +
+            // Turkish
+            @"açık|yeni|beklemede|çözüldü|kapalı|kapatıldı|yanıtlandı|cevaplandı|[iİ]şlemde|[iİ]şleniyor|[iİ]nceleniyor|[iİ]ncelemede|" +
+            @"yanıt(?:ınız)? bekleniyor|yanıt bekliyor|yeniden açıldı|" +
+            // Czech
+            @"otevřen[ýoa]|nový|nová|vyřešen[oýa]|uzavřen[oýa]|zavřen[oýa]|probíhá|zpracovává se|čeká(?:me)? na(?:\s[^\d\n|]{0,30})?|" +
+            @"zodpovězen[oý]|znovu otevřen[oý]|" +
+            // Swedish, Danish, Norwegian
+            @"öppen|öppet|ny|löst|stängd|stängt|pågår|väntar(?: på(?:\s[^\d\n|]{0,30})?)?|besvarad|besvarat|återöppnad|" +
+            @"åben|åpen|løst|lukket|i gang|venter(?: på(?:\s[^\d\n|]{0,30})?)?|besvaret|genåbnet|gjenåpnet|" +
+            // Finnish
+            @"avoin|uusi|ratkaistu|suljettu|käsittelyssä|odottaa(?:\s[^\d\n|]{0,30})?|vastattu|avattu uudelleen|" +
+            // Japanese
+            @"オープン|新規|保留中?|解決済み?|終了|クローズ(?:済み)?|完了|対応中|処理中|確認中|調査中|返信待ち|回答待ち|" +
+            @"お客様(?:から)?の返信待ち|回答済み?|返信済み|再オープン|" +
+            // Korean
+            @"열림|신규|새 문의|대기\s?중|보류(?:\s?중)?|해결(?:됨|\s?완료)|종료(?:됨)?|닫힘|처리\s?중|진행\s?중|검토\s?중|" +
+            @"답변\s?대기(?:\s?중)?|답변\s?완료|답변됨|다시 열림|접수(?:됨|\s?완료)?|" +
+            // Chinese (Simplified, Traditional)
+            @"打开|开启|已开启|新建|待处理|等待[^\d\n|]{0,15}|处理中|进行中|审核中|已解决|已关闭|已回复|已答复|重新打开|已完成|已提交|" +
+            @"開啟|已開啟|待處理|處理中|進行中|審核中|已解決|已關閉|已回覆|已答覆|重新開啟|" +
+            // Vietnamese
+            @"đang mở|mới|đã giải quyết|đã đóng|đang xử lý|đang chờ(?:\s[^\d\n|]{0,30})?|chờ phản hồi|đã trả lời|đã mở lại|" +
+            // Thai
+            @"เปิดอยู่|ใหม่|แก้ไขแล้ว|ปิดแล้ว|กำลังดำเนินการ|รอ[^\d\n|]{1,30}|ตอบกลับแล้ว|" +
+            // Arabic
+            @"مفتوحة?|جديدة?|تم الحل|محلولة?|مغلقة?|قيد المعالجة|قيد المراجعة|بانتظار(?:\s[^\d\n|]{0,30})?|في انتظار(?:\s[^\d\n|]{0,30})?|تم الرد" +
             ")$";
 
         /// <summary>Text that looks like a ticket reference: EU107708348, #1234567, HT-ABCD-1234-EFGH, 253361987.</summary>
@@ -263,7 +296,13 @@ namespace TicketWatch
             @"resolvid[oa]|fechad[oa]|encerrad[oa]|" +
             @"risolt[oa]|chius[oa]|" +
             @"rozwiązan[ey]|zamknięt[ey]|" +
-            @"opgelost|gesloten" + ")$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            @"opgelost|gesloten|" +
+            @"решен[оа]?|решён|закрыт[оаы]?|выполнен[оа]?|вирішен(?:о|а|ий)|закрит(?:о|а|ий)|" +
+            @"çözüldü|kapalı|kapatıldı|vyřešen[oýa]|uzavřen[oýa]|zavřen[oýa]|" +
+            @"löst|stängd|stängt|løst|lukket|ratkaistu|suljettu|" +
+            @"解決済み?|終了|クローズ(?:済み)?|完了|해결(?:됨|\s?완료)|종료(?:됨)?|닫힘|" +
+            @"已解决|已关闭|已完成|已解決|已關閉|" +
+            @"đã giải quyết|đã đóng|แก้ไขแล้ว|ปิดแล้ว|تم الحل|محلولة?|مغلقة?" + ")$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>A finished ticket: Closed, Resolved, Solved... (in the 8 languages TicketWatch reads).</summary>
         public static bool IsClosed(string status)
@@ -295,6 +334,7 @@ namespace TicketWatch
             var d = new Dictionary<string, object>
             {
                 { "statusRe", StatusPattern },
+                { "errorRe", ErrorPattern },
                 { "keyRe", KeyPattern },
                 { "idRe", string.IsNullOrEmpty(idPattern) ? null : idPattern },
                 { "pick", string.IsNullOrEmpty(pickPath) ? null : pickPath }
@@ -360,10 +400,24 @@ namespace TicketWatch
 
         /// <summary>What changed between two reads. From = null: new ticket. To = null: no longer listed.</summary>
         static readonly Regex Relative = new Regex(@"\bago\b|\bjust now\b|\btoday\b|\byesterday\b|\bminutes?\b|\bhours?\b|\bmins?\b|\bhrs?\b|" +
-            @"\bvor\b|\bheute\b|\bgestern\b|\bil y a\b|\baujourd|\bhier\b|\bhace\b|\bhoy\b|\bayer\b|\bhá\b|\bhoje\b|\bontem\b|\bfa\b|\boggi\b|\bieri\b|\btemu\b|\bdzisiaj\b|\bwczoraj\b|\bgeleden\b|\bvandaag\b|\bgisteren\b",
+            @"\bvor\b|\bheute\b|\bgestern\b|\bil y a\b|\baujourd|\bhier\b|\bhace\b|\bhoy\b|\bayer\b|\bhá\b|\bhoje\b|\bontem\b|\bfa\b|\boggi\b|\bieri\b|\btemu\b|\bdzisiaj\b|\bwczoraj\b|\bgeleden\b|\bvandaag\b|\bgisteren\b|" +
+            @"назад|сегодня|вчера|тому|сьогодні|учора|\bönce\b|\bbugün\b|\bdün\b|\bpřed\b|\bdnes\b|\bvčera\b|\bsedan\b|\bidag\b|\bi dag\b|\bigår\b|\bi går\b|\bsiden\b|" +
+            @"\bsitten\b|\btänään\b|\beilen\b|\btrước\b|hôm nay|hôm qua|منذ|اليوم|أمس|ที่แล้ว|วันนี้|เมื่อวาน|" +
+            @"\d\s*(?:秒|分|時間|日|週間|ヶ月|か月|年|小时|小時|天|周|週|个月|個月)前|今日|昨日|今天|昨天|\d\s*(?:초|분|시간|일|주|개월|달|년)\s*전|오늘|어제",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-        static readonly Regex Errorish = new Regex(@"\ban error (?:has )?occurred\b|\berror occurred\b|\btry again\b|something went wrong|please give it another", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex Errorish = new Regex(ErrorPattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>A site's error banner ("An error occurred... Try again") in the languages TicketWatch reads - never a ticket.</summary>
+        public const string ErrorPattern =
+            @"an error (?:has )?occurred|error occurred|try again|something went wrong|please give it another|" +
+            @"ein fehler ist aufgetreten|erneut versuchen|une erreur (?:s'est produite|est survenue)|réessayer|" +
+            @"(?:se ha producido|ocurrió|se produjo) un error|vuelve a intentarlo|volver a intentar|ocorreu um erro|tente novamente|" +
+            @"si è verificato un errore|riprova|wystąpił błąd|spróbuj ponownie|er is een fout opgetreden|probeer het opnieuw|" +
+            @"произошла ошибка|повторите попытку|попробуйте (?:ещё|еще) раз|сталася помилка|bir hata oluştu|tekrar deneyin|" +
+            @"došlo k chybě|zkuste to znovu|ett fel (?:har )?uppstod|försök igen|der opstod en fejl|det oppstod en feil|prøv igjen|prøv igen|" +
+            @"tapahtui virhe|yritä uudelleen|エラーが発生しました|もう一度お試し|오류가 발생했습니다|다시 시도|发生错误|出现错误|请重试|發生錯誤|請重試|" +
+            @"đã xảy ra lỗi|thử lại|เกิดข้อผิดพลาด|ลองอีกครั้ง|حدث خطأ|حاول مرة أخرى";
 
         /// <summary>
         /// A ticket row's other details (last-updated date, reply count, latest message...), minus its name, its status and
@@ -399,8 +453,31 @@ namespace TicketWatch
             if (bestText != null) t.SetRecent(key, now - bestHi, now - bestLo, bestText);
         }
 
-        static readonly Regex AgoEn = new Regex(@"\b(\d+|an?|one)\s+(second|sec|minute|min|hour|hr|day|week|wk|month|year|yr)s?\s+ago\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        static readonly Regex AgoDe = new Regex(@"\bvor\s+(\d+|einem|einer)\s+(Sekunde|Minute|Stunde|Tag|Woche|Monat|Jahr)(?:n|en|e)?\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        const string AgoNum = @"(\d+|an?|one|einem|einer|un[ae]?|una|um|uma|een|один|одну|одна|bir)";
+        const string AgoUnit = @"(sec(?:ond)?s?|seconde?n?|segund[oa]s?|second[oi]|sekund(?:er|a|e|y|ę)?|sekunden?|секунд[ауы]?|секунд|秒|초|saniye|sekuntia?|" +
+            @"min(?:ute)?s?|minuten?|minut(?:ter|er|[oiaeyę]s?)|минут[ауы]?|хвилин[иу]?|minuuttia?|分(?:鐘|钟)?|분|dakika|" +
+            @"hours?|hrs?|stunden?|heures?|horas?|or[ae]|godzin[aeyę]?|uur|час(?:а|ов)?|годин[иа]?|hodin[ay]?|timm(?:ar|e)|timer?|tunti(?:a)?|giờ|時間|小时|小時|시간|saat|" +
+            @"days?|tage?n?|jours?|días?|dias?|giorn[oi]|dzień|dni|dag(?:ar|e|er|en)?|дн(?:я|ей|і|ів)|день|dn[yí]|den|päivää?|ngày|日|天|일|gün|" +
+            @"weeks?|wochen?|semaines?|semanas?|settiman[ae]|tydzień|tygodni[e]?|weken|недел[юиь]|тижн(?:і|ів|ень)|týd(?:en|ny|nů)|veck(?:or|a)|u[gk]er?|viikkoa?|tuần|週間|周|週|주|hafta|" +
+            @"months?|monate?n?|mois|mes(?:es)?|mês|mes[ei]|miesi(?:ąc|ące|ęcy)|maand(?:en)?|месяц(?:а|ев)?|місяц(?:і|ів|ь)|měsíc[eů]?|månad(?:er)?|måned(?:er)?|kuukautta|kuukausi|tháng|ヶ月|か月|个月|個月|개월|달|ay|" +
+            @"years?|jahre?n?|années?|ans?|años?|anos?|ann[oi]|rok[yů]?|lat[a]?|let|jaar|год(?:а)?|лет|рок(?:и|ів)|рік|år|vuotta|vuosi|năm|年|년|yıl)";
+        static readonly Regex AgoAfter = new Regex(AgoNum + @"\s*" + AgoUnit + @"\s*(?:ago|назад|тому|전|前|önce|fa|temu|geleden|sedan|siden|sitten|trước)(?!\w)",
+                                                  RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex AgoBefore = new Regex(@"(?:\bvor|\bil y a|\bhace|\bhá|\bpřed|منذ)\s+" + AgoNum + @"\s*" + AgoUnit + @"(?!\w)",
+                                                   RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>Which unit a matched unit word is (second, minute, hour, day, week, month, year).</summary>
+        static string UnitOf(string u)
+        {
+            u = u.ToLowerInvariant();
+            if (Regex.IsMatch(u, @"^(?:sec|second|segund|sekund|секунд|sekunt|秒|초|saniye)")) return "second";
+            if (Regex.IsMatch(u, @"^(?:min|минут|хвилин|minuut|分|분|dakika)")) return "minute";
+            if (Regex.IsMatch(u, @"^(?:hour|hr|stund|heure|hora|or[ae]$|godzin|uur|час|годин|hodin|timm|timer?$|tunti|giờ|時間|小时|小時|시간|saat)")) return "hour";
+            if (Regex.IsMatch(u, @"^(?:day|tag|jour|día|dia|giorn|dzień|dni|dag|дн|день|dn[yí]|den$|päivä|ngày|日|天|일|gün)")) return "day";
+            if (Regex.IsMatch(u, @"^(?:week|woche|semaine|semana|settiman|tydzień|tygodni|weken|недел|тижн|týd|veck|u[gk]er?$|viikko|tuần|週|周|주|hafta)")) return "week";
+            if (Regex.IsMatch(u, @"^(?:month|monat|mois|mes|mês|miesi|maand|месяц|місяц|měsíc|månad|måned|kuukau|tháng|ヶ月|か月|个月|個月|개월|달|ay$)")) return "month";
+            return "year";
+        }
 
         /// <summary>
         /// "2 hours ago" -> the activity was between 2 and 3 hours ago (sites round down). "just now" -> 0-2 min,
@@ -412,29 +489,21 @@ namespace TicketWatch
             s = (s ?? "").Trim();
             if (s.Length == 0 || s.Length > 60) return false;
             string l = s.ToLowerInvariant();
-            if (Regex.IsMatch(l, @"\b(just now|moments? ago|a moment ago|gerade eben)\b")) { hi = TimeSpan.FromMinutes(2); return true; }
-            Match m = AgoEn.Match(s);
+            if (Regex.IsMatch(l, @"\b(just now|moments? ago|a moment ago|gerade eben|à l'instant|ahora mismo|agora mesmo|proprio ora|przed chwilą|zojuist)\b|только что|方才|刚刚|剛剛|たった今|방금")) { hi = TimeSpan.FromMinutes(2); return true; }
+            Match m = AgoAfter.Match(s);
+            if (!m.Success) m = AgoBefore.Match(s);
             string unit = null; int n = 0;
-            if (m.Success) { n = Amount(m.Groups[1].Value); unit = m.Groups[2].Value.ToLowerInvariant(); }
-            else if ((m = AgoDe.Match(s)).Success)
-            {
-                n = Amount(m.Groups[1].Value);
-                switch (m.Groups[2].Value.ToLowerInvariant())
-                {
-                    case "sekunde": unit = "second"; break; case "minute": unit = "minute"; break; case "stunde": unit = "hour"; break;
-                    case "tag": unit = "day"; break; case "woche": unit = "week"; break; case "monat": unit = "month"; break; default: unit = "year"; break;
-                }
-            }
+            if (m.Success) { n = Amount(m.Groups[1].Value); unit = UnitOf(m.Groups[2].Value); }
             if (unit != null)
             {
                 TimeSpan u, uMax;
                 switch (unit)
                 {
-                    case "second": case "sec": u = uMax = TimeSpan.FromSeconds(1); break;
-                    case "minute": case "min": u = uMax = TimeSpan.FromMinutes(1); break;
-                    case "hour": case "hr": u = uMax = TimeSpan.FromHours(1); break;
+                    case "second": u = uMax = TimeSpan.FromSeconds(1); break;
+                    case "minute": u = uMax = TimeSpan.FromMinutes(1); break;
+                    case "hour": u = uMax = TimeSpan.FromHours(1); break;
                     case "day": u = uMax = TimeSpan.FromDays(1); break;
-                    case "week": case "wk": u = uMax = TimeSpan.FromDays(7); break;
+                    case "week": u = uMax = TimeSpan.FromDays(7); break;
                     case "month": u = TimeSpan.FromDays(28); uMax = TimeSpan.FromDays(31); break;
                     default: u = TimeSpan.FromDays(365); uMax = TimeSpan.FromDays(366); break;
                 }
@@ -442,15 +511,15 @@ namespace TicketWatch
                 hi = TimeSpan.FromTicks(uMax.Ticks * (n + 1));
                 return true;
             }
-            if (Regex.IsMatch(l, @"^(?:updated |last update:? )?today\b|^heute\b")) { hi = TimeSpan.FromHours(24); return true; }
-            if (Regex.IsMatch(l, @"^(?:updated |last update:? )?yesterday\b|^gestern\b")) { hi = TimeSpan.FromHours(48); return true; }
+            if (Regex.IsMatch(l, @"^(?:updated |last update:? )?(?:today|heute|aujourd'hui|hoy|hoje|oggi|dzisiaj|vandaag|сегодня|сьогодні|bugün|dnes|idag|i dag|tänään|hôm nay|今日|今天|오늘|اليوم|วันนี้)")) { hi = TimeSpan.FromHours(24); return true; }
+            if (Regex.IsMatch(l, @"^(?:updated |last update:? )?(?:yesterday|gestern|hier|ayer|ontem|ieri|wczoraj|gisteren|вчера|учора|dün|včera|igår|i går|eilen|hôm qua|昨日|昨天|어제|أمس|เมื่อวาน)")) { hi = TimeSpan.FromHours(48); return true; }
             return false;
         }
 
         static int Amount(string s)
         {
             int n;
-            return int.TryParse(s, out n) ? n : 1;   // "a", "an", "one", "einem", "einer"
+            return int.TryParse(s, out n) ? n : 1;   // "a", "an", "one", "einem", "un", "один", "bir"...
         }
 
         /// <summary>Tickets whose status is unchanged but whose row shows something new since last time.</summary>

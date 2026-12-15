@@ -2,6 +2,9 @@
 
 ## 3.5.2
 
+- **More languages.** Support pages are now read in 22 languages: English, German, French, Spanish, Portuguese, Italian, Polish, Dutch, plus Russian, Ukrainian, Turkish, Czech, Swedish, Danish, Norwegian, Finnish, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Thai and Arabic. That covers status words, closed/resolved, "... ago" times and today/yesterday, dates, column headings and error banners.
+- Fixed: on pages in languages other than the original 8, a "3 hours ago"-style time could have looked like a new reply every time it ticked over. On Japanese, Chinese and Thai pages, a ticket's title (written without spaces) could be passed over for a short label.
+- Fixed: a small memory leak each time the tray menu showed a closed ticket. `build.cmd` now tells the Windows compiler the source is UTF-8, so non-English words are built correctly.
 - **Closed tickets:** when every ticket on a watched page is Closed, Resolved or Solved, TicketWatch offers to stop watching it: a **Stop watching** button on the notification, and "... is closed - stop watching?" at the top of the tray menu (with **Keep watching** to stop asking). It always asks before removing anything, and asks again if the ticket reopens and closes later.
 - When a ticket is quietly renamed after an update, its history moves to the new name too, so Ticket history shows one timeline instead of two.
 

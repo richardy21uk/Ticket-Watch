@@ -18,7 +18,7 @@ for %%f in (src\sounds\*.wav) do set "SOUNDS=!SOUNDS! /resource:src\sounds\%%~nx
 
 if not exist out mkdir out
 echo Building %OUT% ...
-"%CSC%" /nologo /target:winexe /optimize+ /platform:anycpu /out:%OUT% /win32icon:src\app.ico ^
+"%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /platform:anycpu /out:%OUT% /win32icon:src\app.ico ^
   /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll ^
   /reference:System.Web.Extensions.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll ^
   /reference:Microsoft.VisualBasic.dll ^

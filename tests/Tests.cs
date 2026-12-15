@@ -392,6 +392,54 @@ namespace TicketWatch
             var rl = LinkHandler.Parse(LinkHandler.Remove("https://help.steampowered.com/en/wizard/HelpRequests"));
             Eq("remove link", "remove|https://help.steampowered.com/en/wizard/HelpRequests", rl.Value.Key + "|" + rl.Value.Value);
 
+            // --- 3.5.2: major languages
+            var statusSamples = new[] {
+                "Открыт", "Закрыт", "Решено", "В обработке", "Ожидает вашего ответа", "Новый",            // Russian
+                "Відкрито", "Вирішено", "Очікує відповіді",                                                // Ukrainian
+                "Açık", "Çözüldü", "İşlemde", "Yanıtınız bekleniyor", "Kapatıldı",                          // Turkish
+                "Otevřeno", "Vyřešeno", "Čeká na vaši odpověď",                                              // Czech
+                "Öppen", "Löst", "Väntar på svar", "Åben", "Lukket", "Avoin", "Ratkaistu",                   // Nordic
+                "オープン", "解決済み", "お客様の返信待ち", "対応中", "終了",                                  // Japanese
+                "열림", "해결됨", "답변 대기 중", "처리 중", "종료됨",                                        // Korean
+                "已解决", "已关闭", "处理中", "等待您的回复", "已解決", "處理中", "已關閉",                    // Chinese
+                "Đang chờ phản hồi", "Đã giải quyết", "กำลังดำเนินการ", "ปิดแล้ว", "مغلق", "قيد المعالجة" };
+            foreach (var s in statusSamples) Eq("status word: " + s, true, TicketParser.IsStatus(s));
+            foreach (var s in new[] { "Закрыть", "閉じる", "关闭", "닫기", "Kapat", "Stäng", "Close", "Open ticket" })
+                Eq("button text isn't a status: " + s, false, TicketParser.IsStatus(s) && TicketParser.IsClosed(s));
+            foreach (var s in new[] { "Закрыт", "Решено", "Çözüldü", "Vyřešeno", "Löst", "Lukket", "Suljettu", "解決済み", "終了", "해결됨", "종료됨", "已解决", "已關閉", "Đã đóng", "ปิดแล้ว", "مغلقة" })
+                Eq("closed: " + s, true, TicketParser.IsClosed(s));
+            foreach (var s in new[] { "Открыт", "В обработке", "対応中", "처리 중", "处理中", "Açık" })
+                Eq("still open: " + s, false, TicketParser.IsClosed(s));
+
+            var agoSamples = new Dictionary<string, double> {      // text -> hours (lower bound)
+                { "3 часа назад", 3 }, { "2 дня назад", 48 }, { "3 години тому", 3 }, { "5 saat önce", 5 }, { "il y a 2 heures", 2 },
+                { "hace 3 horas", 3 }, { "há 2 dias", 48 }, { "2 ore fa", 2 }, { "3 godziny temu", 3 }, { "4 uur geleden", 4 },
+                { "před 2 dny", 48 }, { "3 timmar sedan", 3 }, { "1 week ago", 168 }, { "vor 2 Wochen", 336 },
+                { "2 dage siden", 48 }, { "3 timer siden", 3 }, { "3 tuntia sitten", 3 }, { "2 tuần trước", 336 }, { "3時間前", 3 }, { "2日前", 48 }, { "3시간 전", 3 }, { "2일 전", 48 }, { "3小时前", 3 }, { "2天前", 48 }, { "3小時前", 3 } };
+            foreach (var kv in agoSamples)
+            {
+                TimeSpan lo2, hi2;
+                bool ok = TicketParser.RelativeBounds(kv.Key, out lo2, out hi2);
+                Eq("ago: " + kv.Key, kv.Value, ok ? lo2.TotalHours : -1);
+            }
+            foreach (var s in new[] { "сегодня", "вчера", "bugün", "今日", "昨天", "어제", "aujourd'hui", "hoy" })
+            {
+                TimeSpan lo3, hi3;
+                Eq("today/yesterday: " + s, true, TicketParser.RelativeBounds(s, out lo3, out hi3));
+            }
+            // details that change by themselves never look like a new reply, in any language
+            foreach (var pair in new[] { new[] { "3 часа назад", "4 часа назад" }, new[] { "3時間前", "4時間前" }, new[] { "3시간 전", "4시간 전" },
+                                         new[] { "3小时前", "4小时前" }, new[] { "5 saat önce", "6 saat önce" }, new[] { "před 2 dny", "před 3 dny" },
+                                         new[] { "сегодня", "вчера" }, new[] { "今日", "昨日" } })
+            {
+                string a1 = TicketParser.ActivitySig(new List<string> { "Тикет", pair[0], "Открыт" }, "Тикет", "Открыт");
+                string a2 = TicketParser.ActivitySig(new List<string> { "Тикет", pair[1], "Открыт" }, "Тикет", "Открыт");
+                Eq("relative time ignored: " + pair[0], a1, a2);
+            }
+            foreach (var s in new[] { "Произошла ошибка. Повторите попытку.", "エラーが発生しました。もう一度お試しください。", "오류가 발생했습니다. 다시 시도해 주세요.",
+                                      "发生错误，请重试", "Bir hata oluştu. Lütfen tekrar deneyin.", "Ein Fehler ist aufgetreten." })
+                Eq("error banner left out: " + s, "", TicketParser.ActivitySig(new List<string> { s, "Open" }, "X", "Open"));
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

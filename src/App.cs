@@ -54,6 +54,7 @@ namespace TicketWatch
         public bool Checking;
         bool unread, exiting, hadSuccess, retryPending, toastShown, waitingForFullScreen;
         bool testUnread;
+        static Font BoldMenuFont;
         const string NamingVersion = "3";   // bump when ticket naming rules change (3.5.0 = "2", 3.5.1 = "3")        // the orange "!" is only from Test > Simulate, so it clears itself
         bool recheckWanted;     // a check was asked for while one was running: run another straight after
         readonly Random rng = new Random();
@@ -1035,7 +1036,7 @@ namespace TicketWatch
             {
                 var watch = cw;
                 var offer = Item(watch.Name + " is closed - stop watching?");
-                offer.Font = new Font(miStatus.Font, FontStyle.Bold);
+                offer.Font = BoldMenuFont ?? (BoldMenuFont = new Font(miStatus.Font, FontStyle.Bold));
                 offer.DropDownItems.AddRange(new ToolStripItem[] {
                     Item("Stop watching \"" + watch.Name + "\"", () => RemoveWatch(watch)),
                     Item("Keep watching (don't ask again)", () => { watch.KeepWhenClosed = "1"; Cfg.Save(); Log.Write("Keeping \"" + watch.Name + "\" after it closed."); }),

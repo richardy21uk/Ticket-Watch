@@ -24,7 +24,7 @@ Built-in starting pages for:
 
 There are no per-site page layouts to keep up to date. TicketWatch reads tickets in three ways:
 
-1. **Status words.** It recognises statuses such as *Open*, *Awaiting your reply*, *Waiting for player* or *Solved* in English, German, French, Spanish, Portuguese, Italian, Polish and Dutch, and pairs each with its ticket number (`EU107708348`, `#1234567`, `HT-ABCD-1234-EF56`, `253361987`) or title.
+1. **Status words.** It recognises statuses such as *Open*, *Awaiting your reply*, *Waiting for player* or *Solved* in 22 languages (including Russian, Turkish, Japanese, Korean, Chinese and Arabic), and pairs each with its ticket number (`EU107708348`, `#1234567`, `HT-ABCD-1234-EF56`, `253361987`) or title.
 2. **Ticket numbers.** Where a site's ticket-number format is known (e.g. Blizzard), it also reads each numbered row.
 3. **Point at status.** If a page is unusual, you click the status on the page once and TicketWatch watches that spot. This works on any website and in any language.
 
@@ -113,7 +113,7 @@ The source is in `src/`:
 | `App.cs` | Tray, checks, alerts, history recording |
 | `MainWindow.cs` | The window, Go to, Watch this page, Point at status, Report |
 | `SettingsWindow.cs` | The Settings window and the report preview |
-| `TicketParser.cs` | Status words (8 languages), ticket numbers, change detection (no Windows code; unit-tested) |
+| `TicketParser.cs` | Status words, "... ago" times and error banners in 22 languages, ticket numbers, change detection (no Windows code; unit-tested) |
 | `Sites.cs` | Site profiles: starting page, hint, ticket-number format, support centres and their time zones |
 | `Notifier.cs` | ntfy / Telegram / Pushover / Discord messages |
 | `History.cs` | Status timelines |
