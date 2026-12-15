@@ -1,0 +1,415 @@
+# TicketWatch - ไทย (th). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	อัปเดต TicketWatch เป็น {0} แล้ว
+See what's new in Settings > Install & app.	ดูสิ่งใหม่ได้ที่ การตั้งค่า > การติดตั้งและแอป
+TicketWatch is installed	ติดตั้ง TicketWatch แล้ว
+Find it in the Start menu. You can delete the copy you downloaded.	พบได้ในเมนูเริ่ม คุณลบสำเนาที่ดาวน์โหลดมาได้
+{0}: time unavailable	{0}: ไม่ทราบเวลา
+same as you	ตรงกับเวลาของคุณ
+{0}h behind you	ช้ากว่าคุณ {0} ชม.
+{0}h ahead of you	เร็วกว่าคุณ {0} ชม.
+Choose a support site in 'Go to' to see the local time where its support team works.	เลือกเว็บไซต์ฝ่ายสนับสนุนใน 'ไปที่' เพื่อดูเวลาท้องถิ่นของทีมสนับสนุน
+Checking is paused.\n\nResume checking and check now?	การตรวจสอบหยุดชั่วคราวอยู่\n\nทำต่อและตรวจสอบตอนนี้เลยไหม
+Already checking - results in a moment.	กำลังตรวจสอบอยู่ – ผลจะมาในไม่ช้า
+{0}: can't check right now ({1}). Will keep trying.	{0}: ตรวจสอบไม่ได้ในขณะนี้ ({1}) จะลองต่อไป
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: คุณออกจากระบบแล้ว คลิกที่นี่ เข้าสู่ระบบ แล้วปิดหน้าต่าง
+{0}: signed in again - watching.	{0}: เข้าสู่ระบบอีกครั้งแล้ว – กำลังติดตาม
+{0}: checking works again.	{0}: การตรวจสอบกลับมาทำงานแล้ว
+Open ticket	เปิดคำร้อง
+Open in browser	เปิดในเบราว์เซอร์
+Stop watching	เลิกติดตาม
+It's closed - you can stop watching it from the tray menu.	คำร้องถูกปิดแล้ว – คุณเลิกติดตามได้จากเมนูในถาดระบบ
+New reply or update on your ticket	มีการตอบกลับหรืออัปเดตใหม่ในคำร้องของคุณ
+Ticket status changed!	สถานะคำร้องเปลี่ยนแล้ว!
+Click to open.	คลิกเพื่อเปิด
+Sign in	เข้าสู่ระบบ
+TicketWatch needs attention	TicketWatch ต้องการความสนใจจากคุณ
+TicketWatch is watching	TicketWatch กำลังติดตาม
+Checking every {0} minutes.	ตรวจสอบทุก {0} นาที
+TicketWatch is back to normal	TicketWatch กลับมาทำงานปกติแล้ว
+Checked at {0} - no change	ตรวจสอบเมื่อ {0} – ไม่มีการเปลี่ยนแปลง
+Checked at {0}	ตรวจสอบเมื่อ {0}
+Tip: alerts on your phone	เคล็ดลับ: แจ้งเตือนทางโทรศัพท์
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch แจ้งเตือนโทรศัพท์ของคุณได้ (ntfy, Telegram, Pushover หรือ Discord) เมื่อคำร้องเปลี่ยน\nคลิกขวาที่ไอคอนในถาดระบบ > การตั้งค่า... > โทรศัพท์และ Discord
+No tickets listed	ไม่มีคำร้องในรายการ
+No ticket status found	ไม่พบสถานะคำร้อง
+Example ticket: Open -> Answered  (TEST)	คำร้องตัวอย่าง: เปิดอยู่ -> ตอบแล้ว  (ทดสอบ)
+Example ticket	คำร้องตัวอย่าง
+TEST	ทดสอบ
+Ticket status changed! (TEST)	สถานะคำร้องเปลี่ยนแล้ว! (ทดสอบ)
+This is only a test - nothing really changed.	นี่เป็นเพียงการทดสอบ – ไม่มีอะไรเปลี่ยนจริง
+TEST - Ticket status changed!	ทดสอบ – สถานะคำร้องเปลี่ยนแล้ว!
+{0}: signed out - open to log in	{0}: ออกจากระบบแล้ว – เปิดเพื่อเข้าสู่ระบบ
+{0}: can't reach the page	{0}: เข้าถึงหน้าไม่ได้
+not checked yet	ยังไม่ได้ตรวจสอบ
+Nothing watched yet.	ยังไม่ได้ติดตามอะไร
+never	ไม่เคย
+unknown	ไม่ทราบ
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	ยังไม่ได้ติดตามอะไร: เลือกเว็บไซต์ฝ่ายสนับสนุนใน 'ไปที่' เข้าสู่ระบบ เปิดคำร้องของคุณ แล้วคลิก 'ติดตามหน้านี้'
+PAUSED	หยุดชั่วคราว
+Last checked: {0}	ตรวจสอบล่าสุด: {0}
+checking now...	กำลังตรวจสอบ...
+TicketWatch test	ทดสอบ TicketWatch
+Alerts are working.	การแจ้งเตือนใช้งานได้
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	ยังไม่ได้ตั้งค่าการแจ้งเตือนทางโทรศัพท์หรือ Discord\n\nเปิด การตั้งค่า... > โทรศัพท์และ Discord เพื่อเพิ่ม
+Test alert	การแจ้งเตือนทดสอบ
+Checking is PAUSED.	การตรวจสอบหยุดชั่วคราวอยู่
+TicketWatch is still watching	TicketWatch ยังติดตามอยู่
+Last checked {0}	ตรวจสอบล่าสุด {0}
+TicketWatch {0} is available	มี TicketWatch {0} แล้ว
+Click to update now - it takes a few seconds and keeps your tickets and settings.	คลิกเพื่ออัปเดตตอนนี้ – ใช้เวลาไม่กี่วินาที และคำร้องกับการตั้งค่าของคุณจะยังอยู่
+Update now	อัปเดตตอนนี้
+What's new	มีอะไรใหม่
+Couldn't reach GitHub to check for updates. Try again later.	เชื่อมต่อ GitHub เพื่อตรวจหาอัปเดตไม่ได้ ลองอีกครั้งภายหลัง
+You have the latest version ({0}).	คุณใช้เวอร์ชันล่าสุดแล้ว ({0})
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	อัปเดต TicketWatch จาก {0} เป็น {1} ตอนนี้ไหม\n\nTicketWatch จะรีสตาร์ต คำร้อง การเข้าสู่ระบบ และการตั้งค่าของคุณจะยังอยู่
+Updating TicketWatch	กำลังอัปเดต TicketWatch
+Downloading version {0}...	กำลังดาวน์โหลดเวอร์ชัน {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	ติดตั้งอัปเดตอัตโนมัติไม่ได้:\n{0}\n\nเปิดหน้าดาวน์โหลดแทนไหม
+My tickets	คำร้องของฉัน
+Stop watching "{0}"?\n\nIts ticket history is kept.	เลิกติดตาม "{0}" ไหม\n\nประวัติคำร้องจะยังอยู่
+New name for this watched ticket:	ชื่อใหม่ของคำร้องที่ติดตามนี้:
+TicketWatch - rename	TicketWatch – เปลี่ยนชื่อ
+TicketWatch - paused	TicketWatch – หยุดชั่วคราว
+TicketWatch - nothing watched yet	TicketWatch – ยังไม่ได้ติดตามอะไร
+TicketWatch - please log in again	TicketWatch – โปรดเข้าสู่ระบบอีกครั้ง
+CHANGED	เปลี่ยนแล้ว
+Status	สถานะ
+Last checked	ตรวจสอบล่าสุด
+Open TicketWatch	เปิด TicketWatch
+Check now	ตรวจสอบตอนนี้
+Watched tickets	คำร้องที่ติดตาม
+Test	ทดสอบ
+Simulate a status change	จำลองการเปลี่ยนสถานะ
+Send a test alert to phone/Discord	ส่งการแจ้งเตือนทดสอบไปยังโทรศัพท์/Discord
+Play the alert sound	เล่นเสียงแจ้งเตือน
+Pause checking	หยุดการตรวจสอบชั่วคราว
+Settings...	การตั้งค่า...
+Ticket history	ประวัติคำร้อง
+Update	อัปเดต
+Restart	รีสตาร์ต
+Exit	ออก
+Nothing watched yet - open TicketWatch to add a ticket	ยังไม่ได้ติดตามอะไร – เปิด TicketWatch เพื่อเพิ่มคำร้อง
+...and {0} more	...และอีก {0} รายการ
+paused	หยุดชั่วคราว
+after the full-screen app closes	หลังจากแอปเต็มหน้าจอปิด
+Last checked {0}  -  next {1}	ตรวจสอบล่าสุด {0}  -  ครั้งถัดไป {1}
+{0} is closed - stop watching?	{0} ถูกปิดแล้ว – เลิกติดตามไหม
+Stop watching "{0}"	เลิกติดตาม "{0}"
+Keep watching (don't ask again)	ติดตามต่อไป (ไม่ต้องถามอีก)
+Open it	เปิด
+pointed-at status	สถานะที่ชี้ไว้
+Open in TicketWatch	เปิดใน TicketWatch
+Open in my web browser	เปิดในเว็บเบราว์เซอร์ของฉัน
+Rename...	เปลี่ยนชื่อ...
+Add a ticket to watch...	เพิ่มคำร้องที่จะติดตาม...
+Watched tickets ({0})	คำร้องที่ติดตาม ({0})
+Update to {0}...	อัปเดตเป็น {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	ติดตั้ง TicketWatch {0} ไว้ในพีซีนี้แล้ว\n\nอัปเดตเป็นเวอร์ชัน {1} ไหม
+TicketWatch couldn't be installed:\n\n{0}	ติดตั้ง TicketWatch ไม่ได้:\n\n{0}
+Install settings updated.	อัปเดตการตั้งค่าการติดตั้งแล้ว
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	ถอนการติดตั้ง TicketWatch จากพีซีนี้ไหม\n\nจะลบโปรแกรม ทางลัดในเมนูเริ่มและบนเดสก์ท็อป และรายการเริ่มทำงานอัตโนมัติ
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	ลบการตั้งค่า ประวัติคำร้อง และการเข้าสู่ระบบที่บันทึกไว้ด้วยไหม\n\nเลือก ไม่ เพื่อเก็บไว้ในกรณีที่คุณติดตั้ง TicketWatch อีกครั้ง
+Uninstall failed:\n\n{0}	ถอนการติดตั้งไม่สำเร็จ:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	ถอนการติดตั้ง TicketWatch แล้ว จะปิดตอนนี้
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	ลืมการเข้าสู่ระบบที่บันทึกไว้ของทุกเว็บไซต์ฝ่ายสนับสนุนไหม\n\nTicketWatch จะรีสตาร์ตและคุณต้องเข้าสู่ระบบใหม่
+Restart TicketWatch now to switch language?	รีสตาร์ต TicketWatch ตอนนี้เพื่อเปลี่ยนภาษาไหม
+the background browser closed	เบราว์เซอร์เบื้องหลังถูกปิด
+closing	กำลังปิด
+couldn't find the status you pointed at (the page may have changed - point at it again)	ไม่พบสถานะที่คุณชี้ไว้ (หน้าอาจเปลี่ยนไป – ชี้ใหม่อีกครั้ง)
+the ticket list did not load	รายการคำร้องโหลดไม่ขึ้น
+timed out loading the page	หมดเวลาขณะโหลดหน้า
+new reply or update	การตอบกลับหรืออัปเดตใหม่
+no longer listed ({0})	ไม่อยู่ในรายการแล้ว ({0})
+first seen {0}	พบครั้งแรก {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	กำลังตั้งค่า TicketWatch (เฉพาะครั้งแรก)...\nกำลังดาวน์โหลดส่วนประกอบเบราว์เซอร์
+Watch your support tickets	ติดตามคำร้องขอความช่วยเหลือของคุณ
+Watch this page	ติดตามหน้านี้
+Point at status	ชี้ที่สถานะ
+Settings	การตั้งค่า
+Go to	ไปที่
+Wrong or no tickets found? Report it	พบคำร้องผิดหรือไม่พบเลย? แจ้งปัญหา
+Couldn't start the browser:\n{0}	เริ่มเบราว์เซอร์ไม่ได้:\n{0}
+Choose a support site...	เลือกเว็บไซต์ฝ่ายสนับสนุน...
+Watched: {0}	ติดตามอยู่: {0}
+Sign in: {0}	เข้าสู่ระบบ: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	ที่อยู่ของหน้าที่แสดงรายการคำร้องของคุณ (หรือหน้าเข้าสู่ระบบของเว็บไซต์นั้น):
+TicketWatch - any site	TicketWatch – เว็บไซต์อื่น
+Open your support site's ticket list first (use Go to).	เปิดรายการคำร้องในเว็บไซต์ฝ่ายสนับสนุนก่อน (ใช้ ไปที่)
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	ดูเหมือนหน้าเข้าสู่ระบบ เข้าสู่ระบบก่อน แล้วเปิดหน้าที่แสดงรายการคำร้องของคุณ
+Name for this in TicketWatch (shown in alerts):	ชื่อใน TicketWatch (แสดงในการแจ้งเตือน):
+TicketWatch - name	TicketWatch – ชื่อ
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch หาสถานะคำร้องในหน้านี้เองไม่พบ\n\nคลิก 'ชี้ที่สถานะ' แล้วคลิกสถานะคำร้องของคุณบนหน้า – ใช้ได้กับทุกเว็บไซต์
+Found 1 ticket:	พบ 1 คำร้อง:
+Found {0} tickets:	พบ {0} คำร้อง:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	ติดตามหน้านี้ไหม\n\nหากไม่ถูกต้อง คลิก ไม่ แล้วใช้ 'ชี้ที่สถานะ' แทน
+Couldn't read this page: {0}	อ่านหน้านี้ไม่ได้: {0}
+Open the support page that TicketWatch has trouble with first.	เปิดหน้าฝ่ายสนับสนุนที่ TicketWatch มีปัญหาก่อน
+Couldn't build the report: {0}	สร้างรายงานไม่ได้: {0}
+Click the status... (Esc cancels)	คลิกที่สถานะ... (Esc เพื่อยกเลิก)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	ติดตามสถานะนี้ไหม\n\n  "{0}"\n\nTicketWatch จะแจ้งเตือนเมื่อข้อความนี้เปลี่ยน
+{0} ticket	คำร้อง {0}
+Couldn't use this page: {0}	ใช้หน้านี้ไม่ได้: {0}
+Uninstall TicketWatch from this PC?	ถอนการติดตั้ง TicketWatch จากพีซีนี้ไหม
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	โปรดปิด TicketWatch ก่อน (คลิกขวาที่ไอคอนในถาด > ออก) แล้วถอนการติดตั้งอีกครั้ง
+TicketWatch has been uninstalled.	ถอนการติดตั้ง TicketWatch แล้ว
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch ทำงานอยู่แล้ว – ไอคอนอยู่ในถาดระบบข้างนาฬิกา (หรือใต้ลูกศร ^)\n\nปิดตัวนั้นแล้วเริ่มสำเนานี้แทนไหม
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	TicketWatch ที่ทำงานอยู่ไม่ปิด (เวอร์ชันเก่าปิดด้วยวิธีนี้ไม่ได้)\n\nคลิกขวาที่ไอคอนในถาด เลือก ออก แล้วเริ่มสำเนานี้อีกครั้ง
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch ต้องใช้ Microsoft Edge WebView2 Runtime ซึ่งยังไม่ได้ติดตั้ง\n\nเปิดหน้าดาวน์โหลดตอนนี้ไหม
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	เริ่ม TicketWatch ไม่ได้:\n\n{0}\n\nรายละเอียดอยู่ใน {1}
+Open ticket page	เปิดหน้าคำร้อง
+{0}: sent	{0}: ส่งแล้ว
+{0}: failed - {1}	{0}: ไม่สำเร็จ – {1}
+the key/token was rejected ({0})	คีย์/โทเค็นถูกปฏิเสธ ({0})
+this webhook doesn't exist any more (404)	เว็บฮุกนี้ไม่มีอยู่แล้ว (404)
+not found - check the address/IDs (404)	ไม่พบ – ตรวจสอบที่อยู่/ID (404)
+the service rejected the details - check them (400)	บริการปฏิเสธข้อมูล – โปรดตรวจสอบ (400)
+rate limited - too many messages (429)	ถูกจำกัด – ส่งข้อความมากเกินไป (429)
+TicketWatch settings	การตั้งค่า TicketWatch
+Settings  -  version {0}	การตั้งค่า  -  เวอร์ชัน {0}
+Save	บันทึก
+Cancel	ยกเลิก
+Clear	ล้าง
+Name	ชื่อ
+Site	เว็บไซต์
+How	วิธี
+Tickets	คำร้อง
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	หน้าที่ TicketWatch ตรวจสอบ หากต้องการเพิ่ม ให้เปิดหน้าต่าง TicketWatch ไปที่หน้าคำร้องของคุณ แล้วคลิก ติดตามหน้านี้ (หรือ ชี้ที่สถานะ)
+Add a ticket...	เพิ่มคำร้อง...
+Open	เปิด
+Open in my browser	เปิดในเบราว์เซอร์ของฉัน
+Select a ticket in the list first.	เลือกคำร้องในรายการก่อน
+signed out	ออกจากระบบแล้ว
+can't reach the page	เข้าถึงหน้าไม่ได้
+Pointed-at status	สถานะที่ชี้ไว้
+Auto-detected	ตรวจพบอัตโนมัติ
+Checking	การตรวจสอบ
+How often and how TicketWatch looks at your tickets.	TicketWatch ตรวจดูคำร้องของคุณบ่อยแค่ไหนและอย่างไร
+Every {0} minutes	ทุก {0} นาที
+Check every	ตรวจสอบทุก
+How often each ticket page is checked.	ความถี่ในการตรวจสอบแต่ละหน้าคำร้อง
+Vary the check time	สุ่มเวลาตรวจสอบ
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	แต่ละครั้งจะตรวจสอบเร็วหรือช้ากว่าเดิมได้ถึง 2 นาที เพื่อไม่ให้สม่ำเสมอเหมือนหุ่นยนต์
+Stops checking until you turn this off again.	หยุดการตรวจสอบจนกว่าคุณจะปิดตัวเลือกนี้
+While you're gaming	ขณะที่คุณเล่นเกม
+Wait while a full-screen game is running	รอขณะเกมเต็มหน้าจอทำงานอยู่
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	การตรวจสอบตามกำหนดจะรอจนคุณออกจากเกม แล้วทำงานทันที ตรวจสอบตอนนี้ทำงานเสมอ
+Lighter checks	ตรวจสอบแบบเบา
+The background browser skips images, fonts and video, so each check uses less data and CPU.	เบราว์เซอร์เบื้องหลังจะข้ามรูปภาพ ฟอนต์ และวิดีโอ ทำให้แต่ละครั้งใช้ข้อมูลและ CPU น้อยลง
+Advanced	ขั้นสูง
+Keep a background browser open	เปิดเบราว์เซอร์เบื้องหลังค้างไว้
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	จำเป็นเฉพาะเมื่อเว็บไซต์ออกจากระบบให้คุณระหว่างการตรวจสอบ ใช้หน่วยความจำประมาณ 150 MB
+Alerts	การแจ้งเตือน
+How TicketWatch gets your attention on this PC.	วิธีที่ TicketWatch เรียกความสนใจของคุณบนพีซีนี้
+When a ticket changes	เมื่อคำร้องเปลี่ยน
+Windows notification	การแจ้งเตือนของ Windows
+Always on, so you never miss a change.	เปิดอยู่เสมอ เพื่อไม่ให้พลาดการเปลี่ยนแปลง
+Always on	เปิดอยู่เสมอ
+Notifications with buttons	การแจ้งเตือนพร้อมปุ่ม
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	ปุ่ม เปิดคำร้อง และ เปิดในเบราว์เซอร์ เก็บไว้ในศูนย์การแจ้งเตือน ต้องติดตั้ง TicketWatch (การติดตั้งและแอป) ไม่เช่นนั้นจะใช้บอลลูนแบบเดิม
+Also alert on new replies and updates	แจ้งเตือนเมื่อมีการตอบกลับและอัปเดตใหม่ด้วย
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	เมื่อรายละเอียดของคำร้องเปลี่ยน (เช่น วันที่อัปเดตล่าสุดหรือจำนวนการตอบกลับ) แต่สถานะยังเหมือนเดิม
+Alert on new replies and updates	แจ้งเตือนเมื่อมีการตอบกลับและอัปเดตใหม่
+Play a sound	เล่นเสียง
+Play a sound when a ticket changes	เล่นเสียงเมื่อคำร้องเปลี่ยน
+Play	เล่น
+Sound	เสียง
+Played when a ticket's status changes.	เล่นเมื่อสถานะคำร้องเปลี่ยน
+After every check	หลังการตรวจสอบทุกครั้ง
+Show a notification after every check	แสดงการแจ้งเตือนหลังการตรวจสอบทุกครั้ง
+Even when nothing changed - handy to know it's working.	แม้ไม่มีอะไรเปลี่ยน – สะดวกสำหรับรู้ว่ายังทำงานอยู่
+Notification after every check	แจ้งเตือนหลังการตรวจสอบทุกครั้ง
+Also play a sound	เล่นเสียงด้วย
+Sound after every check	เสียงหลังการตรวจสอบทุกครั้ง
+Played after each check.	เล่นหลังการตรวจสอบทุกครั้ง
+Volume and quiet hours	ระดับเสียงและช่วงเวลาเงียบ
+Volume	ระดับเสียง
+For TicketWatch's sounds only.	สำหรับเสียงของ TicketWatch เท่านั้น
+Quiet hours	ช่วงเวลาเงียบ
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	ไม่มีเสียงตอนกลางคืน การแจ้งเตือนและการแจ้งเตือนทางโทรศัพท์/Discord ยังมาตามปกติ
+Quiet from	เงียบตั้งแต่
+to	ถึง
+Your own sound	เสียงของคุณเอง
+Custom sound file	ไฟล์เสียงกำหนดเอง
+Choose .wav file...	เลือกไฟล์ .wav...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	ยังไม่ได้เลือกไฟล์ เลือกไฟล์ แล้วเลือก 'ไฟล์ .wav กำหนดเอง' เป็นเสียงด้านบน
+WAV sound	เสียง WAV
+Choose an alert sound	เลือกเสียงแจ้งเตือน
+Phone & Discord	โทรศัพท์และ Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	รับการแจ้งเตือนเมื่ออยู่ห่างจากพีซี ตั้งค่าบริการใดก็ได้ด้านล่าง – แค่หนึ่งบริการก็พอ
+Send an alert when...	ส่งการแจ้งเตือนเมื่อ...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	การเปลี่ยนแปลงและปัญหาจะมาเป็นการแจ้งเตือนด่วน (พร้อมการกล่าวถึง) ส่วนอื่นจะมาแบบเงียบ
+A ticket's status changes	สถานะคำร้องเปลี่ยน
+Alert when a status changes	แจ้งเตือนเมื่อสถานะเปลี่ยน
+There's a problem	มีปัญหา
+Signed out, or a page can't be reached.	ออกจากระบบแล้ว หรือเข้าถึงหน้าไม่ได้
+Alert on problems	แจ้งเตือนเมื่อมีปัญหา
+Alert after every check	แจ้งเตือนหลังการตรวจสอบทุกครั้ง
+Once a day: 'still watching'	วันละครั้ง: 'ยังติดตามอยู่'
+Daily still-watching message	ข้อความ 'ยังติดตามอยู่' รายวัน
+Daily message time	เวลาของข้อความรายวัน
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	ในเซิร์ฟเวอร์ของคุณ: แก้ไขช่อง > การผสานรวม > เว็บฮุก > เว็บฮุกใหม่ > คัดลอก URL เว็บฮุก สำหรับการกล่าวถึง ใช้ ID ผู้ใช้ของคุณ: การตั้งค่าผู้ใช้ > ขั้นสูง > โหมดนักพัฒนา จากนั้นคลิกขวาที่ชื่อของคุณ > คัดลอก ID ผู้ใช้
+Webhook address	ที่อยู่เว็บฮุก
+Your user ID (to ping you)	ID ผู้ใช้ของคุณ (เพื่อกล่าวถึงคุณ)
+Send a test message	ส่งข้อความทดสอบ
+Test Discord	ทดสอบ Discord
+ntfy (free phone notifications)	ntfy (การแจ้งเตือนทางโทรศัพท์ฟรี)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	ติดตั้งแอป ntfy สมัครรับหัวข้อที่มีแต่คุณรู้ชื่อ แล้วใส่ชื่อนั้นที่นี่
+Server	เซิร์ฟเวอร์
+Topic	หัวข้อ
+What's ntfy?	ntfy คืออะไร
+Test ntfy	ทดสอบ ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	สร้างบอตด้วย @BotFather ส่งข้อความถึงบอต แล้วใส่โทเค็นบอตและ ID แชตของคุณ
+Bot token	โทเค็นบอต
+Chat ID	ID แชต
+How?	ทำอย่างไร
+Test Telegram	ทดสอบ Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	แอปแบบเสียเงินที่มีช่วงทดลองใช้ฟรี ใช้คีย์ผู้ใช้ของคุณและโทเค็นแอปที่สร้างบน pushover.net
+User key	คีย์ผู้ใช้
+App token	โทเค็นแอป
+pushover.net	pushover.net
+Test Pushover	ทดสอบ Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	เก็บที่อยู่และคีย์เหล่านี้เป็นความลับ – ใครที่มีสิ่งเหล่านี้สามารถส่งข้อความถึงคุณได้
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	เว็บฮุก Discord ควรมีรูปแบบ https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	ID ผู้ใช้ Discord เป็นตัวเลข 17-20 หลัก
+The ntfy server should be an https:// address (default https://ntfy.sh).	เซิร์ฟเวอร์ ntfy ต้องเป็นที่อยู่ https:// (ค่าเริ่มต้น https://ntfy.sh)
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	หัวข้อ ntfy ใช้ได้เฉพาะตัวอักษร ตัวเลข - และ _ (สูงสุด 64)
+Telegram needs both the bot token and the chat ID.	Telegram ต้องมีทั้งโทเค็นบอตและ ID แชต
+That doesn't look like a Telegram bot token (123456:ABC...).	ไม่เหมือนโทเค็นบอต Telegram (123456:ABC...)
+A Telegram chat ID is a number (or @channelname).	ID แชต Telegram เป็นตัวเลข (หรือ @ชื่อช่อง)
+Pushover needs both your user key and an app token.	Pushover ต้องมีคีย์ผู้ใช้และโทเค็นแอป
+A Pushover user key is 30 letters and numbers.	คีย์ผู้ใช้ Pushover มีตัวอักษรและตัวเลข 30 ตัว
+A Pushover app token is 30 letters and numbers.	โทเค็นแอป Pushover มีตัวอักษรและตัวเลข 30 ตัว
+Fill in the {0} details first.	กรอกรายละเอียดของ {0} ก่อน
+Check your phone/Discord - a test message should have arrived.	ดูโทรศัพท์/Discord ของคุณ – ข้อความทดสอบน่าจะมาถึงแล้ว
+TicketWatch - test	TicketWatch – ทดสอบ
+Install & app	การติดตั้งและแอป
+Install	ติดตั้ง
+Install TicketWatch on this PC	ติดตั้ง TicketWatch บนพีซีนี้
+Start with Windows	เริ่มพร้อม Windows
+TicketWatch starts quietly in the system tray when you sign in.	TicketWatch จะเริ่มทำงานเงียบ ๆ ในถาดระบบเมื่อคุณลงชื่อเข้าใช้
+Always show the icon in the system tray	แสดงไอคอนในถาดระบบเสมอ
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	ให้ไอคอน TicketWatch อยู่ข้างนาฬิกาแทนที่จะซ่อนใต้ลูกศร ^ สำหรับ Windows 11 ส่วน Windows 10 ให้ลากไอคอนจากพื้นที่ ^ ไปที่แถบงาน
+Always show the tray icon	แสดงไอคอนในถาดเสมอ
+Desktop shortcut	ทางลัดบนเดสก์ท็อป
+Appearance	ลักษณะ
+Same as Windows	ตาม Windows
+Light	สว่าง
+Dark	มืด
+Theme	ธีม
+Light or dark windows.	หน้าต่างแบบสว่างหรือมืด
+Same as Windows ({0})	ตาม Windows ({0})
+Language	ภาษา
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	สำหรับหน้าต่าง เมนู และการแจ้งเตือนของ TicketWatch โดย TicketWatch จะรีสตาร์ตเพื่อเปลี่ยน
+Updates	อัปเดต
+Check for updates	ตรวจหาอัปเดต
+Check for a new version once a day	ตรวจหาเวอร์ชันใหม่วันละครั้ง
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	ถาม GitHub ถึงรุ่นล่าสุดของ {0} โดยไม่ส่งข้อมูลอื่นใด เมื่อมีรุ่นใหม่ ให้คลิกการแจ้งเตือนเพื่ออัปเดต
+Not available in this build.	ไม่มีในบิลด์นี้
+You have version {0}	คุณใช้เวอร์ชัน {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	อัปเดตจะดาวน์โหลดจาก GitHub และตรวจสอบกับค่าตรวจสอบ SHA-256 ของรุ่นนั้นก่อนใช้งาน
+Your data	ข้อมูลของคุณ
+Settings, history and log	การตั้งค่า ประวัติ และบันทึก
+Open folder	เปิดโฟลเดอร์
+Open log	เปิดบันทึก
+Saved logins	การเข้าสู่ระบบที่บันทึกไว้
+Sign-ins to support sites, kept in {0}.	การเข้าสู่ระบบเว็บไซต์ฝ่ายสนับสนุน เก็บไว้ใน {0}
+Log out of all sites...	ออกจากระบบทุกเว็บไซต์...
+Free and open source (MIT licence).	ฟรีและโอเพนซอร์ส (สัญญาอนุญาต MIT)
+Project page	หน้าโครงการ
+Installed on this PC	ติดตั้งบนพีซีนี้แล้ว
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	อยู่ใน {0} พร้อมทางลัดในเมนูเริ่ม หากต้องการลบ ให้ใช้ ถอนการติดตั้ง ที่นี่ หรือ การตั้งค่า Windows > แอป
+Uninstall...	ถอนการติดตั้ง...
+Installed copy found	พบสำเนาที่ติดตั้งไว้
+Version {0} is installed in {1}, but you're running a copy from {2}.	มีเวอร์ชัน {0} ติดตั้งอยู่ใน {1} แต่คุณกำลังใช้สำเนาจาก {2}
+Update it to this version?	อัปเดตเป็นเวอร์ชันนี้ไหม
+Switch to the installed copy?	สลับไปใช้สำเนาที่ติดตั้งไว้ไหม
+Switch	สลับ
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	คัดลอก TicketWatch ไปที่ {0} และเพิ่มในเมนูเริ่ม เพื่อให้ยังทำงานได้แม้คุณย้ายหรือลบไฟล์ที่ดาวน์โหลดนี้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
+History	ประวัติ
+Each ticket's status over time, newest activity first.	สถานะของแต่ละคำร้องตามเวลา กิจกรรมล่าสุดอยู่ก่อน
+Refresh	รีเฟรช
+Open full log	เปิดบันทึกทั้งหมด
+No status history yet. It fills in as TicketWatch checks your tickets.	ยังไม่มีประวัติสถานะ จะค่อย ๆ มีเมื่อ TicketWatch ตรวจสอบคำร้องของคุณ
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	เลือกไฟล์ .wav สำหรับ 'ไฟล์ .wav กำหนดเอง' ก่อน (ใต้ เสียงของคุณเอง)
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	ช่วงเวลาเงียบเริ่มและสิ้นสุดเวลาเดียวกัน เลือกเวลาที่ต่างกัน หรือปิดช่วงเวลาเงียบ
+TicketWatch - report a detection problem	TicketWatch – แจ้งปัญหาการตรวจจับ
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	นี่คือทุกอย่างที่อยู่ในรายงาน: โครงสร้างหน้าและคำที่เป็นสถานะ ชื่อ ที่อยู่อีเมล ข้อความ และหมายเลขคำร้องจะถูกแทนด้วยตัวยึดตำแหน่ง ไม่มีการส่งอะไรอัตโนมัติ – คัดลอกแล้ววางใน issue หากคุณพอใจ
+Copy to clipboard	คัดลอกไปยังคลิปบอร์ด
+Copied	คัดลอกแล้ว
+Copy and open a GitHub issue	คัดลอกและเปิด issue บน GitHub
+Close	ปิด
+Log in, then click My tickets (top right).	เข้าสู่ระบบ แล้วคลิก คำร้องของฉัน (มุมขวาบน)
+Sign in, then open My Tickets. Tickets are listed per game's support site.	เข้าสู่ระบบ แล้วเปิด คำร้องของฉัน คำร้องจะแสดงแยกตามเว็บไซต์ฝ่ายสนับสนุนของแต่ละเกม
+Sign in, then open View my help requests.	เข้าสู่ระบบ แล้วเปิด ดูคำขอความช่วยเหลือของฉัน
+Sign in, then click My requests (envelope icon, top right).	เข้าสู่ระบบ แล้วคลิก คำขอของฉัน (ไอคอนซองจดหมาย มุมขวาบน)
+Sign in to see My cases.	เข้าสู่ระบบเพื่อดู เคสของฉัน
+Sign in, open the menu (top left) > My Dashboard > Tickets.	เข้าสู่ระบบ เปิดเมนู (มุมซ้ายบน) > My Dashboard > Tickets
+Sign in, then open your cases / support history.	เข้าสู่ระบบ แล้วเปิดเคส / ประวัติการสนับสนุนของคุณ
+Sign in, then open your cases or appeal status.	เข้าสู่ระบบ แล้วเปิดเคสหรือสถานะการอุทธรณ์ของคุณ
+Sign in, then open your support requests.	เข้าสู่ระบบ แล้วเปิดคำขอรับการสนับสนุนของคุณ
+Sign in, then open My Tickets.	เข้าสู่ระบบ แล้วเปิด คำร้องของฉัน
+Sign in, then open your requests.	เข้าสู่ระบบ แล้วเปิดคำขอของคุณ
+Sign in to see My activities / requests.	เข้าสู่ระบบเพื่อดู กิจกรรม / คำขอของฉัน
+Sign in, then open your tickets.	เข้าสู่ระบบ แล้วเปิดคำร้องของคุณ
+Type or paste the address of the page that lists your tickets.	พิมพ์หรือวางที่อยู่ของหน้าที่แสดงรายการคำร้องของคุณ
+EU customer service	ฝ่ายบริการลูกค้า EU
+Cork, Ireland	คอร์ก ไอร์แลนด์
+Americas customer service	ฝ่ายบริการลูกค้าทวีปอเมริกา
+Austin, TX	ออสติน เท็กซัส
+EMEA HQ & player support	สำนักงานใหญ่ EMEA และฝ่ายสนับสนุนผู้เล่น
+Dublin, Ireland	ดับลิน ไอร์แลนด์
+HQ	สำนักงานใหญ่
+Los Angeles, CA	ลอสแอนเจลิส แคลิฟอร์เนีย
+Valve HQ	สำนักงานใหญ่ Valve
+Bellevue, WA	เบลล์วิว วอชิงตัน
+Cary, NC	แครี นอร์ทแคโรไลนา
+European customer experience centre	ศูนย์ประสบการณ์ลูกค้ายุโรป
+Galway, Ireland	กอลเวย์ ไอร์แลนด์
+customer experience centre	ศูนย์ประสบการณ์ลูกค้า
+customer experience (HQ)	ประสบการณ์ลูกค้า (สำนักงานใหญ่)
+New York, NY	นิวยอร์ก นิวยอร์ก
+EMEA customer relationship centre	ศูนย์ลูกค้าสัมพันธ์ EMEA
+Newcastle, UK	นิวคาสเซิล สหราชอาณาจักร
+customer relationship centre	ศูนย์ลูกค้าสัมพันธ์
+player support	ฝ่ายสนับสนุนผู้เล่น
+El Segundo, CA	เอลเซกุนโด แคลิฟอร์เนีย
+Microsoft HQ	สำนักงานใหญ่ Microsoft
+Redmond, WA	เรดมอนด์ วอชิงตัน
+Rockville, MD	ร็อกวิลล์ แมริแลนด์
+San Francisco, CA	ซานฟรานซิสโก แคลิฟอร์เนีย
+Cambridge, UK	เคมบริดจ์ สหราชอาณาจักร
+Any other site...	เว็บไซต์อื่น...
+(no sound)	(ไม่มีเสียง)
+Custom .wav file	ไฟล์ .wav กำหนดเอง
+Ship's fog horn	แตรหมอกเรือ
+Ship's bell	ระฆังเรือ
+Klaxon (a-oo-ga)	แตรคลักซอน (อา-อู-กา)
+Two-tone siren	ไซเรนสองเสียง
+Alarm clock	นาฬิกาปลุก
+Gong	ฆ้อง
+Retro game jingle	เสียงเพลงเกมย้อนยุค
+Gentle chime	เสียงกริ่งนุ่มนวล
+this release doesn't include TicketWatch.exe and its checksum file	รุ่นนี้ไม่มี TicketWatch.exe และไฟล์ค่าตรวจสอบของมัน
+the release's checksum file couldn't be read	อ่านไฟล์ค่าตรวจสอบของรุ่นนี้ไม่ได้
+the download didn't match the release's checksum, so it wasn't used	ไฟล์ที่ดาวน์โหลดไม่ตรงกับค่าตรวจสอบของรุ่น จึงไม่ได้นำมาใช้
+the download isn't a TicketWatch program	ไฟล์ที่ดาวน์โหลดไม่ใช่โปรแกรม TicketWatch
+the download's version ({0}) doesn't match the release ({1})	เวอร์ชันของไฟล์ที่ดาวน์โหลด ({0}) ไม่ตรงกับรุ่นที่เผยแพร่ ({1})
+Set up TicketWatch	ตั้งค่า TicketWatch
+Welcome to TicketWatch	ยินดีต้อนรับสู่ TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch อยู่ในถาดระบบข้างนาฬิกา และตรวจสอบคำร้องขอความช่วยเหลือของคุณอยู่เบื้องหลัง เลือกวิธีตั้งค่า – คุณเปลี่ยนทุกอย่างได้ภายหลังที่ การตั้งค่า > การติดตั้งและแอป
+Install on this PC	ติดตั้งบนพีซีนี้
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	คัดลอก TicketWatch ไปไว้ในโฟลเดอร์ผู้ใช้และเพิ่มในเมนูเริ่ม เพื่อให้ยังทำงานได้แม้คุณย้ายหรือลบไฟล์ที่ดาวน์โหลดนี้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
+Starts quietly in the tray when you sign in.	เริ่มทำงานเงียบ ๆ ในถาดเมื่อคุณลงชื่อเข้าใช้
+Next to the clock, not hidden under the ^ arrow (Windows 11).	ข้างนาฬิกา ไม่ซ่อนใต้ลูกศร ^ (Windows 11)
+Set up	ตั้งค่า
+Not now	ไว้ทีหลัง
+unknown error	ข้อผิดพลาดที่ไม่ทราบสาเหตุ
+{0}: new reply or update (still {1}) - now shows {2}	{0}: มีการตอบกลับหรืออัปเดตใหม่ (ยังเป็น {1}) – ตอนนี้แสดง {2}
+{0}: new reply or update (still {1})	{0}: มีการตอบกลับหรืออัปเดตใหม่ (ยังเป็น {1})
+New ticket {0}: {1}	คำร้องใหม่ {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} ไม่อยู่ในรายการแล้ว (ปิดหรือเก็บถาวรแล้ว?)

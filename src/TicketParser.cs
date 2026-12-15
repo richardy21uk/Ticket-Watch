@@ -200,11 +200,16 @@ namespace TicketWatch
         public bool Activity;      // status unchanged, but the row shows something new (a reply, a new date)
         public string Detail = "";
 
-        public string Describe()
+        public string Describe() { return Describe(false); }
+
+        /// <summary>english: for the log, which stays in English whatever the app's language.</summary>
+        public string Describe(bool english)
         {
-            if (Activity) return Key + ": new reply or update (still " + To + ")" + (Detail.Length > 0 ? " - now shows " + Detail : "");
-            if (From == null) return "New ticket " + Key + ": " + To;
-            if (To == null) return Key + " is no longer listed (closed or archived?)";
+            Func<string, object[], string> f = english ? (Func<string, object[], string>)L.English : L.F;
+            if (Activity) return Detail.Length > 0 ? f("{0}: new reply or update (still {1}) - now shows {2}", new object[] { Key, To, Detail })
+                                                   : f("{0}: new reply or update (still {1})", new object[] { Key, To });
+            if (From == null) return f("New ticket {0}: {1}", new object[] { Key, To });
+            if (To == null) return f("{0} is no longer listed (closed or archived?)", new object[] { Key });
             return Key + ": " + From + " -> " + To;
         }
     }

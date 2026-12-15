@@ -1,0 +1,415 @@
+# TicketWatch - Português (pt). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	O TicketWatch foi atualizado para {0}
+See what's new in Settings > Install & app.	Veja as novidades em Definições > Instalação e app.
+TicketWatch is installed	O TicketWatch está instalado
+Find it in the Start menu. You can delete the copy you downloaded.	Está no menu Iniciar. Pode apagar a cópia que transferiu.
+{0}: time unavailable	{0}: hora indisponível
+same as you	igual à sua
+{0}h behind you	{0} h atrás de si
+{0}h ahead of you	{0} h à frente de si
+Choose a support site in 'Go to' to see the local time where its support team works.	Escolha um site de suporte em «Ir para» para ver a hora local da equipa de suporte.
+Checking is paused.\n\nResume checking and check now?	A verificação está em pausa.\n\nRetomar e verificar agora?
+Already checking - results in a moment.	Já está a verificar – resultados num instante.
+{0}: can't check right now ({1}). Will keep trying.	{0}: não é possível verificar agora ({1}). Vai continuar a tentar.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: a sessão foi terminada. Clique aqui, inicie sessão e feche a janela.
+{0}: signed in again - watching.	{0}: sessão iniciada novamente – a vigiar.
+{0}: checking works again.	{0}: a verificação voltou a funcionar.
+Open ticket	Abrir pedido
+Open in browser	Abrir no navegador
+Stop watching	Deixar de vigiar
+It's closed - you can stop watching it from the tray menu.	Está fechado – pode deixar de o vigiar no menu da área de notificação.
+New reply or update on your ticket	Nova resposta ou atualização no seu pedido
+Ticket status changed!	O estado do pedido mudou!
+Click to open.	Clique para abrir.
+Sign in	Iniciar sessão
+TicketWatch needs attention	O TicketWatch precisa da sua atenção
+TicketWatch is watching	O TicketWatch está a vigiar
+Checking every {0} minutes.	Verifica a cada {0} minutos.
+TicketWatch is back to normal	O TicketWatch voltou ao normal
+Checked at {0} - no change	Verificado às {0} – sem alterações
+Checked at {0}	Verificado às {0}
+Tip: alerts on your phone	Dica: alertas no telemóvel
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	O TicketWatch pode alertar o seu telemóvel (ntfy, Telegram, Pushover ou Discord) quando um pedido muda.\nClique com o botão direito no ícone da área de notificação > Definições... > Telemóvel e Discord.
+No tickets listed	Nenhum pedido listado
+No ticket status found	Nenhum estado de pedido encontrado
+Example ticket: Open -> Answered  (TEST)	Pedido de exemplo: Aberto -> Respondido  (TESTE)
+Example ticket	Pedido de exemplo
+TEST	TESTE
+Ticket status changed! (TEST)	O estado do pedido mudou! (TESTE)
+This is only a test - nothing really changed.	Isto é só um teste – nada mudou de verdade.
+TEST - Ticket status changed!	TESTE – O estado do pedido mudou!
+{0}: signed out - open to log in	{0}: sessão terminada – abra para iniciar sessão
+{0}: can't reach the page	{0}: não é possível aceder à página
+not checked yet	ainda não verificado
+Nothing watched yet.	Ainda nada vigiado.
+never	nunca
+unknown	desconhecido
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	Ainda nada vigiado: escolha o seu site de suporte em «Ir para», inicie sessão, abra os seus pedidos e clique em «Vigiar esta página».
+PAUSED	EM PAUSA
+Last checked: {0}	Última verificação: {0}
+checking now...	a verificar...
+TicketWatch test	Teste do TicketWatch
+Alerts are working.	Os alertas estão a funcionar.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	Ainda não há alertas de telemóvel ou Discord configurados.\n\nAbra Definições... > Telemóvel e Discord para adicionar um.
+Test alert	Alerta de teste
+Checking is PAUSED.	A verificação está EM PAUSA.
+TicketWatch is still watching	O TicketWatch continua a vigiar
+Last checked {0}	Última verificação {0}
+TicketWatch {0} is available	O TicketWatch {0} está disponível
+Click to update now - it takes a few seconds and keeps your tickets and settings.	Clique para atualizar agora – demora poucos segundos e mantém os seus pedidos e definições.
+Update now	Atualizar agora
+What's new	Novidades
+Couldn't reach GitHub to check for updates. Try again later.	Não foi possível contactar o GitHub para procurar atualizações. Tente mais tarde.
+You have the latest version ({0}).	Tem a versão mais recente ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	Atualizar o TicketWatch de {0} para {1} agora?\n\nO TicketWatch reinicia. Os seus pedidos, sessões e definições são mantidos.
+Updating TicketWatch	A atualizar o TicketWatch
+Downloading version {0}...	A transferir a versão {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	Não foi possível instalar a atualização automaticamente:\n{0}\n\nAbrir a página de transferência?
+My tickets	Os meus pedidos
+Stop watching "{0}"?\n\nIts ticket history is kept.	Deixar de vigiar «{0}»?\n\nO histórico é mantido.
+New name for this watched ticket:	Novo nome para este pedido vigiado:
+TicketWatch - rename	TicketWatch – mudar o nome
+TicketWatch - paused	TicketWatch – em pausa
+TicketWatch - nothing watched yet	TicketWatch – ainda nada vigiado
+TicketWatch - please log in again	TicketWatch – inicie sessão novamente
+CHANGED	ALTERADO
+Status	Estado
+Last checked	Última verificação
+Open TicketWatch	Abrir o TicketWatch
+Check now	Verificar agora
+Watched tickets	Pedidos vigiados
+Test	Teste
+Simulate a status change	Simular uma mudança de estado
+Send a test alert to phone/Discord	Enviar um alerta de teste para o telemóvel/Discord
+Play the alert sound	Tocar o som de alerta
+Pause checking	Pausar a verificação
+Settings...	Definições...
+Ticket history	Histórico de pedidos
+Update	Atualizar
+Restart	Reiniciar
+Exit	Sair
+Nothing watched yet - open TicketWatch to add a ticket	Ainda nada vigiado – abra o TicketWatch para adicionar um pedido
+...and {0} more	...e mais {0}
+paused	em pausa
+after the full-screen app closes	depois de fechar a app em ecrã inteiro
+Last checked {0}  -  next {1}	Última verificação {0}  -  próxima {1}
+{0} is closed - stop watching?	{0} está fechado – deixar de vigiar?
+Stop watching "{0}"	Deixar de vigiar «{0}»
+Keep watching (don't ask again)	Continuar a vigiar (não perguntar de novo)
+Open it	Abrir
+pointed-at status	estado apontado
+Open in TicketWatch	Abrir no TicketWatch
+Open in my web browser	Abrir no meu navegador
+Rename...	Mudar o nome...
+Add a ticket to watch...	Adicionar um pedido a vigiar...
+Watched tickets ({0})	Pedidos vigiados ({0})
+Update to {0}...	Atualizar para {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	O TicketWatch {0} está instalado neste PC.\n\nAtualizar para a versão {1}?
+TicketWatch couldn't be installed:\n\n{0}	Não foi possível instalar o TicketWatch:\n\n{0}
+Install settings updated.	Definições de instalação atualizadas.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	Desinstalar o TicketWatch deste PC?\n\nIsto remove o programa, os atalhos do menu Iniciar e do ambiente de trabalho e o arranque automático.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	Apagar também as definições, o histórico de pedidos e as sessões guardadas?\n\nEscolha Não para os manter caso volte a instalar o TicketWatch.
+Uninstall failed:\n\n{0}	A desinstalação falhou:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	O TicketWatch foi desinstalado. Vai fechar agora.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	Esquecer as sessões guardadas de todos os sites de suporte?\n\nO TicketWatch vai reiniciar e terá de iniciar sessão novamente.
+Restart TicketWatch now to switch language?	Reiniciar o TicketWatch agora para mudar de idioma?
+the background browser closed	o navegador em segundo plano fechou
+closing	a fechar
+couldn't find the status you pointed at (the page may have changed - point at it again)	não foi encontrado o estado que apontou (a página pode ter mudado – aponte novamente)
+the ticket list did not load	a lista de pedidos não carregou
+timed out loading the page	tempo esgotado ao carregar a página
+new reply or update	nova resposta ou atualização
+no longer listed ({0})	já não está listado ({0})
+first seen {0}	visto pela primeira vez {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	A configurar o TicketWatch (só na primeira vez)...\nA transferir o componente do navegador.
+Watch your support tickets	Vigie os seus pedidos de suporte
+Watch this page	Vigiar esta página
+Point at status	Apontar o estado
+Settings	Definições
+Go to	Ir para
+Wrong or no tickets found? Report it	Pedidos errados ou não encontrados? Comunique
+Couldn't start the browser:\n{0}	Não foi possível iniciar o navegador:\n{0}
+Choose a support site...	Escolha um site de suporte...
+Watched: {0}	Vigiado: {0}
+Sign in: {0}	Iniciar sessão: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	Endereço da página que lista os seus pedidos de suporte (ou a página de início de sessão desse site):
+TicketWatch - any site	TicketWatch – qualquer site
+Open your support site's ticket list first (use Go to).	Abra primeiro a lista de pedidos do seu site de suporte (use «Ir para»).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	Parece uma página de início de sessão. Inicie sessão primeiro e depois abra a página que lista os seus pedidos.
+Name for this in TicketWatch (shown in alerts):	Nome no TicketWatch (mostrado nos alertas):
+TicketWatch - name	TicketWatch – nome
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	O TicketWatch não encontrou sozinho nenhum estado de pedido nesta página.\n\nClique em «Apontar o estado» e depois no estado do seu pedido na página – funciona em qualquer site.
+Found 1 ticket:	1 pedido encontrado:
+Found {0} tickets:	{0} pedidos encontrados:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	Vigiar esta página?\n\nSe não estiver certo, clique em Não e use «Apontar o estado».
+Couldn't read this page: {0}	Não foi possível ler esta página: {0}
+Open the support page that TicketWatch has trouble with first.	Abra primeiro a página de suporte com que o TicketWatch tem problemas.
+Couldn't build the report: {0}	Não foi possível criar o relatório: {0}
+Click the status... (Esc cancels)	Clique no estado... (Esc cancela)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	Vigiar este estado?\n\n  «{0}»\n\nO TicketWatch avisa quando este texto mudar.
+{0} ticket	Pedido {0}
+Couldn't use this page: {0}	Não é possível usar esta página: {0}
+Uninstall TicketWatch from this PC?	Desinstalar o TicketWatch deste PC?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	Feche primeiro o TicketWatch (botão direito no ícone > Sair) e depois desinstale novamente.
+TicketWatch has been uninstalled.	O TicketWatch foi desinstalado.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	O TicketWatch já está a ser executado – o ícone está na área de notificação, junto ao relógio (ou sob a seta ^).\n\nFechar esse e abrir esta cópia?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	O TicketWatch em execução não fechou (as versões antigas não podem ser fechadas assim).\n\nClique com o botão direito no ícone, escolha Sair e abra esta cópia novamente.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	O TicketWatch precisa do Microsoft Edge WebView2 Runtime, que não está instalado.\n\nAbrir a página de transferência agora?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	Não foi possível iniciar o TicketWatch:\n\n{0}\n\nOs detalhes estão em {1}
+Open ticket page	Abrir a página do pedido
+{0}: sent	{0}: enviado
+{0}: failed - {1}	{0}: falhou – {1}
+the key/token was rejected ({0})	a chave/token foi recusado ({0})
+this webhook doesn't exist any more (404)	este webhook já não existe (404)
+not found - check the address/IDs (404)	não encontrado – verifique o endereço/IDs (404)
+the service rejected the details - check them (400)	o serviço recusou os dados – verifique-os (400)
+rate limited - too many messages (429)	limite atingido – demasiadas mensagens (429)
+TicketWatch settings	Definições do TicketWatch
+Settings  -  version {0}	Definições  -  versão {0}
+Save	Guardar
+Cancel	Cancelar
+Clear	Limpar
+Name	Nome
+Site	Site
+How	Como
+Tickets	Pedidos
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	As páginas que o TicketWatch verifica. Para adicionar uma, abra a janela do TicketWatch, vá à página dos seus pedidos e clique em Vigiar esta página (ou Apontar o estado).
+Add a ticket...	Adicionar um pedido...
+Open	Abrir
+Open in my browser	Abrir no meu navegador
+Select a ticket in the list first.	Selecione primeiro um pedido na lista.
+signed out	sessão terminada
+can't reach the page	não é possível aceder à página
+Pointed-at status	Estado apontado
+Auto-detected	Detetado automaticamente
+Checking	Verificação
+How often and how TicketWatch looks at your tickets.	Com que frequência e como o TicketWatch consulta os seus pedidos.
+Every {0} minutes	A cada {0} minutos
+Check every	Verificar a cada
+How often each ticket page is checked.	Com que frequência cada página de pedidos é verificada.
+Vary the check time	Variar a hora da verificação
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	Cada verificação acontece até 2 minutos mais cedo ou mais tarde, para não ser regular como um robô.
+Stops checking until you turn this off again.	Deixa de verificar até desligar esta opção.
+While you're gaming	Enquanto joga
+Wait while a full-screen game is running	Esperar enquanto um jogo em ecrã inteiro está a correr
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	As verificações agendadas esperam até sair do jogo e correm logo a seguir. Verificar agora corre sempre.
+Lighter checks	Verificações mais leves
+The background browser skips images, fonts and video, so each check uses less data and CPU.	O navegador em segundo plano ignora imagens, tipos de letra e vídeo, por isso cada verificação usa menos dados e CPU.
+Advanced	Avançado
+Keep a background browser open	Manter um navegador aberto em segundo plano
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	Só é preciso se um site terminar a sua sessão entre verificações. Usa cerca de 150 MB de memória.
+Alerts	Alertas
+How TicketWatch gets your attention on this PC.	Como o TicketWatch chama a sua atenção neste PC.
+When a ticket changes	Quando um pedido muda
+Windows notification	Notificação do Windows
+Always on, so you never miss a change.	Sempre ligada, para nunca perder uma mudança.
+Always on	Sempre ligada
+Notifications with buttons	Notificações com botões
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	Botões Abrir pedido e Abrir no navegador, guardados na central de notificações. Precisa do TicketWatch instalado (Instalação e app); caso contrário é usado o balão clássico.
+Also alert on new replies and updates	Alertar também sobre novas respostas e atualizações
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	Quando os detalhes de um pedido mudam (como a data de atualização ou o número de respostas) mas o estado se mantém.
+Alert on new replies and updates	Alertar sobre novas respostas e atualizações
+Play a sound	Tocar um som
+Play a sound when a ticket changes	Tocar um som quando um pedido muda
+Play	Tocar
+Sound	Som
+Played when a ticket's status changes.	Toca quando o estado de um pedido muda.
+After every check	Depois de cada verificação
+Show a notification after every check	Mostrar uma notificação depois de cada verificação
+Even when nothing changed - handy to know it's working.	Mesmo quando nada muda – útil para saber que está a funcionar.
+Notification after every check	Notificação depois de cada verificação
+Also play a sound	Tocar também um som
+Sound after every check	Som depois de cada verificação
+Played after each check.	Toca depois de cada verificação.
+Volume and quiet hours	Volume e horas de silêncio
+Volume	Volume
+For TicketWatch's sounds only.	Só para os sons do TicketWatch.
+Quiet hours	Horas de silêncio
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	Sem sons durante a noite. As notificações e alertas no telemóvel/Discord continuam a chegar.
+Quiet from	Silêncio das
+to	às
+Your own sound	O seu próprio som
+Custom sound file	Ficheiro de som personalizado
+Choose .wav file...	Escolher ficheiro .wav...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	Nenhum ficheiro escolhido. Escolha um e depois selecione «Ficheiro .wav personalizado» como som acima.
+WAV sound	Som WAV
+Choose an alert sound	Escolher um som de alerta
+Phone & Discord	Telemóvel e Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	Receba alertas longe do PC. Configure qualquer um dos serviços abaixo – basta um.
+Send an alert when...	Enviar um alerta quando...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	Mudanças e problemas chegam como alertas urgentes (com menção); o resto chega em silêncio.
+A ticket's status changes	O estado de um pedido muda
+Alert when a status changes	Alertar quando um estado muda
+There's a problem	Há um problema
+Signed out, or a page can't be reached.	Sessão terminada ou uma página não responde.
+Alert on problems	Alertar sobre problemas
+Alert after every check	Alertar depois de cada verificação
+Once a day: 'still watching'	Uma vez por dia: «ainda a vigiar»
+Daily still-watching message	Mensagem diária «ainda a vigiar»
+Daily message time	Hora da mensagem diária
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	Num servidor seu: Editar canal > Integrações > Webhooks > Novo webhook > Copiar URL do webhook. Para menções, o seu ID de utilizador: Definições de utilizador > Avançado > Modo de programador, depois botão direito no seu nome > Copiar ID do utilizador.
+Webhook address	Endereço do webhook
+Your user ID (to ping you)	O seu ID de utilizador (para o mencionar)
+Send a test message	Enviar uma mensagem de teste
+Test Discord	Testar Discord
+ntfy (free phone notifications)	ntfy (notificações gratuitas no telemóvel)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	Instale a app ntfy, subscreva um nome de tópico que só você conhece e escreva-o aqui.
+Server	Servidor
+Topic	Tópico
+What's ntfy?	O que é o ntfy?
+Test ntfy	Testar ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	Crie um bot com o @BotFather, envie-lhe uma mensagem e depois introduza o token do bot e o seu ID de chat.
+Bot token	Token do bot
+Chat ID	ID de chat
+How?	Como?
+Test Telegram	Testar Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	App paga com período de avaliação gratuito. Use a sua chave de utilizador e um token de aplicação criado em pushover.net.
+User key	Chave de utilizador
+App token	Token da app
+pushover.net	pushover.net
+Test Pushover	Testar Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	Mantenha estes endereços e chaves privados – quem os tiver pode enviar-lhe mensagens.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	O webhook do Discord deve ser parecido com https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	Um ID de utilizador do Discord é um número de 17 a 20 dígitos.
+The ntfy server should be an https:// address (default https://ntfy.sh).	O servidor ntfy deve ser um endereço https:// (predefinição https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	Um tópico ntfy só pode ter letras, números, - e _ (até 64).
+Telegram needs both the bot token and the chat ID.	O Telegram precisa do token do bot e do ID de chat.
+That doesn't look like a Telegram bot token (123456:ABC...).	Isso não parece um token de bot do Telegram (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	Um ID de chat do Telegram é um número (ou @nomedocanal).
+Pushover needs both your user key and an app token.	O Pushover precisa da sua chave de utilizador e de um token de app.
+A Pushover user key is 30 letters and numbers.	Uma chave de utilizador do Pushover tem 30 letras e números.
+A Pushover app token is 30 letters and numbers.	Um token de app do Pushover tem 30 letras e números.
+Fill in the {0} details first.	Preencha primeiro os dados de {0}.
+Check your phone/Discord - a test message should have arrived.	Veja o seu telemóvel/Discord – deve ter chegado uma mensagem de teste.
+TicketWatch - test	TicketWatch – teste
+Install & app	Instalação e app
+Install	Instalar
+Install TicketWatch on this PC	Instalar o TicketWatch neste PC
+Start with Windows	Iniciar com o Windows
+TicketWatch starts quietly in the system tray when you sign in.	O TicketWatch arranca discretamente na área de notificação quando inicia sessão.
+Always show the icon in the system tray	Mostrar sempre o ícone na área de notificação
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	Mantém o ícone do TicketWatch junto ao relógio em vez de escondido sob a seta ^. Windows 11; no Windows 10, arraste o ícone da área ^ para a barra de tarefas.
+Always show the tray icon	Mostrar sempre o ícone
+Desktop shortcut	Atalho no ambiente de trabalho
+Appearance	Aspeto
+Same as Windows	Como o Windows
+Light	Claro
+Dark	Escuro
+Theme	Tema
+Light or dark windows.	Janelas claras ou escuras.
+Same as Windows ({0})	Como o Windows ({0})
+Language	Idioma
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	Para as janelas, menus e alertas do TicketWatch. O TicketWatch reinicia para mudar.
+Updates	Atualizações
+Check for updates	Procurar atualizações
+Check for a new version once a day	Procurar uma nova versão uma vez por dia
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	Pergunta ao GitHub pela versão mais recente de {0}. Nada mais é enviado. Se houver, clique na notificação para atualizar.
+Not available in this build.	Não disponível nesta compilação.
+You have version {0}	Tem a versão {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	As atualizações são transferidas do GitHub e verificadas com a soma SHA-256 da versão antes de serem usadas.
+Your data	Os seus dados
+Settings, history and log	Definições, histórico e registo
+Open folder	Abrir pasta
+Open log	Abrir registo
+Saved logins	Sessões guardadas
+Sign-ins to support sites, kept in {0}.	Sessões nos sites de suporte, guardadas em {0}.
+Log out of all sites...	Terminar sessão em todos os sites...
+Free and open source (MIT licence).	Gratuito e de código aberto (licença MIT).
+Project page	Página do projeto
+Installed on this PC	Instalado neste PC
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	Em {0}, com atalho no menu Iniciar. Para o remover, use Desinstalar aqui ou Definições do Windows > Aplicações.
+Uninstall...	Desinstalar...
+Installed copy found	Cópia instalada encontrada
+Version {0} is installed in {1}, but you're running a copy from {2}.	A versão {0} está instalada em {1}, mas está a usar uma cópia de {2}.
+Update it to this version?	Atualizá-la para esta versão?
+Switch to the installed copy?	Mudar para a cópia instalada?
+Switch	Mudar
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Copia o TicketWatch para {0} e adiciona-o ao menu Iniciar, para continuar a funcionar se mover ou apagar esta transferência. Não precisa de direitos de administrador.
+History	Histórico
+Each ticket's status over time, newest activity first.	O estado de cada pedido ao longo do tempo, atividade mais recente primeiro.
+Refresh	Atualizar
+Open full log	Abrir o registo completo
+No status history yet. It fills in as TicketWatch checks your tickets.	Ainda sem histórico. Vai sendo preenchido à medida que o TicketWatch verifica os seus pedidos.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	Escolha primeiro um ficheiro .wav para «Ficheiro .wav personalizado» (em O seu próprio som).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	As horas de silêncio começam e acabam à mesma hora. Escolha horas diferentes ou desligue-as.
+TicketWatch - report a detection problem	TicketWatch – comunicar um problema de deteção
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	Isto é tudo o que o relatório contém: a estrutura da página e eventuais palavras de estado. Nomes, endereços de e-mail, textos de mensagens e números de pedidos são substituídos por marcadores. Nada é enviado automaticamente – copie-o e cole-o num issue se estiver de acordo.
+Copy to clipboard	Copiar para a área de transferência
+Copied	Copiado
+Copy and open a GitHub issue	Copiar e abrir um issue no GitHub
+Close	Fechar
+Log in, then click My tickets (top right).	Inicie sessão e clique em Os meus pedidos (canto superior direito).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	Inicie sessão e abra Os meus pedidos. Os pedidos aparecem por site de suporte de cada jogo.
+Sign in, then open View my help requests.	Inicie sessão e abra Ver os meus pedidos de ajuda.
+Sign in, then click My requests (envelope icon, top right).	Inicie sessão e clique em Os meus pedidos (ícone de envelope, canto superior direito).
+Sign in to see My cases.	Inicie sessão para ver Os meus casos.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	Inicie sessão, abra o menu (canto superior esquerdo) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	Inicie sessão e abra os seus casos / histórico de suporte.
+Sign in, then open your cases or appeal status.	Inicie sessão e abra os seus casos ou o estado do recurso.
+Sign in, then open your support requests.	Inicie sessão e abra os seus pedidos de suporte.
+Sign in, then open My Tickets.	Inicie sessão e abra Os meus pedidos.
+Sign in, then open your requests.	Inicie sessão e abra os seus pedidos.
+Sign in to see My activities / requests.	Inicie sessão para ver As minhas atividades / pedidos.
+Sign in, then open your tickets.	Inicie sessão e abra os seus pedidos.
+Type or paste the address of the page that lists your tickets.	Escreva ou cole o endereço da página que lista os seus pedidos.
+EU customer service	Apoio ao cliente UE
+Cork, Ireland	Cork, Irlanda
+Americas customer service	Apoio ao cliente Américas
+Austin, TX	Austin, TX
+EMEA HQ & player support	Sede EMEA e suporte ao jogador
+Dublin, Ireland	Dublin, Irlanda
+HQ	Sede
+Los Angeles, CA	Los Angeles, CA
+Valve HQ	Sede da Valve
+Bellevue, WA	Bellevue, WA
+Cary, NC	Cary, NC
+European customer experience centre	Centro europeu de experiência do cliente
+Galway, Ireland	Galway, Irlanda
+customer experience centre	centro de experiência do cliente
+customer experience (HQ)	experiência do cliente (sede)
+New York, NY	Nova Iorque, NY
+EMEA customer relationship centre	Centro de relação com o cliente EMEA
+Newcastle, UK	Newcastle, Reino Unido
+customer relationship centre	centro de relação com o cliente
+player support	suporte ao jogador
+El Segundo, CA	El Segundo, CA
+Microsoft HQ	Sede da Microsoft
+Redmond, WA	Redmond, WA
+Rockville, MD	Rockville, MD
+San Francisco, CA	São Francisco, CA
+Cambridge, UK	Cambridge, Reino Unido
+Any other site...	Outro site...
+(no sound)	(sem som)
+Custom .wav file	Ficheiro .wav personalizado
+Ship's fog horn	Buzina de nevoeiro de navio
+Ship's bell	Sino de navio
+Klaxon (a-oo-ga)	Klaxon (a-u-ga)
+Two-tone siren	Sirene de dois tons
+Alarm clock	Despertador
+Gong	Gongo
+Retro game jingle	Música de jogo retro
+Gentle chime	Carrilhão suave
+this release doesn't include TicketWatch.exe and its checksum file	esta versão não inclui o TicketWatch.exe e o respetivo ficheiro de soma de verificação
+the release's checksum file couldn't be read	não foi possível ler o ficheiro de soma de verificação da versão
+the download didn't match the release's checksum, so it wasn't used	a transferência não correspondia à soma de verificação da versão, por isso não foi usada
+the download isn't a TicketWatch program	a transferência não é um programa TicketWatch
+the download's version ({0}) doesn't match the release ({1})	a versão transferida ({0}) não corresponde à publicada ({1})
+Set up TicketWatch	Configurar o TicketWatch
+Welcome to TicketWatch	Bem-vindo ao TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	O TicketWatch vive na área de notificação, junto ao relógio, e verifica os seus pedidos de suporte em segundo plano. Escolha como o configurar – pode alterar tudo depois em Definições > Instalação e app.
+Install on this PC	Instalar neste PC
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Copia o TicketWatch para a sua pasta de utilizador e adiciona-o ao menu Iniciar, para continuar a funcionar se mover ou apagar esta transferência. Não precisa de direitos de administrador.
+Starts quietly in the tray when you sign in.	Arranca discretamente na área de notificação quando inicia sessão.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	Junto ao relógio, não escondido sob a seta ^ (Windows 11).
+Set up	Configurar
+Not now	Agora não
+unknown error	erro desconhecido
+{0}: new reply or update (still {1}) - now shows {2}	{0}: nova resposta ou atualização (continua {1}) – agora mostra {2}
+{0}: new reply or update (still {1})	{0}: nova resposta ou atualização (continua {1})
+New ticket {0}: {1}	Novo pedido {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} já não está listado (fechado ou arquivado?)

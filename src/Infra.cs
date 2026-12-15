@@ -159,6 +159,7 @@ namespace TicketWatch
 
         public bool KeepBrowser = false;
         public bool AlertOnActivity = true;
+        public string Language = "";               // "" = same as Windows, else a code from L.Languages
         public bool ModernNotifications = true;    // Windows 10/11 notifications with buttons (installed copy), else tray balloons        // alert on a new reply/update even when the status stays the same
         public bool InstallOffered = false;        // the first-run "Set up TicketWatch" window has been shown
         public bool KeepIconVisible = true;        // keep the tray icon next to the clock (Windows 11)
@@ -218,7 +219,7 @@ namespace TicketWatch
                 var p = Sites.ForUrl(c.TicketUrl);
                 c.Watches.Add(new Watch
                 {
-                    Name = p.Key == "other" ? "My tickets" : p.Name.Split(' ')[0],
+                    Name = p.Key == "other" ? L.T("My tickets") : p.Name.Split(' ')[0],
                     Site = p.Key, Url = c.TicketUrl, Mode = "auto",
                     LastStatus = c.LastStatus, LastStatuses = c.LastStatuses, LastChecked = c.LastChecked
                 });
@@ -532,6 +533,7 @@ namespace TicketWatch
     {
         public SetupSplash()
         {
+            L.ApplyDirection(this);
             Text = "TicketWatch";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             StartPosition = FormStartPosition.CenterScreen;
@@ -542,7 +544,7 @@ namespace TicketWatch
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Font = new Font("Segoe UI", 10f),
-                Text = "Setting up TicketWatch (first run only)...\r\nDownloading the browser component."
+                Text = L.T("Setting up TicketWatch (first run only)...\nDownloading the browser component.").Replace("\n", "\r\n")
             });
         }
     }

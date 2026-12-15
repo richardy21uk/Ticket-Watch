@@ -1,0 +1,415 @@
+# TicketWatch - Türkçe (tr). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch {0} sürümüne güncellendi
+See what's new in Settings > Install & app.	Yenilikleri Ayarlar > Kurulum ve uygulama bölümünde görün.
+TicketWatch is installed	TicketWatch kuruldu
+Find it in the Start menu. You can delete the copy you downloaded.	Başlat menüsünde bulabilirsiniz. İndirdiğiniz kopyayı silebilirsiniz.
+{0}: time unavailable	{0}: saat alınamadı
+same as you	sizinle aynı
+{0}h behind you	sizden {0} sa geride
+{0}h ahead of you	sizden {0} sa ileride
+Choose a support site in 'Go to' to see the local time where its support team works.	Destek ekibinin yerel saatini görmek için 'Git' menüsünden bir destek sitesi seçin.
+Checking is paused.\n\nResume checking and check now?	Denetim duraklatıldı.\n\nDenetime devam edip şimdi denetlensin mi?
+Already checking - results in a moment.	Zaten denetleniyor – sonuç birazdan.
+{0}: can't check right now ({1}). Will keep trying.	{0}: şu anda denetlenemiyor ({1}). Denemeye devam edecek.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: oturumunuz kapandı. Buraya tıklayın, giriş yapın ve pencereyi kapatın.
+{0}: signed in again - watching.	{0}: yeniden giriş yapıldı – izleniyor.
+{0}: checking works again.	{0}: denetim yeniden çalışıyor.
+Open ticket	Talebi aç
+Open in browser	Tarayıcıda aç
+Stop watching	İzlemeyi bırak
+It's closed - you can stop watching it from the tray menu.	Kapatıldı – sistem tepsisi menüsünden izlemeyi bırakabilirsiniz.
+New reply or update on your ticket	Talebinizde yeni yanıt veya güncelleme
+Ticket status changed!	Talep durumu değişti!
+Click to open.	Açmak için tıklayın.
+Sign in	Giriş yap
+TicketWatch needs attention	TicketWatch ilginizi bekliyor
+TicketWatch is watching	TicketWatch izliyor
+Checking every {0} minutes.	Her {0} dakikada bir denetliyor.
+TicketWatch is back to normal	TicketWatch normale döndü
+Checked at {0} - no change	{0} saatinde denetlendi – değişiklik yok
+Checked at {0}	{0} saatinde denetlendi
+Tip: alerts on your phone	İpucu: telefonunuza uyarılar
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch bir talep değiştiğinde telefonunuzu uyarabilir (ntfy, Telegram, Pushover veya Discord).\nTepsi simgesine sağ tıklayın > Ayarlar... > Telefon ve Discord.
+No tickets listed	Listede talep yok
+No ticket status found	Talep durumu bulunamadı
+Example ticket: Open -> Answered  (TEST)	Örnek talep: Açık -> Yanıtlandı  (TEST)
+Example ticket	Örnek talep
+TEST	TEST
+Ticket status changed! (TEST)	Talep durumu değişti! (TEST)
+This is only a test - nothing really changed.	Bu yalnızca bir test – gerçekte hiçbir şey değişmedi.
+TEST - Ticket status changed!	TEST – Talep durumu değişti!
+{0}: signed out - open to log in	{0}: oturum kapalı – giriş yapmak için açın
+{0}: can't reach the page	{0}: sayfaya ulaşılamıyor
+not checked yet	henüz denetlenmedi
+Nothing watched yet.	Henüz hiçbir şey izlenmiyor.
+never	hiç
+unknown	bilinmiyor
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	Henüz hiçbir şey izlenmiyor: 'Git' menüsünden destek sitenizi seçin, giriş yapın, taleplerinizi açın ve 'Bu sayfayı izle'ye tıklayın.
+PAUSED	DURAKLATILDI
+Last checked: {0}	Son denetim: {0}
+checking now...	şimdi denetleniyor...
+TicketWatch test	TicketWatch testi
+Alerts are working.	Uyarılar çalışıyor.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	Henüz telefon veya Discord uyarısı ayarlanmadı.\n\nEklemek için Ayarlar... > Telefon ve Discord'u açın.
+Test alert	Test uyarısı
+Checking is PAUSED.	Denetim DURAKLATILDI.
+TicketWatch is still watching	TicketWatch hâlâ izliyor
+Last checked {0}	Son denetim {0}
+TicketWatch {0} is available	TicketWatch {0} kullanılabilir
+Click to update now - it takes a few seconds and keeps your tickets and settings.	Şimdi güncellemek için tıklayın – birkaç saniye sürer, talepleriniz ve ayarlarınız korunur.
+Update now	Şimdi güncelle
+What's new	Yenilikler
+Couldn't reach GitHub to check for updates. Try again later.	Güncellemeleri denetlemek için GitHub'a ulaşılamadı. Daha sonra yeniden deneyin.
+You have the latest version ({0}).	En son sürümü kullanıyorsunuz ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	TicketWatch şimdi {0} sürümünden {1} sürümüne güncellensin mi?\n\nTicketWatch yeniden başlar. Talepleriniz, girişleriniz ve ayarlarınız korunur.
+Updating TicketWatch	TicketWatch güncelleniyor
+Downloading version {0}...	{0} sürümü indiriliyor...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	Güncelleme otomatik olarak kurulamadı:\n{0}\n\nBunun yerine indirme sayfası açılsın mı?
+My tickets	Taleplerim
+Stop watching "{0}"?\n\nIts ticket history is kept.	"{0}" izlenmesi bırakılsın mı?\n\nTalep geçmişi korunur.
+New name for this watched ticket:	İzlenen bu talebin yeni adı:
+TicketWatch - rename	TicketWatch – yeniden adlandır
+TicketWatch - paused	TicketWatch – duraklatıldı
+TicketWatch - nothing watched yet	TicketWatch – henüz bir şey izlenmiyor
+TicketWatch - please log in again	TicketWatch – lütfen yeniden giriş yapın
+CHANGED	DEĞİŞTİ
+Status	Durum
+Last checked	Son denetim
+Open TicketWatch	TicketWatch'ı aç
+Check now	Şimdi denetle
+Watched tickets	İzlenen talepler
+Test	Test
+Simulate a status change	Durum değişikliğini taklit et
+Send a test alert to phone/Discord	Telefona/Discord'a test uyarısı gönder
+Play the alert sound	Uyarı sesini çal
+Pause checking	Denetimi duraklat
+Settings...	Ayarlar...
+Ticket history	Talep geçmişi
+Update	Güncelle
+Restart	Yeniden başlat
+Exit	Çıkış
+Nothing watched yet - open TicketWatch to add a ticket	Henüz hiçbir şey izlenmiyor – talep eklemek için TicketWatch'ı açın
+...and {0} more	...ve {0} tane daha
+paused	duraklatıldı
+after the full-screen app closes	tam ekran uygulama kapandıktan sonra
+Last checked {0}  -  next {1}	Son denetim {0}  -  sonraki {1}
+{0} is closed - stop watching?	{0} kapatıldı – izleme bırakılsın mı?
+Stop watching "{0}"	"{0}" izlemeyi bırak
+Keep watching (don't ask again)	İzlemeye devam et (bir daha sorma)
+Open it	Aç
+pointed-at status	işaretlenen durum
+Open in TicketWatch	TicketWatch'ta aç
+Open in my web browser	Web tarayıcımda aç
+Rename...	Yeniden adlandır...
+Add a ticket to watch...	İzlenecek talep ekle...
+Watched tickets ({0})	İzlenen talepler ({0})
+Update to {0}...	{0} sürümüne güncelle...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	Bu bilgisayarda TicketWatch {0} kurulu.\n\n{1} sürümüne güncellensin mi?
+TicketWatch couldn't be installed:\n\n{0}	TicketWatch kurulamadı:\n\n{0}
+Install settings updated.	Kurulum ayarları güncellendi.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	TicketWatch bu bilgisayardan kaldırılsın mı?\n\nBu işlem programı, Başlat menüsü ve masaüstü kısayollarını ve başlangıç kaydını kaldırır.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	Ayarlarınız, talep geçmişiniz ve kayıtlı girişleriniz de silinsin mi?\n\nTicketWatch'ı yeniden kurarsanız diye saklamak için Hayır'ı seçin.
+Uninstall failed:\n\n{0}	Kaldırma başarısız oldu:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch kaldırıldı. Şimdi kapanacak.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	Tüm destek sitelerindeki kayıtlı girişler unutulsun mu?\n\nTicketWatch yeniden başlayacak ve yeniden giriş yapmanız gerekecek.
+Restart TicketWatch now to switch language?	Dili değiştirmek için TicketWatch şimdi yeniden başlatılsın mı?
+the background browser closed	arka plandaki tarayıcı kapandı
+closing	kapanıyor
+couldn't find the status you pointed at (the page may have changed - point at it again)	işaretlediğiniz durum bulunamadı (sayfa değişmiş olabilir – yeniden işaretleyin)
+the ticket list did not load	talep listesi yüklenmedi
+timed out loading the page	sayfa yüklenirken zaman aşımı
+new reply or update	yeni yanıt veya güncelleme
+no longer listed ({0})	artık listelenmiyor ({0})
+first seen {0}	ilk görülme {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	TicketWatch kuruluyor (yalnızca ilk çalıştırmada)...\nTarayıcı bileşeni indiriliyor.
+Watch your support tickets	Destek taleplerinizi izleyin
+Watch this page	Bu sayfayı izle
+Point at status	Durumu işaretle
+Settings	Ayarlar
+Go to	Git
+Wrong or no tickets found? Report it	Yanlış talep mi bulundu ya da hiç mi yok? Bildirin
+Couldn't start the browser:\n{0}	Tarayıcı başlatılamadı:\n{0}
+Choose a support site...	Bir destek sitesi seçin...
+Watched: {0}	İzlenen: {0}
+Sign in: {0}	Giriş yap: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	Destek taleplerinizi listeleyen sayfanın adresi (veya o destek sitesinin giriş sayfası):
+TicketWatch - any site	TicketWatch – herhangi bir site
+Open your support site's ticket list first (use Go to).	Önce destek sitenizin talep listesini açın ('Git' ile).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	Bu bir giriş sayfasına benziyor. Önce giriş yapın, sonra taleplerinizi listeleyen sayfayı açın.
+Name for this in TicketWatch (shown in alerts):	TicketWatch'taki adı (uyarılarda gösterilir):
+TicketWatch - name	TicketWatch – ad
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch bu sayfada kendi başına talep durumu bulamadı.\n\n'Durumu işaretle'ye, ardından sayfadaki talebinizin durumuna tıklayın – her sitede çalışır.
+Found 1 ticket:	1 talep bulundu:
+Found {0} tickets:	{0} talep bulundu:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	Bu sayfa izlensin mi?\n\nDoğru değilse Hayır'a tıklayın ve bunun yerine 'Durumu işaretle'yi kullanın.
+Couldn't read this page: {0}	Bu sayfa okunamadı: {0}
+Open the support page that TicketWatch has trouble with first.	Önce TicketWatch'ın sorun yaşadığı destek sayfasını açın.
+Couldn't build the report: {0}	Rapor oluşturulamadı: {0}
+Click the status... (Esc cancels)	Duruma tıklayın... (Esc iptal eder)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	Bu durum izlensin mi?\n\n  "{0}"\n\nBu metin değiştiğinde TicketWatch sizi uyaracak.
+{0} ticket	{0} talebi
+Couldn't use this page: {0}	Bu sayfa kullanılamıyor: {0}
+Uninstall TicketWatch from this PC?	TicketWatch bu bilgisayardan kaldırılsın mı?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	Lütfen önce TicketWatch'ı kapatın (tepsi simgesine sağ tıklayın > Çıkış), sonra yeniden kaldırın.
+TicketWatch has been uninstalled.	TicketWatch kaldırıldı.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch zaten çalışıyor – simgesi sistem tepsisinde, saatin yanında (veya ^ okunun altında).\n\nOnu kapatıp bunun yerine bu kopya başlatılsın mı?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	Çalışan TicketWatch kapanmadı (eski sürümler bu şekilde kapatılamaz).\n\nTepsi simgesine sağ tıklayın, Çıkış'ı seçin, ardından bu kopyayı yeniden başlatın.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch, kurulu olmayan Microsoft Edge WebView2 Runtime'a ihtiyaç duyuyor.\n\nİndirme sayfası şimdi açılsın mı?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch başlatılamadı:\n\n{0}\n\nAyrıntılar {1} içinde
+Open ticket page	Talep sayfasını aç
+{0}: sent	{0}: gönderildi
+{0}: failed - {1}	{0}: başarısız – {1}
+the key/token was rejected ({0})	anahtar/token reddedildi ({0})
+this webhook doesn't exist any more (404)	bu webhook artık yok (404)
+not found - check the address/IDs (404)	bulunamadı – adresi/kimlikleri kontrol edin (404)
+the service rejected the details - check them (400)	hizmet bilgileri reddetti – kontrol edin (400)
+rate limited - too many messages (429)	sınıra ulaşıldı – çok fazla mesaj (429)
+TicketWatch settings	TicketWatch ayarları
+Settings  -  version {0}	Ayarlar  -  sürüm {0}
+Save	Kaydet
+Cancel	İptal
+Clear	Temizle
+Name	Ad
+Site	Site
+How	Yöntem
+Tickets	Talepler
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	TicketWatch'ın denetlediği sayfalar. Eklemek için TicketWatch penceresini açın, talep sayfanıza gidin ve Bu sayfayı izle'ye (veya Durumu işaretle'ye) tıklayın.
+Add a ticket...	Talep ekle...
+Open	Aç
+Open in my browser	Tarayıcımda aç
+Select a ticket in the list first.	Önce listeden bir talep seçin.
+signed out	oturum kapalı
+can't reach the page	sayfaya ulaşılamıyor
+Pointed-at status	İşaretlenen durum
+Auto-detected	Otomatik algılandı
+Checking	Denetim
+How often and how TicketWatch looks at your tickets.	TicketWatch'ın taleplerinize ne sıklıkla ve nasıl baktığı.
+Every {0} minutes	Her {0} dakikada
+Check every	Denetim sıklığı
+How often each ticket page is checked.	Her talep sayfasının ne sıklıkla denetlendiği.
+Vary the check time	Denetim saatini değiştir
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	Her denetim 2 dakikaya kadar erken veya geç yapılır, böylece robot gibi düzenli olmaz.
+Stops checking until you turn this off again.	Bunu kapatana kadar denetimi durdurur.
+While you're gaming	Oyun oynarken
+Wait while a full-screen game is running	Tam ekran bir oyun çalışırken bekle
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	Planlı denetimler oyundan çıkana kadar bekler, sonra hemen çalışır. Şimdi denetle her zaman çalışır.
+Lighter checks	Daha hafif denetimler
+The background browser skips images, fonts and video, so each check uses less data and CPU.	Arka plandaki tarayıcı resimleri, yazı tiplerini ve videoları atlar; böylece her denetim daha az veri ve CPU kullanır.
+Advanced	Gelişmiş
+Keep a background browser open	Arka planda bir tarayıcı açık tut
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	Yalnızca bir site denetimler arasında oturumunuzu kapatıyorsa gerekir. Yaklaşık 150 MB bellek kullanır.
+Alerts	Uyarılar
+How TicketWatch gets your attention on this PC.	TicketWatch'ın bu bilgisayarda dikkatinizi nasıl çektiği.
+When a ticket changes	Bir talep değiştiğinde
+Windows notification	Windows bildirimi
+Always on, so you never miss a change.	Her zaman açık, böylece hiçbir değişikliği kaçırmazsınız.
+Always on	Her zaman açık
+Notifications with buttons	Düğmeli bildirimler
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	Talebi aç ve Tarayıcıda aç düğmeleri, bildirim merkezinde saklanır. TicketWatch'ın kurulu olması gerekir (Kurulum ve uygulama); aksi halde klasik tepsi balonu kullanılır.
+Also alert on new replies and updates	Yeni yanıt ve güncellemelerde de uyar
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	Bir talebin ayrıntıları (son güncelleme tarihi veya yanıt sayısı gibi) değiştiğinde ama durumu aynı kaldığında.
+Alert on new replies and updates	Yeni yanıt ve güncellemelerde uyar
+Play a sound	Ses çal
+Play a sound when a ticket changes	Bir talep değiştiğinde ses çal
+Play	Çal
+Sound	Ses
+Played when a ticket's status changes.	Bir talebin durumu değiştiğinde çalar.
+After every check	Her denetimden sonra
+Show a notification after every check	Her denetimden sonra bildirim göster
+Even when nothing changed - handy to know it's working.	Hiçbir şey değişmese bile – çalıştığını bilmek için kullanışlı.
+Notification after every check	Her denetimden sonra bildirim
+Also play a sound	Ayrıca ses çal
+Sound after every check	Her denetimden sonra ses
+Played after each check.	Her denetimden sonra çalar.
+Volume and quiet hours	Ses düzeyi ve sessiz saatler
+Volume	Ses düzeyi
+For TicketWatch's sounds only.	Yalnızca TicketWatch sesleri için.
+Quiet hours	Sessiz saatler
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	Gece ses yok. Bildirimler ve telefon/Discord uyarıları yine gelir.
+Quiet from	Sessiz başlangıç
+to	bitiş
+Your own sound	Kendi sesiniz
+Custom sound file	Özel ses dosyası
+Choose .wav file...	.wav dosyası seç...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	Dosya seçilmedi. Bir tane seçin, sonra yukarıda ses olarak 'Özel .wav dosyası'nı seçin.
+WAV sound	WAV sesi
+Choose an alert sound	Bir uyarı sesi seçin
+Phone & Discord	Telefon ve Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	Bilgisayardan uzaktayken uyarı alın. Aşağıdaki hizmetlerden birini ayarlayın – biri yeterli.
+Send an alert when...	Şu durumda uyarı gönder...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	Değişiklikler ve sorunlar acil uyarı olarak (etiketle) gelir; diğerleri sessizce gelir.
+A ticket's status changes	Bir talebin durumu değiştiğinde
+Alert when a status changes	Durum değiştiğinde uyar
+There's a problem	Bir sorun olduğunda
+Signed out, or a page can't be reached.	Oturum kapandı veya bir sayfaya ulaşılamıyor.
+Alert on problems	Sorunlarda uyar
+Alert after every check	Her denetimden sonra uyar
+Once a day: 'still watching'	Günde bir kez: 'hâlâ izliyor'
+Daily still-watching message	Günlük 'hâlâ izliyor' mesajı
+Daily message time	Günlük mesaj saati
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	Size ait bir sunucuda: Kanalı Düzenle > Entegrasyonlar > Webhook'lar > Yeni Webhook > Webhook URL'sini Kopyala. Etiketleme için kullanıcı kimliğiniz: Kullanıcı Ayarları > Gelişmiş > Geliştirici Modu, sonra adınıza sağ tıklayın > Kullanıcı Kimliğini Kopyala.
+Webhook address	Webhook adresi
+Your user ID (to ping you)	Kullanıcı kimliğiniz (sizi etiketlemek için)
+Send a test message	Test mesajı gönder
+Test Discord	Discord'u test et
+ntfy (free phone notifications)	ntfy (ücretsiz telefon bildirimleri)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	ntfy uygulamasını kurun, yalnızca sizin bildiğiniz bir konu adına abone olun ve buraya girin.
+Server	Sunucu
+Topic	Konu
+What's ntfy?	ntfy nedir?
+Test ntfy	ntfy'yi test et
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	@BotFather ile bir bot oluşturun, botunuza mesaj gönderin, sonra bot token'ını ve sohbet kimliğinizi girin.
+Bot token	Bot token'ı
+Chat ID	Sohbet kimliği
+How?	Nasıl?
+Test Telegram	Telegram'ı test et
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	Ücretsiz denemeli ücretli uygulama. Kullanıcı anahtarınızı ve pushover.net'te oluşturduğunuz bir uygulama token'ını kullanın.
+User key	Kullanıcı anahtarı
+App token	Uygulama token'ı
+pushover.net	pushover.net
+Test Pushover	Pushover'ı test et
+Keep these addresses and keys private - anyone with them can send messages to you.	Bu adresleri ve anahtarları gizli tutun – bunlara sahip olan herkes size mesaj gönderebilir.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Discord webhook'u şuna benzemeli: https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	Discord kullanıcı kimliği 17-20 basamaklı bir sayıdır.
+The ntfy server should be an https:// address (default https://ntfy.sh).	ntfy sunucusu bir https:// adresi olmalı (varsayılan https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	ntfy konusu yalnızca harf, rakam, - ve _ içerebilir (en fazla 64).
+Telegram needs both the bot token and the chat ID.	Telegram için hem bot token'ı hem de sohbet kimliği gerekir.
+That doesn't look like a Telegram bot token (123456:ABC...).	Bu bir Telegram bot token'ına benzemiyor (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	Telegram sohbet kimliği bir sayıdır (veya @kanaladi).
+Pushover needs both your user key and an app token.	Pushover için kullanıcı anahtarınız ve bir uygulama token'ı gerekir.
+A Pushover user key is 30 letters and numbers.	Pushover kullanıcı anahtarı 30 harf ve rakamdan oluşur.
+A Pushover app token is 30 letters and numbers.	Pushover uygulama token'ı 30 harf ve rakamdan oluşur.
+Fill in the {0} details first.	Önce {0} bilgilerini doldurun.
+Check your phone/Discord - a test message should have arrived.	Telefonunuza/Discord'a bakın – bir test mesajı gelmiş olmalı.
+TicketWatch - test	TicketWatch – test
+Install & app	Kurulum ve uygulama
+Install	Kur
+Install TicketWatch on this PC	TicketWatch'ı bu bilgisayara kur
+Start with Windows	Windows ile başlat
+TicketWatch starts quietly in the system tray when you sign in.	TicketWatch oturum açtığınızda sistem tepsisinde sessizce başlar.
+Always show the icon in the system tray	Simgeyi her zaman sistem tepsisinde göster
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	TicketWatch simgesini ^ okunun altına gizlemek yerine saatin yanında tutar. Windows 11; Windows 10'da simgeyi ^ alanından görev çubuğuna sürükleyin.
+Always show the tray icon	Tepsi simgesini her zaman göster
+Desktop shortcut	Masaüstü kısayolu
+Appearance	Görünüm
+Same as Windows	Windows ile aynı
+Light	Açık
+Dark	Koyu
+Theme	Tema
+Light or dark windows.	Açık veya koyu pencereler.
+Same as Windows ({0})	Windows ile aynı ({0})
+Language	Dil
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	TicketWatch pencereleri, menüleri ve uyarıları için. Değiştirmek için TicketWatch yeniden başlar.
+Updates	Güncellemeler
+Check for updates	Güncellemeleri denetle
+Check for a new version once a day	Günde bir kez yeni sürüm denetle
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	GitHub'a {0} için en son sürümü sorar. Başka hiçbir şey gönderilmez. Varsa güncellemek için bildirime tıklayın.
+Not available in this build.	Bu derlemede kullanılamaz.
+You have version {0}	Sürümünüz {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	Güncellemeler GitHub'dan indirilir ve kullanılmadan önce sürümün SHA-256 sağlama toplamıyla denetlenir.
+Your data	Verileriniz
+Settings, history and log	Ayarlar, geçmiş ve günlük
+Open folder	Klasörü aç
+Open log	Günlüğü aç
+Saved logins	Kayıtlı girişler
+Sign-ins to support sites, kept in {0}.	Destek sitelerine girişler, {0} içinde saklanır.
+Log out of all sites...	Tüm sitelerden çıkış yap...
+Free and open source (MIT licence).	Ücretsiz ve açık kaynak (MIT lisansı).
+Project page	Proje sayfası
+Installed on this PC	Bu bilgisayarda kurulu
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	{0} içinde, Başlat menüsü kısayoluyla. Kaldırmak için buradaki Kaldır'ı veya Windows Ayarları > Uygulamalar'ı kullanın.
+Uninstall...	Kaldır...
+Installed copy found	Kurulu kopya bulundu
+Version {0} is installed in {1}, but you're running a copy from {2}.	{0} sürümü {1} içinde kurulu, ancak {2} konumundaki bir kopyayı çalıştırıyorsunuz.
+Update it to this version?	Bu sürüme güncellensin mi?
+Switch to the installed copy?	Kurulu kopyaya geçilsin mi?
+Switch	Geç
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	TicketWatch'ı {0} konumuna kopyalar ve Başlat menüsüne ekler; böylece bu indirmeyi taşısanız veya silseniz de çalışmaya devam eder. Yönetici hakları gerekmez.
+History	Geçmiş
+Each ticket's status over time, newest activity first.	Her talebin zaman içindeki durumu, en yeni etkinlik önce.
+Refresh	Yenile
+Open full log	Tüm günlüğü aç
+No status history yet. It fills in as TicketWatch checks your tickets.	Henüz durum geçmişi yok. TicketWatch talepleri denetledikçe dolar.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	Önce 'Özel .wav dosyası' için bir .wav dosyası seçin (Kendi sesiniz altında).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	Sessiz saatler aynı saatte başlayıp bitiyor. Farklı saatler seçin veya sessiz saatleri kapatın.
+TicketWatch - report a detection problem	TicketWatch – algılama sorunu bildir
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	Raporun içerdiği her şey bu: sayfanın düzeni ve varsa durum sözcükleri. Adlar, e-posta adresleri, mesaj metinleri ve talep numaraları yer tutucularla değiştirilir. Hiçbir şey otomatik gönderilmez – uygun bulursanız kopyalayıp bir issue'ya yapıştırın.
+Copy to clipboard	Panoya kopyala
+Copied	Kopyalandı
+Copy and open a GitHub issue	Kopyala ve bir GitHub issue'su aç
+Close	Kapat
+Log in, then click My tickets (top right).	Giriş yapın, sonra Taleplerim'e tıklayın (sağ üst).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	Giriş yapın, sonra Taleplerim'i açın. Talepler her oyunun destek sitesine göre listelenir.
+Sign in, then open View my help requests.	Giriş yapın, sonra Yardım taleplerimi görüntüle'yi açın.
+Sign in, then click My requests (envelope icon, top right).	Giriş yapın, sonra İsteklerim'e tıklayın (zarf simgesi, sağ üst).
+Sign in to see My cases.	Vakalarım'ı görmek için giriş yapın.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	Giriş yapın, menüyü açın (sol üst) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	Giriş yapın, sonra vakalarınızı / destek geçmişinizi açın.
+Sign in, then open your cases or appeal status.	Giriş yapın, sonra vakalarınızı veya itiraz durumunuzu açın.
+Sign in, then open your support requests.	Giriş yapın, sonra destek isteklerinizi açın.
+Sign in, then open My Tickets.	Giriş yapın, sonra Taleplerim'i açın.
+Sign in, then open your requests.	Giriş yapın, sonra isteklerinizi açın.
+Sign in to see My activities / requests.	Etkinliklerim / isteklerim'i görmek için giriş yapın.
+Sign in, then open your tickets.	Giriş yapın, sonra taleplerinizi açın.
+Type or paste the address of the page that lists your tickets.	Taleplerinizi listeleyen sayfanın adresini yazın veya yapıştırın.
+EU customer service	AB müşteri hizmetleri
+Cork, Ireland	Cork, İrlanda
+Americas customer service	Amerika müşteri hizmetleri
+Austin, TX	Austin, TX
+EMEA HQ & player support	EMEA merkezi ve oyuncu desteği
+Dublin, Ireland	Dublin, İrlanda
+HQ	Merkez
+Los Angeles, CA	Los Angeles, CA
+Valve HQ	Valve merkezi
+Bellevue, WA	Bellevue, WA
+Cary, NC	Cary, NC
+European customer experience centre	Avrupa müşteri deneyimi merkezi
+Galway, Ireland	Galway, İrlanda
+customer experience centre	müşteri deneyimi merkezi
+customer experience (HQ)	müşteri deneyimi (merkez)
+New York, NY	New York, NY
+EMEA customer relationship centre	EMEA müşteri ilişkileri merkezi
+Newcastle, UK	Newcastle, Birleşik Krallık
+customer relationship centre	müşteri ilişkileri merkezi
+player support	oyuncu desteği
+El Segundo, CA	El Segundo, CA
+Microsoft HQ	Microsoft merkezi
+Redmond, WA	Redmond, WA
+Rockville, MD	Rockville, MD
+San Francisco, CA	San Francisco, CA
+Cambridge, UK	Cambridge, Birleşik Krallık
+Any other site...	Başka bir site...
+(no sound)	(ses yok)
+Custom .wav file	Özel .wav dosyası
+Ship's fog horn	Gemi sis düdüğü
+Ship's bell	Gemi çanı
+Klaxon (a-oo-ga)	Klakson (a-u-ga)
+Two-tone siren	İki tonlu siren
+Alarm clock	Çalar saat
+Gong	Gong
+Retro game jingle	Retro oyun cıngılı
+Gentle chime	Yumuşak çan
+this release doesn't include TicketWatch.exe and its checksum file	bu sürüm TicketWatch.exe ve sağlama toplamı dosyasını içermiyor
+the release's checksum file couldn't be read	sürümün sağlama toplamı dosyası okunamadı
+the download didn't match the release's checksum, so it wasn't used	indirilen dosya sürümün sağlama toplamıyla eşleşmedi, bu yüzden kullanılmadı
+the download isn't a TicketWatch program	indirilen dosya bir TicketWatch programı değil
+the download's version ({0}) doesn't match the release ({1})	indirilen dosyanın sürümü ({0}) yayınla ({1}) eşleşmiyor
+Set up TicketWatch	TicketWatch'ı ayarla
+Welcome to TicketWatch	TicketWatch'a hoş geldiniz
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch sistem tepsisinde, saatin yanında yaşar ve destek taleplerinizi arka planda denetler. Nasıl ayarlanacağını seçin – bunların hepsini daha sonra Ayarlar > Kurulum ve uygulama bölümünden değiştirebilirsiniz.
+Install on this PC	Bu bilgisayara kur
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	TicketWatch'ı kullanıcı klasörünüze kopyalar ve Başlat menüsüne ekler; böylece bu indirmeyi taşısanız veya silseniz de çalışmaya devam eder. Yönetici hakları gerekmez.
+Starts quietly in the tray when you sign in.	Oturum açtığınızda tepside sessizce başlar.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	Saatin yanında, ^ okunun altında gizli değil (Windows 11).
+Set up	Ayarla
+Not now	Şimdi değil
+unknown error	bilinmeyen hata
+{0}: new reply or update (still {1}) - now shows {2}	{0}: yeni yanıt veya güncelleme (hâlâ {1}) – şimdi {2} gösteriyor
+{0}: new reply or update (still {1})	{0}: yeni yanıt veya güncelleme (hâlâ {1})
+New ticket {0}: {1}	Yeni talep {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} artık listelenmiyor (kapatıldı mı, arşivlendi mi?)

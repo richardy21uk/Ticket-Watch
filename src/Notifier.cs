@@ -72,7 +72,7 @@ namespace TicketWatch
                 { "token", appToken }, { "user", userKey }, { "title", Cut(title, 250) }, { "message", Cut(text, 1000) },
                 { "priority", Urgent(kind) ? 1 : (kind == AlertKind.Daily ? -1 : 0) }
             };
-            if (!string.IsNullOrEmpty(url)) { d["url"] = url; d["url_title"] = "Open ticket page"; }
+            if (!string.IsNullOrEmpty(url)) { d["url"] = url; d["url_title"] = L.T("Open ticket page"); }
             return Js.Serialize(d);
         }
 
@@ -91,6 +91,9 @@ namespace TicketWatch
     /// <summary>Sends to every configured service. Never throws; returns per-service results for tests.</summary>
     sealed class Notifier
     {
+        /// <summary>Marks a test result as sent or failed (not words, so translations don't break the check).</summary>
+        public const string OkMark = "\u2713", FailMark = "\u2717";
+
         readonly Config cfg;
         public Notifier(Config cfg) { this.cfg = cfg; }
 
@@ -145,13 +148,13 @@ namespace TicketWatch
                     wc.Encoding = Encoding.UTF8;
                     await wc.UploadStringTaskAsync(new Uri(url), "POST", json);
                 }
-                return service + ": sent";
+                return OkMark + " " + L.F("{0}: sent", service);
             }
             catch (Exception ex)
             {
                 string why = Describe(service, ex);
                 Log.Write(service + " message failed: " + why);
-                return service + ": FAILED - " + why;
+                return FailMark + " " + L.F("{0}: failed - {1}", service, why);
             }
         }
 
@@ -161,10 +164,10 @@ namespace TicketWatch
             var resp = we != null ? we.Response as HttpWebResponse : null;
             if (resp == null) return ex.Message;
             int code = (int)resp.StatusCode;
-            if (code == 401 || code == 403) return "the key/token was rejected (" + code + ")";
-            if (code == 404) return service == "Discord" ? "this webhook doesn't exist any more (404)" : "not found - check the address/IDs (404)";
-            if (code == 400) return "the service rejected the details - check them (400)";
-            if (code == 429) return "rate limited - too many messages (429)";
+            if (code == 401 || code == 403) return L.F("the key/token was rejected ({0})", code);
+            if (code == 404) return service == "Discord" ? L.T("this webhook doesn't exist any more (404)") : L.T("not found - check the address/IDs (404)");
+            if (code == 400) return L.T("the service rejected the details - check them (400)");
+            if (code == 429) return L.T("rate limited - too many messages (429)");
             return code + " " + resp.StatusDescription;
         }
     }

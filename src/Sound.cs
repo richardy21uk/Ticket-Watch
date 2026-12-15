@@ -26,10 +26,10 @@ namespace TicketWatch
 
         public static string Label(string key)
         {
-            if (key == None) return "(no sound)";
-            if (key == Custom) return "Custom .wav file";
+            if (key == None) return L.T("(no sound)");
+            if (key == Custom) return L.T("Custom .wav file");
             var k = BuiltIn.FirstOrDefault(x => x.Key == key);
-            return k.Value ?? key;
+            return k.Value != null ? L.T(k.Value) : key;
         }
 
         public static bool IsKnown(string key)

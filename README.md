@@ -113,6 +113,7 @@ The source is in `src/`:
 | `App.cs` | Tray, checks, alerts, history recording |
 | `MainWindow.cs` | The window, Go to, Watch this page, Point at status, Report |
 | `SettingsWindow.cs` | The Settings window and the report preview |
+| `Lang.cs`, `lang/*.txt` | The app's own text in 22 languages; follows Windows or the Settings choice; log stays English |
 | `TicketParser.cs` | Status words, "... ago" times and error banners in 22 languages, ticket numbers, change detection (no Windows code; unit-tested) |
 | `Sites.cs` | Site profiles: starting page, hint, ticket-number format, support centres and their time zones |
 | `Notifier.cs` | ntfy / Telegram / Pushover / Discord messages |
@@ -131,6 +132,8 @@ The source is in `src/`:
 **Adding a site:** add a `SiteProfile` to `Sites.cs`. A starting page is enough, because detection is generic. Add an `IdPattern` only if the site's ticket numbers have a distinctive format.
 
 **Adding a language:** add its status words to `TicketParser.StatusPattern` and a test in `tests/Tests.cs`.
+
+**Translations:** TicketWatch's own text is in the same 22 languages and follows Windows (Settings > Install & app > Language). Each language is `src/lang/<code>.txt`, one line per phrase: the English, a tab, then the translation (`\n` is a new line; keep `{0}`, `{1}` as they are). `python3 tests/lang_strings.py` checks every file has every phrase; `--list` prints the English phrases for a new language. To add one, add its file and its name to `L.Languages` in `src/Lang.cs`.
 
 ## FAQ
 

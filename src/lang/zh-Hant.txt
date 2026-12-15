@@ -1,0 +1,415 @@
+# TicketWatch - 繁體中文 (zh-Hant). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch 已更新到 {0}
+See what's new in Settings > Install & app.	在「設定 > 安裝與應用程式」中檢視新功能。
+TicketWatch is installed	TicketWatch 已安裝
+Find it in the Start menu. You can delete the copy you downloaded.	可以在「開始」選單中找到它。您可以刪除下載的副本。
+{0}: time unavailable	{0}：無法取得時間
+same as you	與您相同
+{0}h behind you	比您晚 {0} 小時
+{0}h ahead of you	比您早 {0} 小時
+Choose a support site in 'Go to' to see the local time where its support team works.	在「前往」中選擇一個支援網站，即可檢視其支援團隊的當地時間。
+Checking is paused.\n\nResume checking and check now?	檢查已暫停。\n\n要恢復並立即檢查嗎？
+Already checking - results in a moment.	正在檢查，結果馬上出來。
+{0}: can't check right now ({1}). Will keep trying.	{0}：現在無法檢查（{1}）。會繼續嘗試。
+{0}: you've been signed out. Click here, log in, then close the window.	{0}：您已登出。按一下這裡登入，然後關閉視窗。
+{0}: signed in again - watching.	{0}：已重新登入，正在追蹤。
+{0}: checking works again.	{0}：檢查已恢復正常。
+Open ticket	開啟客服單
+Open in browser	在瀏覽器中開啟
+Stop watching	停止追蹤
+It's closed - you can stop watching it from the tray menu.	它已關閉，您可以在系統匣選單中停止追蹤。
+New reply or update on your ticket	您的客服單有新回覆或更新
+Ticket status changed!	客服單狀態已變化！
+Click to open.	按一下開啟。
+Sign in	登入
+TicketWatch needs attention	TicketWatch 需要您處理
+TicketWatch is watching	TicketWatch 正在追蹤
+Checking every {0} minutes.	每 {0} 分鐘檢查一次。
+TicketWatch is back to normal	TicketWatch 已恢復正常
+Checked at {0} - no change	{0} 已檢查 - 無變化
+Checked at {0}	{0} 已檢查
+Tip: alerts on your phone	提示：手機提醒
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	客服單變化時，TicketWatch 可以提醒您的手機（ntfy、Telegram、Pushover 或 Discord）。\n按右鍵點選系統匣圖示 > 設定... > 手機和 Discord。
+No tickets listed	列表中沒有客服單
+No ticket status found	未找到客服單狀態
+Example ticket: Open -> Answered  (TEST)	示例客服單：未處理 -> 已回覆  （測試）
+Example ticket	示例客服單
+TEST	測試
+Ticket status changed! (TEST)	客服單狀態已變化！（測試）
+This is only a test - nothing really changed.	這只是測試，實際上什麼都沒變。
+TEST - Ticket status changed!	測試 - 客服單狀態已變化！
+{0}: signed out - open to log in	{0}：已登出 - 開啟以登入
+{0}: can't reach the page	{0}：無法存取頁面
+not checked yet	尚未檢查
+Nothing watched yet.	還沒有追蹤任何內容。
+never	從未
+unknown	未知
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	還沒有追蹤任何內容：在「前往」中選擇您的支援網站，登入，開啟您的客服單，然後按一下「追蹤此頁面」。
+PAUSED	已暫停
+Last checked: {0}	上次檢查：{0}
+checking now...	正在檢查...
+TicketWatch test	TicketWatch 測試
+Alerts are working.	提醒工作正常。
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	還沒有設定手機或 Discord 提醒。\n\n開啟「設定... > 手機和 Discord」新增一個。
+Test alert	測試提醒
+Checking is PAUSED.	檢查已暫停。
+TicketWatch is still watching	TicketWatch 仍在追蹤
+Last checked {0}	上次檢查 {0}
+TicketWatch {0} is available	TicketWatch {0} 已釋出
+Click to update now - it takes a few seconds and keeps your tickets and settings.	按一下立即更新，只需幾秒鐘，您的客服單和設定都會保留。
+Update now	立即更新
+What's new	新功能
+Couldn't reach GitHub to check for updates. Try again later.	無法連線 GitHub 檢查更新。請稍後再試。
+You have the latest version ({0}).	您使用的是最新版本（{0}）。
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	現在將 TicketWatch 從 {0} 更新到 {1} 嗎？\n\nTicketWatch 會重啟。您的客服單、登入和設定都會保留。
+Updating TicketWatch	正在更新 TicketWatch
+Downloading version {0}...	正在下載版本 {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	無法自動安裝更新：\n{0}\n\n要改為開啟下載頁面嗎？
+My tickets	我的客服單
+Stop watching "{0}"?\n\nIts ticket history is kept.	停止追蹤「{0}」嗎？\n\n其客服單歷史會保留。
+New name for this watched ticket:	這個追蹤客服單的新名稱：
+TicketWatch - rename	TicketWatch - 重新命名
+TicketWatch - paused	TicketWatch - 已暫停
+TicketWatch - nothing watched yet	TicketWatch - 還沒有追蹤任何內容
+TicketWatch - please log in again	TicketWatch - 請重新登入
+CHANGED	已變化
+Status	狀態
+Last checked	上次檢查
+Open TicketWatch	開啟 TicketWatch
+Check now	立即檢查
+Watched tickets	追蹤的客服單
+Test	測試
+Simulate a status change	模擬狀態變化
+Send a test alert to phone/Discord	向手機/Discord 傳送測試提醒
+Play the alert sound	播放提醒聲音
+Pause checking	暫停檢查
+Settings...	設定...
+Ticket history	客服單歷史
+Update	更新
+Restart	重啟
+Exit	結束
+Nothing watched yet - open TicketWatch to add a ticket	還沒有追蹤任何內容 - 開啟 TicketWatch 新增客服單
+...and {0} more	...還有 {0} 個
+paused	已暫停
+after the full-screen app closes	全螢幕應用程式關閉後
+Last checked {0}  -  next {1}	上次檢查 {0}  -  下次 {1}
+{0} is closed - stop watching?	{0} 已關閉 - 停止追蹤嗎？
+Stop watching "{0}"	停止追蹤「{0}」
+Keep watching (don't ask again)	繼續追蹤（不再詢問）
+Open it	開啟
+pointed-at status	指定的狀態
+Open in TicketWatch	在 TicketWatch 中開啟
+Open in my web browser	在我的瀏覽器中開啟
+Rename...	重新命名...
+Add a ticket to watch...	新增要追蹤的客服單...
+Watched tickets ({0})	追蹤的客服單（{0}）
+Update to {0}...	更新到 {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	這臺電腦上已安裝 TicketWatch {0}。\n\n要更新到版本 {1} 嗎？
+TicketWatch couldn't be installed:\n\n{0}	無法安裝 TicketWatch：\n\n{0}
+Install settings updated.	安裝設定已更新。
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	要從這臺電腦解除安裝 TicketWatch 嗎？\n\n這會刪除程式、它的「開始」選單和桌面快捷方式以及開機啟動項。
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	同時刪除您的設定、客服單歷史和已儲存的登入嗎？\n\n選擇「否」可保留它們，以便將來重新安裝 TicketWatch。
+Uninstall failed:\n\n{0}	解除安裝失敗：\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch 已解除安裝，現在將關閉。
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	要清除所有支援網站的已儲存登入嗎？\n\nTicketWatch 會重啟，您需要重新登入。
+Restart TicketWatch now to switch language?	現在重啟 TicketWatch 以切換語言嗎？
+the background browser closed	後臺瀏覽器已關閉
+closing	正在關閉
+couldn't find the status you pointed at (the page may have changed - point at it again)	找不到您指定的狀態（頁面可能已變化，請重新指定）
+the ticket list did not load	客服單列表未載入
+timed out loading the page	載入頁面超時
+new reply or update	新回覆或更新
+no longer listed ({0})	已不在列表中（{0}）
+first seen {0}	首次發現 {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	正在設定 TicketWatch（僅首次執行）...\n正在下載瀏覽器元件。
+Watch your support tickets	追蹤您的客服單
+Watch this page	追蹤此頁面
+Point at status	指定狀態
+Settings	設定
+Go to	前往
+Wrong or no tickets found? Report it	找到的客服單不對或沒找到？報告問題
+Couldn't start the browser:\n{0}	無法啟動瀏覽器：\n{0}
+Choose a support site...	選擇支援網站...
+Watched: {0}	已追蹤：{0}
+Sign in: {0}	登入：{0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	列出您的客服單的頁面網址（或該支援網站的登入頁面）：
+TicketWatch - any site	TicketWatch - 任意網站
+Open your support site's ticket list first (use Go to).	請先開啟支援網站的客服單列表（使用「前往」）。
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	這看起來是登入頁面。請先登入，然後開啟列出客服單的頁面。
+Name for this in TicketWatch (shown in alerts):	在 TicketWatch 中的名稱（顯示在提醒中）：
+TicketWatch - name	TicketWatch - 名稱
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch 無法在此頁面上自動找到客服單狀態。\n\n按一下「指定狀態」，然後按一下頁面上您的客服單狀態，任何網站都適用。
+Found 1 ticket:	找到 1 個客服單：
+Found {0} tickets:	找到 {0} 個客服單：
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	追蹤此頁面嗎？\n\n如果不對，請按一下「否」，改用「指定狀態」。
+Couldn't read this page: {0}	無法讀取此頁面：{0}
+Open the support page that TicketWatch has trouble with first.	請先開啟 TicketWatch 無法正確讀取的支援頁面。
+Couldn't build the report: {0}	無法生成報告：{0}
+Click the status... (Esc cancels)	按一下狀態...（按 Esc 取消）
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	追蹤此狀態嗎？\n\n  「{0}」\n\n此文字變化時 TicketWatch 會提醒您。
+{0} ticket	{0} 客服單
+Couldn't use this page: {0}	無法使用此頁面：{0}
+Uninstall TicketWatch from this PC?	要從這臺電腦解除安裝 TicketWatch 嗎？
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	請先關閉 TicketWatch（按右鍵點選系統匣圖示 > 結束），然後再次解除安裝。
+TicketWatch has been uninstalled.	TicketWatch 已解除安裝。
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch 已在執行，它的圖示在系統匣中時鐘旁邊（或在 ^ 箭頭下）。\n\n關閉它並改為啟動這個副本嗎？
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	正在執行的 TicketWatch 沒有關閉（舊版本無法這樣關閉）。\n\n按右鍵點選系統匣圖示，選擇「結束」，然後重新啟動這個副本。
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch 需要 Microsoft Edge WebView2 執行時，但尚未安裝。\n\n現在開啟下載頁面嗎？
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch 無法啟動：\n\n{0}\n\n詳細資訊在 {1}
+Open ticket page	開啟客服單頁面
+{0}: sent	{0}：已傳送
+{0}: failed - {1}	{0}：失敗 - {1}
+the key/token was rejected ({0})	金鑰/權杖被拒絕（{0}）
+this webhook doesn't exist any more (404)	此 Webhook 已不存在（404）
+not found - check the address/IDs (404)	未找到 - 請檢查網址/ID（404）
+the service rejected the details - check them (400)	服務拒絕了這些資訊 - 請檢查（400）
+rate limited - too many messages (429)	受到限制 - 訊息太多（429）
+TicketWatch settings	TicketWatch 設定
+Settings  -  version {0}	設定  -  版本 {0}
+Save	儲存
+Cancel	取消
+Clear	清除
+Name	名稱
+Site	網站
+How	方式
+Tickets	客服單
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	TicketWatch 檢查的頁面。要新增頁面，請開啟 TicketWatch 視窗，前往您的客服單頁面，然後按一下「追蹤此頁面」（或「指定狀態」）。
+Add a ticket...	新增客服單...
+Open	開啟
+Open in my browser	在我的瀏覽器中開啟
+Select a ticket in the list first.	請先在列表中選擇一個客服單。
+signed out	已登出
+can't reach the page	無法存取頁面
+Pointed-at status	指定的狀態
+Auto-detected	自動檢測
+Checking	檢查
+How often and how TicketWatch looks at your tickets.	TicketWatch 檢查客服單的頻率和方式。
+Every {0} minutes	每 {0} 分鐘
+Check every	檢查間隔
+How often each ticket page is checked.	每個客服單頁面的檢查頻率。
+Vary the check time	隨機調整檢查時間
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	每次檢查最多提前或推遲 2 分鐘，避免像機器一樣規律。
+Stops checking until you turn this off again.	在您關閉此項之前停止檢查。
+While you're gaming	玩遊戲時
+Wait while a full-screen game is running	全螢幕遊戲執行時等待
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	計劃的檢查會等到您離開遊戲後立即執行。「立即檢查」始終會執行。
+Lighter checks	輕量檢查
+The background browser skips images, fonts and video, so each check uses less data and CPU.	後臺瀏覽器會跳過圖片、字型和影片，每次檢查使用更少的流量和 CPU。
+Advanced	進階
+Keep a background browser open	保持後臺瀏覽器開啟
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	僅當網站在兩次檢查之間總是讓您登出時才需要。約佔用 150 MB 記憶體。
+Alerts	提醒
+How TicketWatch gets your attention on this PC.	TicketWatch 在這臺電腦上如何引起您的注意。
+When a ticket changes	客服單變化時
+Windows notification	Windows 通知
+Always on, so you never miss a change.	始終開啟，絕不錯過任何變化。
+Always on	始終開啟
+Notifications with buttons	帶按鈕的通知
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	帶有「開啟客服單」和「在瀏覽器中開啟」按鈕，並保留在通知中心。需要安裝 TicketWatch（安裝與應用程式），否則使用經典系統匣氣泡。
+Also alert on new replies and updates	有新回覆和更新時也提醒
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	當客服單詳情（如最後更新日期或回覆數）變化但狀態不變時。
+Alert on new replies and updates	有新回覆和更新時提醒
+Play a sound	播放聲音
+Play a sound when a ticket changes	客服單變化時播放聲音
+Play	播放
+Sound	聲音
+Played when a ticket's status changes.	客服單狀態變化時播放。
+After every check	每次檢查後
+Show a notification after every check	每次檢查後顯示通知
+Even when nothing changed - handy to know it's working.	即使沒有變化也顯示，便於確認它在執行。
+Notification after every check	每次檢查後通知
+Also play a sound	同時播放聲音
+Sound after every check	每次檢查後的聲音
+Played after each check.	每次檢查後播放。
+Volume and quiet hours	音量和免打擾時段
+Volume	音量
+For TicketWatch's sounds only.	僅用於 TicketWatch 的聲音。
+Quiet hours	免打擾時段
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	夜間不發出聲音。通知和手機/Discord 提醒仍會送達。
+Quiet from	免打擾從
+to	到
+Your own sound	您自己的聲音
+Custom sound file	自定義聲音檔案
+Choose .wav file...	選擇 .wav 檔案...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	未選擇檔案。請選擇一個檔案，然後在上面的聲音中選擇「自定義 .wav 檔案」。
+WAV sound	WAV 聲音
+Choose an alert sound	選擇提醒聲音
+Phone & Discord	手機和 Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	不在電腦旁也能收到提醒。設定下面任一服務即可，一個就夠了。
+Send an alert when...	在以下情況傳送提醒...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	變化和問題以緊急提醒傳送（帶提及）；其他則靜默送達。
+A ticket's status changes	客服單狀態變化
+Alert when a status changes	狀態變化時提醒
+There's a problem	出現問題
+Signed out, or a page can't be reached.	已登出，或無法存取某個頁面。
+Alert on problems	出現問題時提醒
+Alert after every check	每次檢查後提醒
+Once a day: 'still watching'	每天一次：「仍在追蹤」
+Daily still-watching message	每日「仍在追蹤」訊息
+Daily message time	每日訊息時間
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	在您擁有的伺服器中：編輯頻道 > 整合 > Webhook > 新 Webhook > 複製 Webhook URL。要提及您，需要您的使用者 ID：使用者設定 > 進階 > 開發者模式，然後按右鍵點選您的名字 > 複製使用者 ID。
+Webhook address	Webhook 網址
+Your user ID (to ping you)	您的使用者 ID（用於提及您）
+Send a test message	傳送測試訊息
+Test Discord	測試 Discord
+ntfy (free phone notifications)	ntfy（免費手機通知）
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	安裝 ntfy 應用程式，訂閱一個只有您知道的主題名稱，然後在這裡輸入。
+Server	伺服器
+Topic	主題
+What's ntfy?	什麼是 ntfy？
+Test ntfy	測試 ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	用 @BotFather 建立機器人，給機器人發一條訊息，然後輸入機器人權杖和您的聊天 ID。
+Bot token	機器人權杖
+Chat ID	聊天 ID
+How?	怎麼做？
+Test Telegram	測試 Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	付費應用程式，可免費試用。使用您的使用者金鑰和在 pushover.net 上建立的應用程式權杖。
+User key	使用者金鑰
+App token	應用程式權杖
+pushover.net	pushover.net
+Test Pushover	測試 Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	請妥善保管這些網址和金鑰，任何拿到它們的人都能給您發訊息。
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Discord Webhook 應類似於 https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	Discord 使用者 ID 是 17-20 位數字。
+The ntfy server should be an https:// address (default https://ntfy.sh).	ntfy 伺服器應為 https:// 網址（預設 https://ntfy.sh）。
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	ntfy 主題只能包含字母、數字、- 和 _（最多 64 個）。
+Telegram needs both the bot token and the chat ID.	Telegram 需要機器人權杖和聊天 ID。
+That doesn't look like a Telegram bot token (123456:ABC...).	這看起來不像 Telegram 機器人權杖（123456:ABC...）。
+A Telegram chat ID is a number (or @channelname).	Telegram 聊天 ID 是數字（或 @頻道名）。
+Pushover needs both your user key and an app token.	Pushover 需要您的使用者金鑰和應用程式權杖。
+A Pushover user key is 30 letters and numbers.	Pushover 使用者金鑰由 30 個字母和數字組成。
+A Pushover app token is 30 letters and numbers.	Pushover 應用程式權杖由 30 個字母和數字組成。
+Fill in the {0} details first.	請先填寫 {0} 的資訊。
+Check your phone/Discord - a test message should have arrived.	請檢視您的手機/Discord，應該已收到一條測試訊息。
+TicketWatch - test	TicketWatch - 測試
+Install & app	安裝與應用程式
+Install	安裝
+Install TicketWatch on this PC	在這臺電腦上安裝 TicketWatch
+Start with Windows	開機啟動
+TicketWatch starts quietly in the system tray when you sign in.	登入時 TicketWatch 會在系統匣中靜默啟動。
+Always show the icon in the system tray	始終在系統匣中顯示圖示
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	讓 TicketWatch 圖示保持在時鐘旁邊，而不是隱藏在 ^ 箭頭下。適用於 Windows 11；在 Windows 10 中，請將圖示從 ^ 區域拖到工作列上。
+Always show the tray icon	始終顯示系統匣圖示
+Desktop shortcut	桌面快捷方式
+Appearance	外觀
+Same as Windows	跟隨 Windows
+Light	淺色
+Dark	深色
+Theme	主題
+Light or dark windows.	淺色或深色視窗。
+Same as Windows ({0})	跟隨 Windows（{0}）
+Language	語言
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	用於 TicketWatch 的視窗、選單和提醒。切換時 TicketWatch 會重啟。
+Updates	更新
+Check for updates	檢查更新
+Check for a new version once a day	每天檢查一次新版本
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	向 GitHub 查詢 {0} 的最新版本，不會傳送其他任何內容。有新版本時，按一下通知即可更新。
+Not available in this build.	此版本不可用。
+You have version {0}	您的版本是 {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	更新從 GitHub 下載，使用前會用該版本的 SHA-256 校驗和進行驗證。
+Your data	您的資料
+Settings, history and log	設定、歷史和日誌
+Open folder	開啟資料夾
+Open log	開啟日誌
+Saved logins	已儲存的登入
+Sign-ins to support sites, kept in {0}.	支援網站的登入資訊，儲存在 {0}。
+Log out of all sites...	登出所有網站...
+Free and open source (MIT licence).	免費且開源（MIT 許可證）。
+Project page	專案頁面
+Installed on this PC	已安裝在這臺電腦上
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	位於 {0}，並有「開始」選單快捷方式。要刪除它，請使用這裡的「解除安裝」或 Windows 設定 > 應用程式。
+Uninstall...	解除安裝...
+Installed copy found	發現已安裝的副本
+Version {0} is installed in {1}, but you're running a copy from {2}.	版本 {0} 已安裝在 {1}，但您正在執行來自 {2} 的副本。
+Update it to this version?	要將其更新到此版本嗎？
+Switch to the installed copy?	切換到已安裝的副本嗎？
+Switch	切換
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	將 TicketWatch 複製到 {0} 並新增到「開始」選單，這樣即使移動或刪除此下載檔案也能繼續使用。無需管理員許可權。
+History	歷史
+Each ticket's status over time, newest activity first.	每個客服單隨時間的狀態，最新動態在前。
+Refresh	重新整理
+Open full log	開啟完整日誌
+No status history yet. It fills in as TicketWatch checks your tickets.	還沒有狀態歷史。TicketWatch 檢查客服單時會逐漸記錄。
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	請先為「自定義 .wav 檔案」選擇一個 .wav 檔案（在「您自己的聲音」下）。
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	免打擾時段的開始和結束時間相同。請選擇不同的時間，或關閉免打擾時段。
+TicketWatch - report a detection problem	TicketWatch - 報告識別問題
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	報告只包含這些內容：頁面結構和狀態文字。姓名、電子郵件地址、訊息內容和客服單號都已替換為佔位符。不會自動傳送任何內容，如果您同意，請複製後貼上到 issue 中。
+Copy to clipboard	複製到剪貼簿
+Copied	已複製
+Copy and open a GitHub issue	複製並開啟 GitHub issue
+Close	關閉
+Log in, then click My tickets (top right).	登入後按一下右上角的「我的客服單」。
+Sign in, then open My Tickets. Tickets are listed per game's support site.	登入後開啟「我的客服單」。客服單按各遊戲的支援網站分別列出。
+Sign in, then open View my help requests.	登入後開啟「檢視我的幫助請求」。
+Sign in, then click My requests (envelope icon, top right).	登入後按一下「我的請求」（右上角的信封圖示）。
+Sign in to see My cases.	登入後即可檢視「我的案例」。
+Sign in, open the menu (top left) > My Dashboard > Tickets.	登入後開啟選單（左上角）> My Dashboard > Tickets。
+Sign in, then open your cases / support history.	登入後開啟您的案例 / 支援歷史。
+Sign in, then open your cases or appeal status.	登入後開啟您的案例或申訴狀態。
+Sign in, then open your support requests.	登入後開啟您的支援請求。
+Sign in, then open My Tickets.	登入後開啟「我的客服單」。
+Sign in, then open your requests.	登入後開啟您的請求。
+Sign in to see My activities / requests.	登入後即可檢視「我的活動 / 請求」。
+Sign in, then open your tickets.	登入後開啟您的客服單。
+Type or paste the address of the page that lists your tickets.	輸入或貼上列出您客服單的頁面網址。
+EU customer service	歐盟客戶服務
+Cork, Ireland	愛爾蘭科克
+Americas customer service	美洲客戶服務
+Austin, TX	得克薩斯州奧斯汀
+EMEA HQ & player support	EMEA 總部和玩家支援
+Dublin, Ireland	愛爾蘭都柏林
+HQ	總部
+Los Angeles, CA	加利福尼亞州洛杉磯
+Valve HQ	Valve 總部
+Bellevue, WA	華盛頓州貝爾維尤
+Cary, NC	北卡羅來納州卡里
+European customer experience centre	歐洲客戶體驗中心
+Galway, Ireland	愛爾蘭戈爾韋
+customer experience centre	客戶體驗中心
+customer experience (HQ)	客戶體驗（總部）
+New York, NY	紐約州紐約
+EMEA customer relationship centre	EMEA 客戶關係中心
+Newcastle, UK	英國紐卡斯爾
+customer relationship centre	客戶關係中心
+player support	玩家支援
+El Segundo, CA	加利福尼亞州埃爾塞貢多
+Microsoft HQ	Microsoft 總部
+Redmond, WA	華盛頓州雷德蒙德
+Rockville, MD	馬里蘭州羅克維爾
+San Francisco, CA	加利福尼亞州舊金山
+Cambridge, UK	英國劍橋
+Any other site...	其他網站...
+(no sound)	（無聲音）
+Custom .wav file	自定義 .wav 檔案
+Ship's fog horn	船舶霧笛
+Ship's bell	船鐘
+Klaxon (a-oo-ga)	喇叭（啊嗚嘎）
+Two-tone siren	雙音警笛
+Alarm clock	鬧鐘
+Gong	鑼
+Retro game jingle	復古遊戲音效
+Gentle chime	輕柔鈴聲
+this release doesn't include TicketWatch.exe and its checksum file	此版本不包含 TicketWatch.exe 及其校驗和檔案
+the release's checksum file couldn't be read	無法讀取此版本的校驗和檔案
+the download didn't match the release's checksum, so it wasn't used	下載的檔案與此版本的校驗和不符，因此未使用
+the download isn't a TicketWatch program	下載的檔案不是 TicketWatch 程式
+the download's version ({0}) doesn't match the release ({1})	下載檔案的版本（{0}）與釋出版本（{1}）不符
+Set up TicketWatch	設定 TicketWatch
+Welcome to TicketWatch	歡迎使用 TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch 位於系統匣中的時鐘旁邊，在後臺檢查您的客服單。請選擇設定方式，以後都可以在「設定 > 安裝與應用程式」中更改。
+Install on this PC	在這臺電腦上安裝
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	將 TicketWatch 複製到您的使用者資料夾並新增到「開始」選單，這樣即使移動或刪除此下載檔案也能繼續使用。無需管理員許可權。
+Starts quietly in the tray when you sign in.	登入時在系統匣中靜默啟動。
+Next to the clock, not hidden under the ^ arrow (Windows 11).	在時鐘旁邊，不隱藏在 ^ 箭頭下（Windows 11）。
+Set up	設定
+Not now	以後再說
+unknown error	未知錯誤
+{0}: new reply or update (still {1}) - now shows {2}	{0}：有新回覆或更新（仍為 {1}）- 現在顯示 {2}
+{0}: new reply or update (still {1})	{0}：有新回覆或更新（仍為 {1}）
+New ticket {0}: {1}	新客服單 {0}：{1}
+{0} is no longer listed (closed or archived?)	{0} 已不在列表中（已關閉或已歸檔？）

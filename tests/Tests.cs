@@ -440,6 +440,33 @@ namespace TicketWatch
                                       "发生错误，请重试", "Bir hata oluştu. Lütfen tekrar deneyin.", "Ein Fehler ist aufgetreten." })
                 Eq("error banner left out: " + s, "", TicketParser.ActivitySig(new List<string> { s, "Open" }, "X", "Open"));
 
+            // ---- languages ----
+            Eq("lang parse", "Hallo\nWelt", L.Parse("# c\nHello\\nWorld\tHallo\\nWelt\n\nbad line\n")["Hello\nWorld"]);
+            Eq("culture de-AT", "de", L.FromCulture(new System.Globalization.CultureInfo("de-AT")));
+            Eq("culture zh-TW", "zh-Hant", L.FromCulture(new System.Globalization.CultureInfo("zh-TW")));
+            Eq("culture zh-CN", "zh-Hans", L.FromCulture(new System.Globalization.CultureInfo("zh-CN")));
+            Eq("culture nn-NO", "nb", L.FromCulture(new System.Globalization.CultureInfo("nn-NO")));
+            Eq("culture pt-BR", "pt", L.FromCulture(new System.Globalization.CultureInfo("pt-BR")));
+            Eq("culture unknown", "en", L.FromCulture(new System.Globalization.CultureInfo("is-IS")));
+            foreach (var lang in L.Languages)
+            {
+                if (lang.Key == "en") continue;
+                var langTable = L.Load(lang.Key);
+                Eq("lang file built in: " + lang.Key, true, langTable != null && langTable.Count > 400);
+            }
+            L.Use("de");
+            Eq("de T", "Jetzt prüfen", L.T("Check now"));
+            Eq("de F", "Prüft alle 15 Minuten.", L.F("Checking every {0} minutes.", 15));
+            Eq("missing falls back", "Some phrase nobody wrote", L.T("Some phrase nobody wrote"));
+            Eq("de describe", "EU1: neue Antwort oder Änderung (weiterhin Open)", new TicketChange { Key = "EU1", From = "Open", To = "Open", Activity = true }.Describe());
+            Eq("log stays English", "EU1: new reply or update (still Open)", new TicketChange { Key = "EU1", From = "Open", To = "Open", Activity = true }.Describe(true));
+            L.Use("ar");
+            Eq("ar right to left", true, L.RightToLeft);
+            L.Use("xx");
+            Eq("unknown code -> en", "en", L.Code);
+            L.Use("en");
+            Eq("en T", "Check now", L.T("Check now"));
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

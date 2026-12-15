@@ -1,0 +1,415 @@
+# TicketWatch - العربية (ar). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	تم تحديث TicketWatch إلى {0}
+See what's new in Settings > Install & app.	اطّلع على الجديد في الإعدادات > التثبيت والتطبيق.
+TicketWatch is installed	تم تثبيت TicketWatch
+Find it in the Start menu. You can delete the copy you downloaded.	ستجده في قائمة ابدأ. يمكنك حذف النسخة التي نزّلتها.
+{0}: time unavailable	{0}: الوقت غير متاح
+same as you	نفس توقيتك
+{0}h behind you	متأخر عنك {0} ساعة
+{0}h ahead of you	متقدم عليك {0} ساعة
+Choose a support site in 'Go to' to see the local time where its support team works.	اختر موقع دعم من «انتقال إلى» لترى التوقيت المحلي لفريق الدعم.
+Checking is paused.\n\nResume checking and check now?	الفحص متوقف مؤقتًا.\n\nهل تريد الاستئناف والفحص الآن؟
+Already checking - results in a moment.	جارٍ الفحص بالفعل – النتيجة بعد لحظات.
+{0}: can't check right now ({1}). Will keep trying.	{0}: يتعذّر الفحص حاليًا ({1}). ستتواصل المحاولة.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: تم تسجيل خروجك. انقر هنا، وسجّل الدخول، ثم أغلق النافذة.
+{0}: signed in again - watching.	{0}: تم تسجيل الدخول مجددًا – جارٍ المتابعة.
+{0}: checking works again.	{0}: عاد الفحص للعمل.
+Open ticket	فتح التذكرة
+Open in browser	فتح في المتصفح
+Stop watching	إيقاف المتابعة
+It's closed - you can stop watching it from the tray menu.	تم إغلاقها – يمكنك إيقاف متابعتها من قائمة علبة النظام.
+New reply or update on your ticket	ردّ أو تحديث جديد على تذكرتك
+Ticket status changed!	تغيّرت حالة التذكرة!
+Click to open.	انقر للفتح.
+Sign in	تسجيل الدخول
+TicketWatch needs attention	TicketWatch يحتاج إلى انتباهك
+TicketWatch is watching	TicketWatch يتابع
+Checking every {0} minutes.	يفحص كل {0} دقيقة.
+TicketWatch is back to normal	عاد TicketWatch للعمل بشكل طبيعي
+Checked at {0} - no change	تم الفحص في {0} – لا تغيير
+Checked at {0}	تم الفحص في {0}
+Tip: alerts on your phone	تلميح: تنبيهات على هاتفك
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	يمكن لـ TicketWatch تنبيه هاتفك (ntfy أو Telegram أو Pushover أو Discord) عندما تتغيّر تذكرة.\nانقر بزر الماوس الأيمن على أيقونة العلبة > الإعدادات... > الهاتف وDiscord.
+No tickets listed	لا توجد تذاكر في القائمة
+No ticket status found	لم يتم العثور على حالة تذكرة
+Example ticket: Open -> Answered  (TEST)	تذكرة مثال: مفتوحة -> تم الرد  (اختبار)
+Example ticket	تذكرة مثال
+TEST	اختبار
+Ticket status changed! (TEST)	تغيّرت حالة التذكرة! (اختبار)
+This is only a test - nothing really changed.	هذا مجرد اختبار – لم يتغيّر شيء فعليًا.
+TEST - Ticket status changed!	اختبار – تغيّرت حالة التذكرة!
+{0}: signed out - open to log in	{0}: تم تسجيل الخروج – افتح لتسجيل الدخول
+{0}: can't reach the page	{0}: يتعذّر الوصول إلى الصفحة
+not checked yet	لم يُفحص بعد
+Nothing watched yet.	لا تتم متابعة أي شيء بعد.
+never	أبدًا
+unknown	غير معروف
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	لا تتم متابعة أي شيء بعد: اختر موقع الدعم من «انتقال إلى»، وسجّل الدخول، وافتح تذاكرك، ثم انقر «متابعة هذه الصفحة».
+PAUSED	متوقف مؤقتًا
+Last checked: {0}	آخر فحص: {0}
+checking now...	جارٍ الفحص...
+TicketWatch test	اختبار TicketWatch
+Alerts are working.	التنبيهات تعمل.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	لم يتم إعداد تنبيهات الهاتف أو Discord بعد.\n\nافتح الإعدادات... > الهاتف وDiscord لإضافة واحد.
+Test alert	تنبيه تجريبي
+Checking is PAUSED.	الفحص متوقف مؤقتًا.
+TicketWatch is still watching	TicketWatch لا يزال يتابع
+Last checked {0}	آخر فحص {0}
+TicketWatch {0} is available	TicketWatch {0} متاح
+Click to update now - it takes a few seconds and keeps your tickets and settings.	انقر للتحديث الآن – يستغرق ثوانيَ ويحتفظ بتذاكرك وإعداداتك.
+Update now	تحديث الآن
+What's new	ما الجديد
+Couldn't reach GitHub to check for updates. Try again later.	تعذّر الوصول إلى GitHub للتحقق من التحديثات. حاول لاحقًا.
+You have the latest version ({0}).	لديك أحدث إصدار ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	هل تريد تحديث TicketWatch من {0} إلى {1} الآن؟\n\nسيُعاد تشغيل TicketWatch. ستبقى تذاكرك وتسجيلات دخولك وإعداداتك.
+Updating TicketWatch	جارٍ تحديث TicketWatch
+Downloading version {0}...	جارٍ تنزيل الإصدار {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	تعذّر تثبيت التحديث تلقائيًا:\n{0}\n\nهل تريد فتح صفحة التنزيل بدلاً من ذلك؟
+My tickets	تذاكري
+Stop watching "{0}"?\n\nIts ticket history is kept.	إيقاف متابعة «{0}»؟\n\nسيبقى سجل التذكرة.
+New name for this watched ticket:	اسم جديد لهذه التذكرة المتابَعة:
+TicketWatch - rename	TicketWatch – إعادة تسمية
+TicketWatch - paused	TicketWatch – متوقف مؤقتًا
+TicketWatch - nothing watched yet	TicketWatch – لا تتم متابعة أي شيء بعد
+TicketWatch - please log in again	TicketWatch – يرجى تسجيل الدخول مجددًا
+CHANGED	تغيّر
+Status	الحالة
+Last checked	آخر فحص
+Open TicketWatch	فتح TicketWatch
+Check now	افحص الآن
+Watched tickets	التذاكر المتابَعة
+Test	اختبار
+Simulate a status change	محاكاة تغيّر الحالة
+Send a test alert to phone/Discord	إرسال تنبيه تجريبي إلى الهاتف/Discord
+Play the alert sound	تشغيل صوت التنبيه
+Pause checking	إيقاف الفحص مؤقتًا
+Settings...	الإعدادات...
+Ticket history	سجل التذاكر
+Update	تحديث
+Restart	إعادة التشغيل
+Exit	خروج
+Nothing watched yet - open TicketWatch to add a ticket	لا تتم متابعة أي شيء بعد – افتح TicketWatch لإضافة تذكرة
+...and {0} more	...و{0} أخرى
+paused	متوقف مؤقتًا
+after the full-screen app closes	بعد إغلاق التطبيق بملء الشاشة
+Last checked {0}  -  next {1}	آخر فحص {0}  -  التالي {1}
+{0} is closed - stop watching?	{0} مغلقة – إيقاف المتابعة؟
+Stop watching "{0}"	إيقاف متابعة «{0}»
+Keep watching (don't ask again)	متابعة المراقبة (لا تسأل مجددًا)
+Open it	فتحها
+pointed-at status	الحالة المحددة
+Open in TicketWatch	فتح في TicketWatch
+Open in my web browser	فتح في متصفح الويب
+Rename...	إعادة تسمية...
+Add a ticket to watch...	إضافة تذكرة للمتابعة...
+Watched tickets ({0})	التذاكر المتابَعة ({0})
+Update to {0}...	التحديث إلى {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	TicketWatch {0} مثبّت على هذا الكمبيوتر.\n\nهل تريد تحديثه إلى الإصدار {1}؟
+TicketWatch couldn't be installed:\n\n{0}	تعذّر تثبيت TicketWatch:\n\n{0}
+Install settings updated.	تم تحديث إعدادات التثبيت.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	إلغاء تثبيت TicketWatch من هذا الكمبيوتر؟\n\nسيؤدي ذلك إلى إزالة البرنامج واختصاراته في قائمة ابدأ وسطح المكتب وإدخال بدء التشغيل.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	هل تريد حذف إعداداتك وسجل التذاكر وتسجيلات الدخول المحفوظة أيضًا؟\n\nاختر لا للاحتفاظ بها في حال أعدت تثبيت TicketWatch.
+Uninstall failed:\n\n{0}	فشل إلغاء التثبيت:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	تم إلغاء تثبيت TicketWatch. سيُغلق الآن.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	نسيان تسجيلات الدخول المحفوظة لكل مواقع الدعم؟\n\nسيُعاد تشغيل TicketWatch وستحتاج إلى تسجيل الدخول مجددًا.
+Restart TicketWatch now to switch language?	إعادة تشغيل TicketWatch الآن لتغيير اللغة؟
+the background browser closed	أُغلق المتصفح الخلفي
+closing	جارٍ الإغلاق
+couldn't find the status you pointed at (the page may have changed - point at it again)	تعذّر العثور على الحالة التي حددتها (ربما تغيّرت الصفحة – حدّدها مجددًا)
+the ticket list did not load	لم يتم تحميل قائمة التذاكر
+timed out loading the page	انتهت مهلة تحميل الصفحة
+new reply or update	ردّ أو تحديث جديد
+no longer listed ({0})	لم تعد مدرجة ({0})
+first seen {0}	شوهدت أول مرة {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	جارٍ إعداد TicketWatch (في التشغيل الأول فقط)...\nجارٍ تنزيل مكوّن المتصفح.
+Watch your support tickets	تابِع تذاكر الدعم الخاصة بك
+Watch this page	متابعة هذه الصفحة
+Point at status	تحديد الحالة
+Settings	الإعدادات
+Go to	انتقال إلى
+Wrong or no tickets found? Report it	تذاكر خاطئة أو لم يُعثر على شيء؟ أبلغ عن ذلك
+Couldn't start the browser:\n{0}	تعذّر تشغيل المتصفح:\n{0}
+Choose a support site...	اختر موقع دعم...
+Watched: {0}	متابَعة: {0}
+Sign in: {0}	تسجيل الدخول: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	عنوان الصفحة التي تعرض تذاكر الدعم الخاصة بك (أو صفحة تسجيل الدخول لموقع الدعم ذاك):
+TicketWatch - any site	TicketWatch – أي موقع
+Open your support site's ticket list first (use Go to).	افتح قائمة التذاكر في موقع الدعم أولاً (من «انتقال إلى»).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	تبدو هذه صفحة تسجيل دخول. سجّل الدخول أولاً، ثم افتح الصفحة التي تعرض تذاكرك.
+Name for this in TicketWatch (shown in alerts):	الاسم في TicketWatch (يظهر في التنبيهات):
+TicketWatch - name	TicketWatch – الاسم
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	لم يعثر TicketWatch بنفسه على أي حالة تذكرة في هذه الصفحة.\n\nانقر «تحديد الحالة»، ثم انقر حالة تذكرتك في الصفحة – يعمل ذلك مع أي موقع.
+Found 1 ticket:	تم العثور على تذكرة واحدة:
+Found {0} tickets:	تم العثور على {0} تذاكر:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	متابعة هذه الصفحة؟\n\nإن لم يكن ذلك صحيحًا، انقر لا واستخدم «تحديد الحالة» بدلاً من ذلك.
+Couldn't read this page: {0}	تعذّرت قراءة هذه الصفحة: {0}
+Open the support page that TicketWatch has trouble with first.	افتح أولاً صفحة الدعم التي يواجه TicketWatch مشكلة معها.
+Couldn't build the report: {0}	تعذّر إنشاء التقرير: {0}
+Click the status... (Esc cancels)	انقر الحالة... (Esc للإلغاء)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	متابعة هذه الحالة؟\n\n  «{0}»\n\nسينبّهك TicketWatch عندما يتغيّر هذا النص.
+{0} ticket	تذكرة {0}
+Couldn't use this page: {0}	يتعذّر استخدام هذه الصفحة: {0}
+Uninstall TicketWatch from this PC?	إلغاء تثبيت TicketWatch من هذا الكمبيوتر؟
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	يُرجى إغلاق TicketWatch أولاً (انقر بزر الماوس الأيمن على أيقونته > خروج)، ثم أعد إلغاء التثبيت.
+TicketWatch has been uninstalled.	تم إلغاء تثبيت TicketWatch.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch قيد التشغيل بالفعل – أيقونته في علبة النظام بجوار الساعة (أو تحت السهم ^).\n\nإغلاقه وتشغيل هذه النسخة بدلاً منه؟
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	لم يُغلق TicketWatch الجاري تشغيله (لا يمكن إغلاق الإصدارات الأقدم بهذه الطريقة).\n\nانقر بزر الماوس الأيمن على أيقونته، واختر خروج، ثم شغّل هذه النسخة مجددًا.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	يحتاج TicketWatch إلى Microsoft Edge WebView2 Runtime، وهو غير مثبّت.\n\nفتح صفحة التنزيل الآن؟
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	تعذّر تشغيل TicketWatch:\n\n{0}\n\nالتفاصيل في {1}
+Open ticket page	فتح صفحة التذكرة
+{0}: sent	{0}: تم الإرسال
+{0}: failed - {1}	{0}: فشل – {1}
+the key/token was rejected ({0})	تم رفض المفتاح/الرمز ({0})
+this webhook doesn't exist any more (404)	خطاف الويب هذا لم يعد موجودًا (404)
+not found - check the address/IDs (404)	غير موجود – تحقّق من العنوان/المعرّفات (404)
+the service rejected the details - check them (400)	رفضت الخدمة البيانات – تحقّق منها (400)
+rate limited - too many messages (429)	تم تجاوز الحد – رسائل كثيرة جدًا (429)
+TicketWatch settings	إعدادات TicketWatch
+Settings  -  version {0}	الإعدادات  -  الإصدار {0}
+Save	حفظ
+Cancel	إلغاء
+Clear	مسح
+Name	الاسم
+Site	الموقع
+How	الطريقة
+Tickets	التذاكر
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	الصفحات التي يفحصها TicketWatch. لإضافة صفحة، افتح نافذة TicketWatch، وانتقل إلى صفحة تذاكرك، وانقر «متابعة هذه الصفحة» (أو «تحديد الحالة»).
+Add a ticket...	إضافة تذكرة...
+Open	فتح
+Open in my browser	فتح في المتصفح
+Select a ticket in the list first.	حدّد تذكرة من القائمة أولاً.
+signed out	تم تسجيل الخروج
+can't reach the page	يتعذّر الوصول إلى الصفحة
+Pointed-at status	الحالة المحددة
+Auto-detected	اكتُشفت تلقائيًا
+Checking	الفحص
+How often and how TicketWatch looks at your tickets.	كم مرة وكيف يطّلع TicketWatch على تذاكرك.
+Every {0} minutes	كل {0} دقيقة
+Check every	افحص كل
+How often each ticket page is checked.	كم مرة تُفحص كل صفحة تذاكر.
+Vary the check time	تنويع وقت الفحص
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	يأتي كل فحص أبكر أو أبطأ بما يصل إلى دقيقتين، كي لا تكون الفحوص منتظمة كالآلة.
+Stops checking until you turn this off again.	يوقف الفحص حتى توقف هذا الخيار.
+While you're gaming	أثناء اللعب
+Wait while a full-screen game is running	الانتظار أثناء تشغيل لعبة بملء الشاشة
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	تنتظر الفحوص المجدولة حتى تخرج من اللعبة، ثم تعمل فورًا. «افحص الآن» يعمل دائمًا.
+Lighter checks	فحوص أخف
+The background browser skips images, fonts and video, so each check uses less data and CPU.	يتخطى المتصفح الخلفي الصور والخطوط والفيديو، فيستهلك كل فحص بيانات ومعالجًا أقل.
+Advanced	متقدم
+Keep a background browser open	إبقاء متصفح خلفي مفتوحًا
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	مطلوب فقط إذا كان موقع ما يسجّل خروجك بين الفحوص. يستخدم نحو 150 ميغابايت من الذاكرة.
+Alerts	التنبيهات
+How TicketWatch gets your attention on this PC.	كيف يلفت TicketWatch انتباهك على هذا الكمبيوتر.
+When a ticket changes	عند تغيّر تذكرة
+Windows notification	إشعار Windows
+Always on, so you never miss a change.	مفعّل دائمًا، كي لا يفوتك أي تغيير.
+Always on	مفعّل دائمًا
+Notifications with buttons	إشعارات بأزرار
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	زرّا «فتح التذكرة» و«فتح في المتصفح»، وتبقى في مركز الإشعارات. يتطلب تثبيت TicketWatch (التثبيت والتطبيق)؛ وإلا تُستخدم الفقاعة التقليدية.
+Also alert on new replies and updates	التنبيه أيضًا عند الردود والتحديثات الجديدة
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	عندما تتغيّر تفاصيل التذكرة (مثل تاريخ آخر تحديث أو عدد الردود) مع بقاء حالتها كما هي.
+Alert on new replies and updates	التنبيه عند الردود والتحديثات الجديدة
+Play a sound	تشغيل صوت
+Play a sound when a ticket changes	تشغيل صوت عند تغيّر تذكرة
+Play	تشغيل
+Sound	الصوت
+Played when a ticket's status changes.	يُشغَّل عند تغيّر حالة تذكرة.
+After every check	بعد كل فحص
+Show a notification after every check	عرض إشعار بعد كل فحص
+Even when nothing changed - handy to know it's working.	حتى عندما لا يتغيّر شيء – مفيد لتعرف أنه يعمل.
+Notification after every check	إشعار بعد كل فحص
+Also play a sound	تشغيل صوت أيضًا
+Sound after every check	صوت بعد كل فحص
+Played after each check.	يُشغَّل بعد كل فحص.
+Volume and quiet hours	مستوى الصوت وساعات الهدوء
+Volume	مستوى الصوت
+For TicketWatch's sounds only.	لأصوات TicketWatch فقط.
+Quiet hours	ساعات الهدوء
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	لا أصوات ليلاً. تصل الإشعارات وتنبيهات الهاتف/Discord رغم ذلك.
+Quiet from	الهدوء من
+to	إلى
+Your own sound	صوتك الخاص
+Custom sound file	ملف صوت مخصص
+Choose .wav file...	اختيار ملف .wav...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	لم يتم اختيار ملف. اختر ملفًا، ثم حدّد «ملف .wav مخصص» كصوت في الأعلى.
+WAV sound	صوت WAV
+Choose an alert sound	اختر صوت تنبيه
+Phone & Discord	الهاتف وDiscord
+Get alerts away from your PC. Set up any of the services below - you only need one.	احصل على التنبيهات بعيدًا عن الكمبيوتر. أعدّ أيًّا من الخدمات أدناه – تكفي واحدة.
+Send an alert when...	إرسال تنبيه عندما...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	تصل التغييرات والمشكلات كتنبيهات عاجلة (مع إشارة)؛ والباقي يصل بهدوء.
+A ticket's status changes	تتغيّر حالة تذكرة
+Alert when a status changes	التنبيه عند تغيّر الحالة
+There's a problem	تحدث مشكلة
+Signed out, or a page can't be reached.	تم تسجيل الخروج، أو يتعذّر الوصول إلى صفحة.
+Alert on problems	التنبيه عند المشكلات
+Alert after every check	التنبيه بعد كل فحص
+Once a day: 'still watching'	مرة يوميًا: «لا يزال يتابع»
+Daily still-watching message	رسالة يومية «لا يزال يتابع»
+Daily message time	وقت الرسالة اليومية
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	في خادم تملكه: تعديل القناة > عمليات التكامل > خطافات الويب > خطاف ويب جديد > نسخ رابط خطاف الويب. للإشارة إليك، معرّف المستخدم: إعدادات المستخدم > متقدم > وضع المطوّر، ثم انقر بزر الماوس الأيمن على اسمك > نسخ معرّف المستخدم.
+Webhook address	عنوان خطاف الويب
+Your user ID (to ping you)	معرّف المستخدم (للإشارة إليك)
+Send a test message	إرسال رسالة تجريبية
+Test Discord	اختبار Discord
+ntfy (free phone notifications)	ntfy (إشعارات هاتف مجانية)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	ثبّت تطبيق ntfy، واشترك في موضوع باسم لا يعرفه غيرك، وأدخله هنا.
+Server	الخادم
+Topic	الموضوع
+What's ntfy?	ما هو ntfy؟
+Test ntfy	اختبار ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	أنشئ بوتًا عبر @BotFather، وأرسل رسالة إلى البوت، ثم أدخل رمز البوت ومعرّف المحادثة.
+Bot token	رمز البوت
+Chat ID	معرّف المحادثة
+How?	كيف؟
+Test Telegram	اختبار Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	تطبيق مدفوع مع فترة تجريبية مجانية. استخدم مفتاح المستخدم ورمز تطبيق تنشئه على pushover.net.
+User key	مفتاح المستخدم
+App token	رمز التطبيق
+pushover.net	pushover.net
+Test Pushover	اختبار Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	احتفظ بهذه العناوين والمفاتيح سرًا – أي شخص يملكها يمكنه إرسال رسائل إليك.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	يجب أن يبدو خطاف Discord هكذا https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	معرّف مستخدم Discord رقم من 17 إلى 20 خانة.
+The ntfy server should be an https:// address (default https://ntfy.sh).	يجب أن يكون خادم ntfy عنوان https:// (الافتراضي https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	يمكن أن يحتوي موضوع ntfy على أحرف وأرقام و- و_ فقط (حتى 64).
+Telegram needs both the bot token and the chat ID.	يحتاج Telegram إلى رمز البوت ومعرّف المحادثة معًا.
+That doesn't look like a Telegram bot token (123456:ABC...).	لا يبدو هذا رمز بوت Telegram (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	معرّف محادثة Telegram رقم (أو @اسم_القناة).
+Pushover needs both your user key and an app token.	يحتاج Pushover إلى مفتاح المستخدم ورمز تطبيق.
+A Pushover user key is 30 letters and numbers.	مفتاح مستخدم Pushover يتكون من 30 حرفًا ورقمًا.
+A Pushover app token is 30 letters and numbers.	رمز تطبيق Pushover يتكون من 30 حرفًا ورقمًا.
+Fill in the {0} details first.	املأ بيانات {0} أولاً.
+Check your phone/Discord - a test message should have arrived.	تحقّق من هاتفك/Discord – يُفترض أن رسالة تجريبية قد وصلت.
+TicketWatch - test	TicketWatch – اختبار
+Install & app	التثبيت والتطبيق
+Install	تثبيت
+Install TicketWatch on this PC	تثبيت TicketWatch على هذا الكمبيوتر
+Start with Windows	التشغيل مع Windows
+TicketWatch starts quietly in the system tray when you sign in.	يبدأ TicketWatch بهدوء في علبة النظام عند تسجيل الدخول.
+Always show the icon in the system tray	إظهار الأيقونة دائمًا في علبة النظام
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	يبقي أيقونة TicketWatch بجوار الساعة بدل إخفائها تحت السهم ^. في Windows 11؛ وفي Windows 10 اسحب الأيقونة من منطقة ^ إلى شريط المهام.
+Always show the tray icon	إظهار أيقونة العلبة دائمًا
+Desktop shortcut	اختصار على سطح المكتب
+Appearance	المظهر
+Same as Windows	مثل Windows
+Light	فاتح
+Dark	داكن
+Theme	السمة
+Light or dark windows.	نوافذ فاتحة أو داكنة.
+Same as Windows ({0})	مثل Windows ({0})
+Language	اللغة
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	لنوافذ TicketWatch وقوائمه وتنبيهاته. يُعاد تشغيل TicketWatch لتغييرها.
+Updates	التحديثات
+Check for updates	التحقق من التحديثات
+Check for a new version once a day	التحقق من إصدار جديد مرة يوميًا
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	يسأل GitHub عن أحدث إصدار من {0}. لا يُرسَل أي شيء آخر. عند توفر إصدار، انقر الإشعار للتحديث.
+Not available in this build.	غير متاح في هذا البناء.
+You have version {0}	لديك الإصدار {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	تُنزَّل التحديثات من GitHub ويُتحقق منها بمجموع SHA-256 الخاص بالإصدار قبل استخدامها.
+Your data	بياناتك
+Settings, history and log	الإعدادات والسجل وملف السجل
+Open folder	فتح المجلد
+Open log	فتح ملف السجل
+Saved logins	تسجيلات الدخول المحفوظة
+Sign-ins to support sites, kept in {0}.	تسجيلات الدخول إلى مواقع الدعم، محفوظة في {0}.
+Log out of all sites...	تسجيل الخروج من كل المواقع...
+Free and open source (MIT licence).	مجاني ومفتوح المصدر (رخصة MIT).
+Project page	صفحة المشروع
+Installed on this PC	مثبّت على هذا الكمبيوتر
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	في {0}، مع اختصار في قائمة ابدأ. لإزالته، استخدم «إلغاء التثبيت» هنا أو إعدادات Windows > التطبيقات.
+Uninstall...	إلغاء التثبيت...
+Installed copy found	تم العثور على نسخة مثبّتة
+Version {0} is installed in {1}, but you're running a copy from {2}.	الإصدار {0} مثبّت في {1}، لكنك تشغّل نسخة من {2}.
+Update it to this version?	تحديثها إلى هذا الإصدار؟
+Switch to the installed copy?	التبديل إلى النسخة المثبّتة؟
+Switch	تبديل
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	ينسخ TicketWatch إلى {0} ويضيفه إلى قائمة ابدأ، ليستمر في العمل إذا نقلت هذا الملف المنزّل أو حذفته. لا حاجة لصلاحيات المسؤول.
+History	السجل
+Each ticket's status over time, newest activity first.	حالة كل تذكرة عبر الزمن، الأحدث نشاطًا أولاً.
+Refresh	تحديث العرض
+Open full log	فتح ملف السجل كاملاً
+No status history yet. It fills in as TicketWatch checks your tickets.	لا يوجد سجل حالات بعد. سيمتلئ مع فحص TicketWatch لتذاكرك.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	اختر أولاً ملف .wav لـ «ملف .wav مخصص» (ضمن صوتك الخاص).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	ساعات الهدوء تبدأ وتنتهي في الوقت نفسه. اختر أوقاتًا مختلفة، أو أوقف ساعات الهدوء.
+TicketWatch - report a detection problem	TicketWatch – الإبلاغ عن مشكلة في التعرّف
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	هذا كل ما يحتويه التقرير: بنية الصفحة وأي كلمات حالة. تُستبدل الأسماء وعناوين البريد ونصوص الرسائل وأرقام التذاكر بعناصر نائبة. لا يُرسل شيء تلقائيًا – انسخه والصقه في issue إن كنت راضيًا عنه.
+Copy to clipboard	نسخ إلى الحافظة
+Copied	تم النسخ
+Copy and open a GitHub issue	نسخ وفتح issue على GitHub
+Close	إغلاق
+Log in, then click My tickets (top right).	سجّل الدخول، ثم انقر «تذاكري» (أعلى اليمين).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	سجّل الدخول، ثم افتح «تذاكري». تُعرض التذاكر حسب موقع دعم كل لعبة.
+Sign in, then open View my help requests.	سجّل الدخول، ثم افتح «عرض طلبات المساعدة».
+Sign in, then click My requests (envelope icon, top right).	سجّل الدخول، ثم انقر «طلباتي» (أيقونة الظرف، أعلى اليمين).
+Sign in to see My cases.	سجّل الدخول لترى «حالاتي».
+Sign in, open the menu (top left) > My Dashboard > Tickets.	سجّل الدخول، وافتح القائمة (أعلى اليسار) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	سجّل الدخول، ثم افتح حالاتك / سجل الدعم.
+Sign in, then open your cases or appeal status.	سجّل الدخول، ثم افتح حالاتك أو حالة الطعن.
+Sign in, then open your support requests.	سجّل الدخول، ثم افتح طلبات الدعم الخاصة بك.
+Sign in, then open My Tickets.	سجّل الدخول، ثم افتح «تذاكري».
+Sign in, then open your requests.	سجّل الدخول، ثم افتح طلباتك.
+Sign in to see My activities / requests.	سجّل الدخول لترى «أنشطتي / طلباتي».
+Sign in, then open your tickets.	سجّل الدخول، ثم افتح تذاكرك.
+Type or paste the address of the page that lists your tickets.	اكتب أو الصق عنوان الصفحة التي تعرض تذاكرك.
+EU customer service	خدمة العملاء في الاتحاد الأوروبي
+Cork, Ireland	كورك، أيرلندا
+Americas customer service	خدمة العملاء في الأمريكتين
+Austin, TX	أوستن، تكساس
+EMEA HQ & player support	مقر EMEA ودعم اللاعبين
+Dublin, Ireland	دبلن، أيرلندا
+HQ	المقر الرئيسي
+Los Angeles, CA	لوس أنجلوس، كاليفورنيا
+Valve HQ	مقر Valve
+Bellevue, WA	بلفيو، واشنطن
+Cary, NC	كاري، كارولاينا الشمالية
+European customer experience centre	مركز تجربة العملاء الأوروبي
+Galway, Ireland	غالواي، أيرلندا
+customer experience centre	مركز تجربة العملاء
+customer experience (HQ)	تجربة العملاء (المقر)
+New York, NY	نيويورك
+EMEA customer relationship centre	مركز علاقات العملاء EMEA
+Newcastle, UK	نيوكاسل، المملكة المتحدة
+customer relationship centre	مركز علاقات العملاء
+player support	دعم اللاعبين
+El Segundo, CA	إل سيغوندو، كاليفورنيا
+Microsoft HQ	مقر Microsoft
+Redmond, WA	ريدموند، واشنطن
+Rockville, MD	روكفيل، ماريلاند
+San Francisco, CA	سان فرانسيسكو، كاليفورنيا
+Cambridge, UK	كامبريدج، المملكة المتحدة
+Any other site...	موقع آخر...
+(no sound)	(بلا صوت)
+Custom .wav file	ملف .wav مخصص
+Ship's fog horn	بوق الضباب للسفن
+Ship's bell	جرس السفينة
+Klaxon (a-oo-ga)	بوق كلاكسون (آ-وو-غا)
+Two-tone siren	صفارة إنذار بنغمتين
+Alarm clock	منبّه
+Gong	صنج
+Retro game jingle	نغمة ألعاب قديمة
+Gentle chime	رنين هادئ
+this release doesn't include TicketWatch.exe and its checksum file	هذا الإصدار لا يتضمن TicketWatch.exe وملف المجموع الاختباري الخاص به
+the release's checksum file couldn't be read	تعذّرت قراءة ملف المجموع الاختباري للإصدار
+the download didn't match the release's checksum, so it wasn't used	الملف المنزّل لا يطابق المجموع الاختباري للإصدار، لذا لم يُستخدم
+the download isn't a TicketWatch program	الملف المنزّل ليس برنامج TicketWatch
+the download's version ({0}) doesn't match the release ({1})	إصدار الملف المنزّل ({0}) لا يطابق الإصدار المنشور ({1})
+Set up TicketWatch	إعداد TicketWatch
+Welcome to TicketWatch	مرحبًا بك في TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	يقيم TicketWatch في علبة النظام بجوار الساعة، ويفحص تذاكر الدعم الخاصة بك في الخلفية. اختر طريقة إعداده – يمكنك تغيير كل ذلك لاحقًا من الإعدادات > التثبيت والتطبيق.
+Install on this PC	التثبيت على هذا الكمبيوتر
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	ينسخ TicketWatch إلى مجلد المستخدم ويضيفه إلى قائمة ابدأ، ليستمر في العمل إذا نقلت هذا الملف المنزّل أو حذفته. لا حاجة لصلاحيات المسؤول.
+Starts quietly in the tray when you sign in.	يبدأ بهدوء في العلبة عند تسجيل الدخول.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	بجوار الساعة، لا مخفية تحت السهم ^ (Windows 11).
+Set up	إعداد
+Not now	ليس الآن
+unknown error	خطأ غير معروف
+{0}: new reply or update (still {1}) - now shows {2}	{0}: ردّ أو تحديث جديد (لا تزال {1}) – تعرض الآن {2}
+{0}: new reply or update (still {1})	{0}: ردّ أو تحديث جديد (لا تزال {1})
+New ticket {0}: {1}	تذكرة جديدة {0}: {1}
+{0} is no longer listed (closed or archived?)	لم تعد {0} مدرجة (مغلقة أم مؤرشفة؟)

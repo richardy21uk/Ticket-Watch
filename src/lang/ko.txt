@@ -1,0 +1,415 @@
+# TicketWatch - 한국어 (ko). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch가 {0}(으)로 업데이트되었습니다
+See what's new in Settings > Install & app.	새로운 기능은 설정 > 설치 및 앱에서 확인하세요.
+TicketWatch is installed	TicketWatch가 설치되었습니다
+Find it in the Start menu. You can delete the copy you downloaded.	시작 메뉴에서 찾을 수 있습니다. 다운로드한 사본은 삭제해도 됩니다.
+{0}: time unavailable	{0}: 시간을 알 수 없음
+same as you	내 시간과 같음
+{0}h behind you	나보다 {0}시간 늦음
+{0}h ahead of you	나보다 {0}시간 빠름
+Choose a support site in 'Go to' to see the local time where its support team works.	'이동'에서 지원 사이트를 선택하면 지원팀의 현지 시간을 볼 수 있습니다.
+Checking is paused.\n\nResume checking and check now?	확인이 일시 중지되었습니다.\n\n다시 시작하고 지금 확인할까요?
+Already checking - results in a moment.	이미 확인 중입니다. 곧 결과가 나옵니다.
+{0}: can't check right now ({1}). Will keep trying.	{0}: 지금은 확인할 수 없습니다({1}). 계속 시도합니다.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: 로그아웃되었습니다. 여기를 클릭해 로그인한 다음 창을 닫으세요.
+{0}: signed in again - watching.	{0}: 다시 로그인됨 - 지켜보는 중.
+{0}: checking works again.	{0}: 확인이 다시 작동합니다.
+Open ticket	티켓 열기
+Open in browser	브라우저에서 열기
+Stop watching	그만 지켜보기
+It's closed - you can stop watching it from the tray menu.	종료된 티켓입니다. 트레이 메뉴에서 그만 지켜볼 수 있습니다.
+New reply or update on your ticket	티켓에 새 답변 또는 업데이트가 있습니다
+Ticket status changed!	티켓 상태가 변경되었습니다!
+Click to open.	클릭하여 열기.
+Sign in	로그인
+TicketWatch needs attention	TicketWatch를 확인해 주세요
+TicketWatch is watching	TicketWatch가 지켜보는 중
+Checking every {0} minutes.	{0}분마다 확인합니다.
+TicketWatch is back to normal	TicketWatch가 정상으로 돌아왔습니다
+Checked at {0} - no change	{0}에 확인 - 변경 없음
+Checked at {0}	{0}에 확인
+Tip: alerts on your phone	팁: 휴대폰으로 알림 받기
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch는 티켓이 바뀌면 휴대폰으로 알릴 수 있습니다(ntfy, Telegram, Pushover 또는 Discord).\n트레이 아이콘을 마우스 오른쪽 버튼으로 클릭 > 설정... > 휴대폰 및 Discord.
+No tickets listed	목록에 티켓이 없습니다
+No ticket status found	티켓 상태를 찾을 수 없습니다
+Example ticket: Open -> Answered  (TEST)	예시 티켓: 열림 -> 답변됨  (테스트)
+Example ticket	예시 티켓
+TEST	테스트
+Ticket status changed! (TEST)	티켓 상태가 변경되었습니다! (테스트)
+This is only a test - nothing really changed.	테스트일 뿐입니다. 실제로 바뀐 것은 없습니다.
+TEST - Ticket status changed!	테스트 - 티켓 상태가 변경되었습니다!
+{0}: signed out - open to log in	{0}: 로그아웃됨 - 열어서 로그인하세요
+{0}: can't reach the page	{0}: 페이지에 연결할 수 없음
+not checked yet	아직 확인하지 않음
+Nothing watched yet.	아직 지켜보는 것이 없습니다.
+never	없음
+unknown	알 수 없음
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	아직 지켜보는 것이 없습니다: '이동'에서 지원 사이트를 선택하고 로그인한 다음 티켓을 열고 '이 페이지 지켜보기'를 클릭하세요.
+PAUSED	일시 중지됨
+Last checked: {0}	마지막 확인: {0}
+checking now...	지금 확인 중...
+TicketWatch test	TicketWatch 테스트
+Alerts are working.	알림이 작동합니다.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	휴대폰이나 Discord 알림이 아직 설정되지 않았습니다.\n\n설정... > 휴대폰 및 Discord에서 추가하세요.
+Test alert	테스트 알림
+Checking is PAUSED.	확인이 일시 중지되었습니다.
+TicketWatch is still watching	TicketWatch가 계속 지켜보고 있습니다
+Last checked {0}	마지막 확인 {0}
+TicketWatch {0} is available	TicketWatch {0}을(를) 사용할 수 있습니다
+Click to update now - it takes a few seconds and keeps your tickets and settings.	클릭하여 지금 업데이트 - 몇 초면 되며 티켓과 설정은 그대로 유지됩니다.
+Update now	지금 업데이트
+What's new	새로운 기능
+Couldn't reach GitHub to check for updates. Try again later.	업데이트를 확인하기 위해 GitHub에 연결할 수 없습니다. 나중에 다시 시도하세요.
+You have the latest version ({0}).	최신 버전({0})을 사용 중입니다.
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	TicketWatch를 {0}에서 {1}(으)로 지금 업데이트할까요?\n\nTicketWatch가 다시 시작됩니다. 티켓, 로그인, 설정은 유지됩니다.
+Updating TicketWatch	TicketWatch 업데이트 중
+Downloading version {0}...	버전 {0} 다운로드 중...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	업데이트를 자동으로 설치할 수 없습니다:\n{0}\n\n대신 다운로드 페이지를 열까요?
+My tickets	내 티켓
+Stop watching "{0}"?\n\nIts ticket history is kept.	"{0}" 지켜보기를 그만할까요?\n\n티켓 기록은 유지됩니다.
+New name for this watched ticket:	지켜보는 이 티켓의 새 이름:
+TicketWatch - rename	TicketWatch - 이름 바꾸기
+TicketWatch - paused	TicketWatch - 일시 중지됨
+TicketWatch - nothing watched yet	TicketWatch - 아직 지켜보는 것이 없음
+TicketWatch - please log in again	TicketWatch - 다시 로그인하세요
+CHANGED	변경됨
+Status	상태
+Last checked	마지막 확인
+Open TicketWatch	TicketWatch 열기
+Check now	지금 확인
+Watched tickets	지켜보는 티켓
+Test	테스트
+Simulate a status change	상태 변경 시뮬레이션
+Send a test alert to phone/Discord	휴대폰/Discord로 테스트 알림 보내기
+Play the alert sound	알림 소리 재생
+Pause checking	확인 일시 중지
+Settings...	설정...
+Ticket history	티켓 기록
+Update	업데이트
+Restart	다시 시작
+Exit	종료
+Nothing watched yet - open TicketWatch to add a ticket	아직 지켜보는 것이 없습니다 - TicketWatch를 열어 티켓을 추가하세요
+...and {0} more	...외 {0}개
+paused	일시 중지됨
+after the full-screen app closes	전체 화면 앱이 닫힌 후
+Last checked {0}  -  next {1}	마지막 확인 {0}  -  다음 {1}
+{0} is closed - stop watching?	{0}이(가) 종료되었습니다 - 그만 지켜볼까요?
+Stop watching "{0}"	"{0}" 그만 지켜보기
+Keep watching (don't ask again)	계속 지켜보기 (다시 묻지 않음)
+Open it	열기
+pointed-at status	지정한 상태
+Open in TicketWatch	TicketWatch에서 열기
+Open in my web browser	내 웹 브라우저에서 열기
+Rename...	이름 바꾸기...
+Add a ticket to watch...	지켜볼 티켓 추가...
+Watched tickets ({0})	지켜보는 티켓 ({0})
+Update to {0}...	{0}(으)로 업데이트...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	이 PC에 TicketWatch {0}이(가) 설치되어 있습니다.\n\n버전 {1}(으)로 업데이트할까요?
+TicketWatch couldn't be installed:\n\n{0}	TicketWatch를 설치할 수 없습니다:\n\n{0}
+Install settings updated.	설치 설정이 업데이트되었습니다.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	이 PC에서 TicketWatch를 제거할까요?\n\n프로그램, 시작 메뉴 및 바탕 화면 바로 가기, 시작 프로그램 항목이 제거됩니다.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	설정, 티켓 기록, 저장된 로그인도 삭제할까요?\n\nTicketWatch를 다시 설치할 때를 대비해 보관하려면 '아니요'를 선택하세요.
+Uninstall failed:\n\n{0}	제거하지 못했습니다:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch가 제거되었습니다. 이제 종료됩니다.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	모든 지원 사이트의 저장된 로그인을 지울까요?\n\nTicketWatch가 다시 시작되고 다시 로그인해야 합니다.
+Restart TicketWatch now to switch language?	언어를 바꾸기 위해 지금 TicketWatch를 다시 시작할까요?
+the background browser closed	백그라운드 브라우저가 닫혔습니다
+closing	종료 중
+couldn't find the status you pointed at (the page may have changed - point at it again)	지정한 상태를 찾을 수 없습니다 (페이지가 바뀌었을 수 있습니다 - 다시 지정하세요)
+the ticket list did not load	티켓 목록이 로드되지 않았습니다
+timed out loading the page	페이지 로드 시간이 초과되었습니다
+new reply or update	새 답변 또는 업데이트
+no longer listed ({0})	더 이상 목록에 없음 ({0})
+first seen {0}	처음 확인 {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	TicketWatch 설정 중 (처음 실행 시에만)...\n브라우저 구성 요소를 다운로드하고 있습니다.
+Watch your support tickets	지원 티켓을 지켜봅니다
+Watch this page	이 페이지 지켜보기
+Point at status	상태 지정
+Settings	설정
+Go to	이동
+Wrong or no tickets found? Report it	티켓이 틀리거나 없나요? 신고하기
+Couldn't start the browser:\n{0}	브라우저를 시작할 수 없습니다:\n{0}
+Choose a support site...	지원 사이트 선택...
+Watched: {0}	지켜보는 중: {0}
+Sign in: {0}	로그인: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	지원 티켓 목록 페이지의 주소 (또는 해당 지원 사이트의 로그인 페이지):
+TicketWatch - any site	TicketWatch - 다른 사이트
+Open your support site's ticket list first (use Go to).	먼저 지원 사이트의 티켓 목록을 여세요 ('이동' 사용).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	로그인 페이지로 보입니다. 먼저 로그인한 다음 티켓 목록 페이지를 여세요.
+Name for this in TicketWatch (shown in alerts):	TicketWatch에서 사용할 이름 (알림에 표시됨):
+TicketWatch - name	TicketWatch - 이름
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch가 이 페이지에서 티켓 상태를 스스로 찾지 못했습니다.\n\n'상태 지정'을 클릭한 다음 페이지에서 티켓 상태를 클릭하세요. 어떤 사이트에서도 작동합니다.
+Found 1 ticket:	티켓 1개를 찾았습니다:
+Found {0} tickets:	티켓 {0}개를 찾았습니다:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	이 페이지를 지켜볼까요?\n\n맞지 않으면 '아니요'를 클릭하고 '상태 지정'을 사용하세요.
+Couldn't read this page: {0}	이 페이지를 읽을 수 없습니다: {0}
+Open the support page that TicketWatch has trouble with first.	먼저 TicketWatch가 문제를 겪는 지원 페이지를 여세요.
+Couldn't build the report: {0}	보고서를 만들 수 없습니다: {0}
+Click the status... (Esc cancels)	상태를 클릭하세요... (Esc로 취소)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	이 상태를 지켜볼까요?\n\n  "{0}"\n\n이 텍스트가 바뀌면 TicketWatch가 알려 드립니다.
+{0} ticket	{0} 티켓
+Couldn't use this page: {0}	이 페이지를 사용할 수 없습니다: {0}
+Uninstall TicketWatch from this PC?	이 PC에서 TicketWatch를 제거할까요?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	먼저 TicketWatch를 종료한 다음(트레이 아이콘을 마우스 오른쪽 버튼으로 클릭 > 종료) 다시 제거하세요.
+TicketWatch has been uninstalled.	TicketWatch가 제거되었습니다.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch가 이미 실행 중입니다. 아이콘은 시스템 트레이의 시계 옆(또는 ^ 화살표 아래)에 있습니다.\n\n그 프로그램을 닫고 이 사본을 대신 시작할까요?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	실행 중인 TicketWatch가 닫히지 않았습니다 (이전 버전은 이 방법으로 닫을 수 없습니다).\n\n트레이 아이콘을 마우스 오른쪽 버튼으로 클릭하고 종료를 선택한 다음 이 사본을 다시 시작하세요.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch에는 Microsoft Edge WebView2 런타임이 필요하지만 설치되어 있지 않습니다.\n\n지금 다운로드 페이지를 열까요?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch를 시작할 수 없습니다:\n\n{0}\n\n자세한 내용은 {1}에 있습니다
+Open ticket page	티켓 페이지 열기
+{0}: sent	{0}: 보냄
+{0}: failed - {1}	{0}: 실패 - {1}
+the key/token was rejected ({0})	키/토큰이 거부되었습니다 ({0})
+this webhook doesn't exist any more (404)	이 웹후크는 더 이상 존재하지 않습니다 (404)
+not found - check the address/IDs (404)	찾을 수 없음 - 주소/ID를 확인하세요 (404)
+the service rejected the details - check them (400)	서비스가 입력 내용을 거부했습니다 - 확인하세요 (400)
+rate limited - too many messages (429)	전송 제한 - 메시지가 너무 많습니다 (429)
+TicketWatch settings	TicketWatch 설정
+Settings  -  version {0}	설정  -  버전 {0}
+Save	저장
+Cancel	취소
+Clear	지우기
+Name	이름
+Site	사이트
+How	방식
+Tickets	티켓
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	TicketWatch가 확인하는 페이지입니다. 추가하려면 TicketWatch 창을 열고 티켓 페이지로 이동한 다음 '이 페이지 지켜보기'(또는 '상태 지정')를 클릭하세요.
+Add a ticket...	티켓 추가...
+Open	열기
+Open in my browser	내 브라우저에서 열기
+Select a ticket in the list first.	먼저 목록에서 티켓을 선택하세요.
+signed out	로그아웃됨
+can't reach the page	페이지에 연결할 수 없음
+Pointed-at status	지정한 상태
+Auto-detected	자동 감지
+Checking	확인
+How often and how TicketWatch looks at your tickets.	TicketWatch가 티켓을 얼마나 자주, 어떻게 확인하는지 설정합니다.
+Every {0} minutes	{0}분마다
+Check every	확인 간격
+How often each ticket page is checked.	각 티켓 페이지를 확인하는 빈도입니다.
+Vary the check time	확인 시간 다양하게
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	각 확인이 최대 2분 일찍 또는 늦게 실행되어 기계처럼 규칙적이지 않게 합니다.
+Stops checking until you turn this off again.	이 설정을 끌 때까지 확인을 멈춥니다.
+While you're gaming	게임 중에는
+Wait while a full-screen game is running	전체 화면 게임 실행 중에는 기다리기
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	예약된 확인은 게임을 나갈 때까지 기다렸다가 바로 실행됩니다. '지금 확인'은 항상 실행됩니다.
+Lighter checks	가벼운 확인
+The background browser skips images, fonts and video, so each check uses less data and CPU.	백그라운드 브라우저가 이미지, 글꼴, 동영상을 건너뛰어 확인할 때마다 데이터와 CPU를 덜 사용합니다.
+Advanced	고급
+Keep a background browser open	백그라운드 브라우저 열어 두기
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	확인 사이에 사이트가 계속 로그아웃시킬 때만 필요합니다. 약 150MB의 메모리를 사용합니다.
+Alerts	알림
+How TicketWatch gets your attention on this PC.	이 PC에서 TicketWatch가 알리는 방식입니다.
+When a ticket changes	티켓이 바뀌면
+Windows notification	Windows 알림
+Always on, so you never miss a change.	항상 켜져 있어 변경 사항을 놓치지 않습니다.
+Always on	항상 켜짐
+Notifications with buttons	버튼이 있는 알림
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	'티켓 열기'와 '브라우저에서 열기' 버튼이 있고 알림 센터에 남습니다. TicketWatch 설치가 필요합니다(설치 및 앱). 그렇지 않으면 기존 풍선 알림을 사용합니다.
+Also alert on new replies and updates	새 답변 및 업데이트도 알림
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	상태는 그대로지만 티켓의 세부 정보(마지막 업데이트 날짜, 답변 수 등)가 바뀔 때.
+Alert on new replies and updates	새 답변 및 업데이트 알림
+Play a sound	소리 재생
+Play a sound when a ticket changes	티켓이 바뀌면 소리 재생
+Play	재생
+Sound	소리
+Played when a ticket's status changes.	티켓 상태가 바뀌면 재생됩니다.
+After every check	매번 확인 후
+Show a notification after every check	확인할 때마다 알림 표시
+Even when nothing changed - handy to know it's working.	아무것도 바뀌지 않아도 표시 - 작동 중인지 알기 좋습니다.
+Notification after every check	확인할 때마다 알림
+Also play a sound	소리도 재생
+Sound after every check	확인할 때마다 소리
+Played after each check.	확인할 때마다 재생됩니다.
+Volume and quiet hours	볼륨 및 방해 금지 시간
+Volume	볼륨
+For TicketWatch's sounds only.	TicketWatch 소리에만 적용됩니다.
+Quiet hours	방해 금지 시간
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	밤에는 소리를 내지 않습니다. 알림과 휴대폰/Discord 알림은 계속 도착합니다.
+Quiet from	시작
+to	종료
+Your own sound	나만의 소리
+Custom sound file	사용자 지정 소리 파일
+Choose .wav file...	.wav 파일 선택...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	선택한 파일이 없습니다. 파일을 선택한 다음 위에서 소리로 '사용자 지정 .wav 파일'을 선택하세요.
+WAV sound	WAV 소리
+Choose an alert sound	알림 소리 선택
+Phone & Discord	휴대폰 및 Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	PC에서 떨어져 있어도 알림을 받으세요. 아래 서비스 중 하나만 설정하면 됩니다.
+Send an alert when...	다음 경우에 알림 보내기...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	변경 및 문제는 긴급 알림(멘션 포함)으로, 나머지는 조용히 도착합니다.
+A ticket's status changes	티켓 상태가 바뀔 때
+Alert when a status changes	상태가 바뀌면 알림
+There's a problem	문제가 있을 때
+Signed out, or a page can't be reached.	로그아웃되었거나 페이지에 연결할 수 없습니다.
+Alert on problems	문제 발생 시 알림
+Alert after every check	확인할 때마다 알림
+Once a day: 'still watching'	하루 한 번: '계속 지켜보는 중'
+Daily still-watching message	매일 '계속 지켜보는 중' 메시지
+Daily message time	매일 메시지 시간
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	내가 소유한 서버에서: 채널 편집 > 연동 > 웹후크 > 새 웹후크 > 웹후크 URL 복사. 멘션용 사용자 ID: 사용자 설정 > 고급 > 개발자 모드, 그런 다음 이름을 마우스 오른쪽 버튼으로 클릭 > 사용자 ID 복사.
+Webhook address	웹후크 주소
+Your user ID (to ping you)	사용자 ID (멘션용)
+Send a test message	테스트 메시지 보내기
+Test Discord	Discord 테스트
+ntfy (free phone notifications)	ntfy (무료 휴대폰 알림)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	ntfy 앱을 설치하고 나만 아는 주제 이름을 구독한 다음 여기에 입력하세요.
+Server	서버
+Topic	주제
+What's ntfy?	ntfy란?
+Test ntfy	ntfy 테스트
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	@BotFather로 봇을 만들고 봇에게 메시지를 보낸 다음 봇 토큰과 채팅 ID를 입력하세요.
+Bot token	봇 토큰
+Chat ID	채팅 ID
+How?	방법?
+Test Telegram	Telegram 테스트
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	무료 체험이 있는 유료 앱입니다. 사용자 키와 pushover.net에서 만든 애플리케이션 토큰을 사용하세요.
+User key	사용자 키
+App token	앱 토큰
+pushover.net	pushover.net
+Test Pushover	Pushover 테스트
+Keep these addresses and keys private - anyone with them can send messages to you.	이 주소와 키는 비공개로 유지하세요. 이를 가진 사람은 누구나 메시지를 보낼 수 있습니다.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Discord 웹후크는 https://discord.com/api/webhooks/123.../abc... 형식이어야 합니다.
+A Discord user ID is a 17-20 digit number.	Discord 사용자 ID는 17~20자리 숫자입니다.
+The ntfy server should be an https:// address (default https://ntfy.sh).	ntfy 서버는 https:// 주소여야 합니다 (기본값 https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	ntfy 주제에는 영문자, 숫자, - 및 _만 사용할 수 있습니다 (최대 64자).
+Telegram needs both the bot token and the chat ID.	Telegram에는 봇 토큰과 채팅 ID가 모두 필요합니다.
+That doesn't look like a Telegram bot token (123456:ABC...).	Telegram 봇 토큰으로 보이지 않습니다 (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	Telegram 채팅 ID는 숫자(또는 @채널이름)입니다.
+Pushover needs both your user key and an app token.	Pushover에는 사용자 키와 앱 토큰이 모두 필요합니다.
+A Pushover user key is 30 letters and numbers.	Pushover 사용자 키는 영문자와 숫자 30자입니다.
+A Pushover app token is 30 letters and numbers.	Pushover 앱 토큰은 영문자와 숫자 30자입니다.
+Fill in the {0} details first.	먼저 {0} 정보를 입력하세요.
+Check your phone/Discord - a test message should have arrived.	휴대폰/Discord를 확인하세요. 테스트 메시지가 도착했을 것입니다.
+TicketWatch - test	TicketWatch - 테스트
+Install & app	설치 및 앱
+Install	설치
+Install TicketWatch on this PC	이 PC에 TicketWatch 설치
+Start with Windows	Windows 시작 시 실행
+TicketWatch starts quietly in the system tray when you sign in.	로그인하면 TicketWatch가 시스템 트레이에서 조용히 시작됩니다.
+Always show the icon in the system tray	시스템 트레이에 항상 아이콘 표시
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	TicketWatch 아이콘을 ^ 화살표 아래에 숨기지 않고 시계 옆에 둡니다. Windows 11용. Windows 10에서는 아이콘을 ^ 영역에서 작업 표시줄로 끌어 놓으세요.
+Always show the tray icon	트레이 아이콘 항상 표시
+Desktop shortcut	바탕 화면 바로 가기
+Appearance	모양
+Same as Windows	Windows와 동일
+Light	밝게
+Dark	어둡게
+Theme	테마
+Light or dark windows.	밝은 창 또는 어두운 창.
+Same as Windows ({0})	Windows와 동일 ({0})
+Language	언어
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	TicketWatch의 창, 메뉴, 알림에 사용됩니다. 바꾸면 TicketWatch가 다시 시작됩니다.
+Updates	업데이트
+Check for updates	업데이트 확인
+Check for a new version once a day	하루 한 번 새 버전 확인
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	GitHub에 {0}의 최신 릴리스를 묻습니다. 그 외에는 아무것도 보내지 않습니다. 새 버전이 있으면 알림을 클릭해 업데이트하세요.
+Not available in this build.	이 빌드에서는 사용할 수 없습니다.
+You have version {0}	현재 버전 {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	업데이트는 GitHub에서 다운로드되며 사용 전에 릴리스의 SHA-256 체크섬으로 확인됩니다.
+Your data	내 데이터
+Settings, history and log	설정, 기록 및 로그
+Open folder	폴더 열기
+Open log	로그 열기
+Saved logins	저장된 로그인
+Sign-ins to support sites, kept in {0}.	지원 사이트 로그인 정보, {0}에 보관됩니다.
+Log out of all sites...	모든 사이트에서 로그아웃...
+Free and open source (MIT licence).	무료 오픈 소스 (MIT 라이선스).
+Project page	프로젝트 페이지
+Installed on this PC	이 PC에 설치됨
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	{0}에 있으며 시작 메뉴 바로 가기가 있습니다. 제거하려면 여기서 제거를 누르거나 Windows 설정 > 앱을 사용하세요.
+Uninstall...	제거...
+Installed copy found	설치된 사본 발견
+Version {0} is installed in {1}, but you're running a copy from {2}.	버전 {0}이(가) {1}에 설치되어 있지만 {2}의 사본을 실행 중입니다.
+Update it to this version?	이 버전으로 업데이트할까요?
+Switch to the installed copy?	설치된 사본으로 전환할까요?
+Switch	전환
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	TicketWatch를 {0}에 복사하고 시작 메뉴에 추가하므로, 이 다운로드 파일을 옮기거나 삭제해도 계속 작동합니다. 관리자 권한이 필요 없습니다.
+History	기록
+Each ticket's status over time, newest activity first.	각 티켓의 시간별 상태, 최근 활동 순.
+Refresh	새로 고침
+Open full log	전체 로그 열기
+No status history yet. It fills in as TicketWatch checks your tickets.	아직 상태 기록이 없습니다. TicketWatch가 티켓을 확인하면서 채워집니다.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	먼저 '사용자 지정 .wav 파일'에 쓸 .wav 파일을 선택하세요 ('나만의 소리' 아래).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	방해 금지 시간의 시작과 끝이 같습니다. 다른 시간을 선택하거나 방해 금지 시간을 끄세요.
+TicketWatch - report a detection problem	TicketWatch - 감지 문제 신고
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	보고서에 포함되는 내용은 이것이 전부입니다: 페이지 구조와 상태 단어. 이름, 이메일 주소, 메시지 내용, 티켓 번호는 자리 표시자로 바뀝니다. 자동으로 보내지는 것은 없습니다. 괜찮다면 복사해서 이슈에 붙여 넣으세요.
+Copy to clipboard	클립보드에 복사
+Copied	복사됨
+Copy and open a GitHub issue	복사하고 GitHub 이슈 열기
+Close	닫기
+Log in, then click My tickets (top right).	로그인한 다음 오른쪽 위의 '내 티켓'을 클릭하세요.
+Sign in, then open My Tickets. Tickets are listed per game's support site.	로그인한 다음 '내 티켓'을 여세요. 티켓은 게임별 지원 사이트에 따라 나뉩니다.
+Sign in, then open View my help requests.	로그인한 다음 '내 도움 요청 보기'를 여세요.
+Sign in, then click My requests (envelope icon, top right).	로그인한 다음 '내 요청'(오른쪽 위 봉투 아이콘)을 클릭하세요.
+Sign in to see My cases.	로그인하면 '내 사례'를 볼 수 있습니다.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	로그인하고 메뉴(왼쪽 위) > My Dashboard > Tickets를 여세요.
+Sign in, then open your cases / support history.	로그인한 다음 사례 / 지원 기록을 여세요.
+Sign in, then open your cases or appeal status.	로그인한 다음 사례 또는 이의 제기 상태를 여세요.
+Sign in, then open your support requests.	로그인한 다음 지원 요청을 여세요.
+Sign in, then open My Tickets.	로그인한 다음 '내 티켓'을 여세요.
+Sign in, then open your requests.	로그인한 다음 요청을 여세요.
+Sign in to see My activities / requests.	로그인하면 '내 활동 / 요청'을 볼 수 있습니다.
+Sign in, then open your tickets.	로그인한 다음 티켓을 여세요.
+Type or paste the address of the page that lists your tickets.	티켓 목록 페이지의 주소를 입력하거나 붙여 넣으세요.
+EU customer service	EU 고객 서비스
+Cork, Ireland	코크, 아일랜드
+Americas customer service	미주 고객 서비스
+Austin, TX	오스틴, 텍사스
+EMEA HQ & player support	EMEA 본부 및 플레이어 지원
+Dublin, Ireland	더블린, 아일랜드
+HQ	본사
+Los Angeles, CA	로스앤젤레스, 캘리포니아
+Valve HQ	Valve 본사
+Bellevue, WA	벨뷰, 워싱턴
+Cary, NC	캐리, 노스캐롤라이나
+European customer experience centre	유럽 고객 경험 센터
+Galway, Ireland	골웨이, 아일랜드
+customer experience centre	고객 경험 센터
+customer experience (HQ)	고객 경험 (본사)
+New York, NY	뉴욕, 뉴욕
+EMEA customer relationship centre	EMEA 고객 관계 센터
+Newcastle, UK	뉴캐슬, 영국
+customer relationship centre	고객 관계 센터
+player support	플레이어 지원
+El Segundo, CA	엘세군도, 캘리포니아
+Microsoft HQ	Microsoft 본사
+Redmond, WA	레드먼드, 워싱턴
+Rockville, MD	록빌, 메릴랜드
+San Francisco, CA	샌프란시스코, 캘리포니아
+Cambridge, UK	케임브리지, 영국
+Any other site...	다른 사이트...
+(no sound)	(소리 없음)
+Custom .wav file	사용자 지정 .wav 파일
+Ship's fog horn	배 안개 경적
+Ship's bell	배 종소리
+Klaxon (a-oo-ga)	클랙슨 (아우가)
+Two-tone siren	2음 사이렌
+Alarm clock	자명종
+Gong	징
+Retro game jingle	레트로 게임 징글
+Gentle chime	부드러운 차임
+this release doesn't include TicketWatch.exe and its checksum file	이 릴리스에는 TicketWatch.exe와 체크섬 파일이 없습니다
+the release's checksum file couldn't be read	릴리스의 체크섬 파일을 읽을 수 없습니다
+the download didn't match the release's checksum, so it wasn't used	다운로드한 파일이 릴리스의 체크섬과 일치하지 않아 사용하지 않았습니다
+the download isn't a TicketWatch program	다운로드한 파일은 TicketWatch 프로그램이 아닙니다
+the download's version ({0}) doesn't match the release ({1})	다운로드한 버전({0})이 릴리스({1})와 일치하지 않습니다
+Set up TicketWatch	TicketWatch 설정
+Welcome to TicketWatch	TicketWatch에 오신 것을 환영합니다
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch는 시스템 트레이의 시계 옆에 있으면서 백그라운드에서 지원 티켓을 확인합니다. 설정 방법을 선택하세요. 나중에 설정 > 설치 및 앱에서 모두 바꿀 수 있습니다.
+Install on this PC	이 PC에 설치
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	TicketWatch를 사용자 폴더에 복사하고 시작 메뉴에 추가하므로, 이 다운로드 파일을 옮기거나 삭제해도 계속 작동합니다. 관리자 권한이 필요 없습니다.
+Starts quietly in the tray when you sign in.	로그인하면 트레이에서 조용히 시작됩니다.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	^ 화살표 아래에 숨기지 않고 시계 옆에 표시 (Windows 11).
+Set up	설정
+Not now	나중에
+unknown error	알 수 없는 오류
+{0}: new reply or update (still {1}) - now shows {2}	{0}: 새 답변 또는 업데이트 (상태는 여전히 {1}) - 현재 표시: {2}
+{0}: new reply or update (still {1})	{0}: 새 답변 또는 업데이트 (상태는 여전히 {1})
+New ticket {0}: {1}	새 티켓 {0}: {1}
+{0} is no longer listed (closed or archived?)	{0}이(가) 더 이상 목록에 없습니다 (종료 또는 보관?)

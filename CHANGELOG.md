@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.6.0
+
+- **TicketWatch speaks your language.** Every window, menu, notification and phone/Discord alert is now available in the same 22 languages it reads: English, German, French, Spanish, Portuguese, Italian, Polish, Dutch, Russian, Ukrainian, Turkish, Czech, Swedish, Danish, Norwegian, Finnish, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Thai and Arabic. It follows your Windows language; change it in Settings > Install & app > Language. Arabic windows read right to left. Days and dates use your language too.
+- Translations are new; improvements are welcome as a pull request to `src/lang/<language>.txt`.
+- The log stays in English, so it reads the same for everyone when reporting a problem.
+
 ## 3.5.2
 
 - **More languages.** Support pages are now read in 22 languages: English, German, French, Spanish, Portuguese, Italian, Polish, Dutch, plus Russian, Ukrainian, Turkish, Czech, Swedish, Danish, Norwegian, Finnish, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Thai and Arabic. That covers status words, closed/resolved, "... ago" times and today/yesterday, dates, column headings and error banners.

@@ -139,7 +139,7 @@ namespace TicketWatch
 
         static void CreateShortcut(string link, string target)
         {
-            try { ShellLink.Create(link, target, "Watch your support tickets"); return; }
+            try { ShellLink.Create(link, target, L.T("Watch your support tickets")); return; }
             catch (Exception ex) { Log.Write("Shortcut with app ID failed, using a plain one: " + ex.Message); }
             Type t = Type.GetTypeFromProgID("WScript.Shell");
             if (t == null) throw new InvalidOperationException("Windows Script Host isn't available");

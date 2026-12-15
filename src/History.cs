@@ -153,6 +153,14 @@ namespace TicketWatch
 
         /// <summary>Human timeline per ticket, newest activity first:
         /// "EU107708348 (Blizzard): Opened (first seen Sun 14 Dec 00:13) → Answered (Mon 14 Dec 09:12)"</summary>
+        const string ReplyNote = " (new reply or update)";   // saved in English; shown in the chosen language
+
+        static string Shown(string to)
+        {
+            return to != null && to.EndsWith(ReplyNote, StringComparison.Ordinal)
+                ? to.Substring(0, to.Length - ReplyNote.Length) + " (" + L.T("new reply or update") + ")" : to;
+        }
+
         public static List<string> Timelines(List<HistoryEvent> events)
         {
             var lines = new List<string>();
@@ -169,13 +177,13 @@ namespace TicketWatch
                 {
                     if (e.To == null)
                     {
-                        sb.Append(" → no longer listed (").Append(When(e.Time)).Append(")");
+                        sb.Append(" → ").Append(L.F("no longer listed ({0})", When(e.Time)));
                         last = null;
                         continue;
                     }
                     if (e.To == last) continue;   // repeated "first seen" after a restart
                     if (!first) sb.Append(" → ");
-                    sb.Append(e.To).Append(" (").Append(e.From == null && first ? "first seen " : "").Append(When(e.Time)).Append(")");
+                    sb.Append(Shown(e.To)).Append(" (").Append(e.From == null && first ? L.F("first seen {0}", When(e.Time)) : When(e.Time)).Append(")");
                     last = e.To;
                     first = false;
                 }
@@ -187,7 +195,7 @@ namespace TicketWatch
         static string When(DateTime t)
         {
             if (t.Kind == DateTimeKind.Utc) t = t.ToLocalTime();
-            return t.ToString("ddd d MMM HH:mm", CultureInfo.InvariantCulture);
+            return t.ToString("ddd d MMM HH:mm", L.Culture);
         }
     }
 }

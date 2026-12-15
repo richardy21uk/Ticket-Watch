@@ -1,0 +1,415 @@
+# TicketWatch - Norsk (nb). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch er oppdatert til {0}
+See what's new in Settings > Install & app.	Se nyhetene under Innstillinger > Installasjon og app.
+TicketWatch is installed	TicketWatch er installert
+Find it in the Start menu. You can delete the copy you downloaded.	Du finner det på Start-menyen. Du kan slette kopien du lastet ned.
+{0}: time unavailable	{0}: klokkeslett ikke tilgjengelig
+same as you	samme som deg
+{0}h behind you	{0} t bak deg
+{0}h ahead of you	{0} t foran deg
+Choose a support site in 'Go to' to see the local time where its support team works.	Velg en støtteside under «Gå til» for å se lokal tid der brukerstøtten jobber.
+Checking is paused.\n\nResume checking and check now?	Sjekking er satt på pause.\n\nFortsette og sjekke nå?
+Already checking - results in a moment.	Sjekker allerede – resultatet kommer straks.
+{0}: can't check right now ({1}). Will keep trying.	{0}: kan ikke sjekke akkurat nå ({1}). Fortsetter å prøve.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: du er logget ut. Klikk her, logg inn, og lukk så vinduet.
+{0}: signed in again - watching.	{0}: logget inn igjen – følger med.
+{0}: checking works again.	{0}: sjekking virker igjen.
+Open ticket	Åpne sak
+Open in browser	Åpne i nettleser
+Stop watching	Slutt å følge med
+It's closed - you can stop watching it from the tray menu.	Den er lukket – du kan slutte å følge med fra menyen i systemstatusfeltet.
+New reply or update on your ticket	Nytt svar eller oppdatering på saken din
+Ticket status changed!	Sakens status er endret!
+Click to open.	Klikk for å åpne.
+Sign in	Logg inn
+TicketWatch needs attention	TicketWatch trenger oppmerksomheten din
+TicketWatch is watching	TicketWatch følger med
+Checking every {0} minutes.	Sjekker hvert {0}. minutt.
+TicketWatch is back to normal	TicketWatch fungerer normalt igjen
+Checked at {0} - no change	Sjekket kl. {0} – ingen endring
+Checked at {0}	Sjekket kl. {0}
+Tip: alerts on your phone	Tips: varsler på telefonen
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch kan varsle telefonen din (ntfy, Telegram, Pushover eller Discord) når en sak endres.\nHøyreklikk på ikonet i systemstatusfeltet > Innstillinger... > Telefon og Discord.
+No tickets listed	Ingen saker i listen
+No ticket status found	Fant ingen saksstatus
+Example ticket: Open -> Answered  (TEST)	Eksempelsak: Åpen -> Besvart  (TEST)
+Example ticket	Eksempelsak
+TEST	TEST
+Ticket status changed! (TEST)	Sakens status er endret! (TEST)
+This is only a test - nothing really changed.	Dette er bare en test – ingenting er egentlig endret.
+TEST - Ticket status changed!	TEST – Sakens status er endret!
+{0}: signed out - open to log in	{0}: logget ut – åpne for å logge inn
+{0}: can't reach the page	{0}: kan ikke nå siden
+not checked yet	ikke sjekket ennå
+Nothing watched yet.	Ingenting følges ennå.
+never	aldri
+unknown	ukjent
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	Ingenting følges ennå: velg støttesiden din under «Gå til», logg inn, åpne sakene dine og klikk på «Følg med på denne siden».
+PAUSED	PAUSE
+Last checked: {0}	Sist sjekket: {0}
+checking now...	sjekker nå...
+TicketWatch test	TicketWatch-test
+Alerts are working.	Varslene virker.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	Ingen telefon- eller Discord-varsler er satt opp ennå.\n\nÅpne Innstillinger... > Telefon og Discord for å legge til ett.
+Test alert	Testvarsel
+Checking is PAUSED.	Sjekking er satt på PAUSE.
+TicketWatch is still watching	TicketWatch følger fortsatt med
+Last checked {0}	Sist sjekket {0}
+TicketWatch {0} is available	TicketWatch {0} er tilgjengelig
+Click to update now - it takes a few seconds and keeps your tickets and settings.	Klikk for å oppdatere nå – det tar noen sekunder, og sakene og innstillingene dine beholdes.
+Update now	Oppdater nå
+What's new	Nyheter
+Couldn't reach GitHub to check for updates. Try again later.	Fikk ikke kontakt med GitHub for å se etter oppdateringer. Prøv igjen senere.
+You have the latest version ({0}).	Du har nyeste versjon ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	Oppdatere TicketWatch fra {0} til {1} nå?\n\nTicketWatch starter på nytt. Saker, innlogginger og innstillinger beholdes.
+Updating TicketWatch	Oppdaterer TicketWatch
+Downloading version {0}...	Laster ned versjon {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	Oppdateringen kunne ikke installeres automatisk:\n{0}\n\nÅpne nedlastingssiden i stedet?
+My tickets	Mine saker
+Stop watching "{0}"?\n\nIts ticket history is kept.	Slutte å følge med på «{0}»?\n\nSakshistorikken beholdes.
+New name for this watched ticket:	Nytt navn på denne saken:
+TicketWatch - rename	TicketWatch – gi nytt navn
+TicketWatch - paused	TicketWatch – pause
+TicketWatch - nothing watched yet	TicketWatch – ingenting følges ennå
+TicketWatch - please log in again	TicketWatch – logg inn igjen
+CHANGED	ENDRET
+Status	Status
+Last checked	Sist sjekket
+Open TicketWatch	Åpne TicketWatch
+Check now	Sjekk nå
+Watched tickets	Fulgte saker
+Test	Test
+Simulate a status change	Simuler en statusendring
+Send a test alert to phone/Discord	Send et testvarsel til telefon/Discord
+Play the alert sound	Spill av varsellyden
+Pause checking	Sett sjekking på pause
+Settings...	Innstillinger...
+Ticket history	Sakshistorikk
+Update	Oppdater
+Restart	Start på nytt
+Exit	Avslutt
+Nothing watched yet - open TicketWatch to add a ticket	Ingenting følges ennå – åpne TicketWatch for å legge til en sak
+...and {0} more	...og {0} til
+paused	pause
+after the full-screen app closes	når fullskjermappen lukkes
+Last checked {0}  -  next {1}	Sist sjekket {0}  -  neste {1}
+{0} is closed - stop watching?	{0} er lukket – slutte å følge med?
+Stop watching "{0}"	Slutt å følge med på «{0}»
+Keep watching (don't ask again)	Fortsett å følge med (ikke spør igjen)
+Open it	Åpne den
+pointed-at status	utpekt status
+Open in TicketWatch	Åpne i TicketWatch
+Open in my web browser	Åpne i nettleseren min
+Rename...	Gi nytt navn...
+Add a ticket to watch...	Legg til en sak å følge med på...
+Watched tickets ({0})	Fulgte saker ({0})
+Update to {0}...	Oppdater til {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	TicketWatch {0} er installert på denne PC-en.\n\nOppdatere til versjon {1}?
+TicketWatch couldn't be installed:\n\n{0}	TicketWatch kunne ikke installeres:\n\n{0}
+Install settings updated.	Installasjonsinnstillingene er oppdatert.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	Avinstallere TicketWatch fra denne PC-en?\n\nProgrammet, snarveiene på Start-menyen og skrivebordet og oppstartsoppføringen fjernes.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	Slette også innstillingene, sakshistorikken og lagrede innlogginger?\n\nVelg Nei for å beholde dem i tilfelle du installerer TicketWatch igjen.
+Uninstall failed:\n\n{0}	Avinstalleringen mislyktes:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch er avinstallert. Det lukkes nå.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	Glemme lagrede innlogginger for alle støttesider?\n\nTicketWatch starter på nytt, og du må logge inn igjen.
+Restart TicketWatch now to switch language?	Starte TicketWatch på nytt nå for å bytte språk?
+the background browser closed	bakgrunnsnettleseren ble lukket
+closing	avslutter
+couldn't find the status you pointed at (the page may have changed - point at it again)	fant ikke statusen du pekte ut (siden kan ha endret seg – pek den ut igjen)
+the ticket list did not load	sakslisten ble ikke lastet inn
+timed out loading the page	tidsavbrudd under innlasting av siden
+new reply or update	nytt svar eller oppdatering
+no longer listed ({0})	ikke lenger i listen ({0})
+first seen {0}	først sett {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	Setter opp TicketWatch (bare første gang)...\nLaster ned nettleserkomponenten.
+Watch your support tickets	Følg med på brukerstøttesakene dine
+Watch this page	Følg med på denne siden
+Point at status	Pek ut status
+Settings	Innstillinger
+Go to	Gå til
+Wrong or no tickets found? Report it	Feil eller ingen saker funnet? Meld fra
+Couldn't start the browser:\n{0}	Kunne ikke starte nettleseren:\n{0}
+Choose a support site...	Velg en støtteside...
+Watched: {0}	Følges: {0}
+Sign in: {0}	Logg inn: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	Adressen til siden som viser støttesakene dine (eller innloggingssiden for den støttesiden):
+TicketWatch - any site	TicketWatch – hvilken som helst side
+Open your support site's ticket list first (use Go to).	Åpne først sakslisten på støttesiden din (bruk Gå til).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	Dette ser ut som en innloggingsside. Logg inn først, og åpne så siden som viser sakene dine.
+Name for this in TicketWatch (shown in alerts):	Navn i TicketWatch (vises i varsler):
+TicketWatch - name	TicketWatch – navn
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch fant ingen saksstatus på denne siden på egen hånd.\n\nKlikk på «Pek ut status», og klikk så på statusen til saken din på siden – det virker på alle sider.
+Found 1 ticket:	Fant 1 sak:
+Found {0} tickets:	Fant {0} saker:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	Følge med på denne siden?\n\nHvis det ikke stemmer, klikk Nei og bruk «Pek ut status» i stedet.
+Couldn't read this page: {0}	Kunne ikke lese siden: {0}
+Open the support page that TicketWatch has trouble with first.	Åpne først støttesiden TicketWatch har problemer med.
+Couldn't build the report: {0}	Kunne ikke lage rapporten: {0}
+Click the status... (Esc cancels)	Klikk på statusen... (Esc avbryter)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	Følge med på denne statusen?\n\n  «{0}»\n\nTicketWatch varsler deg når denne teksten endres.
+{0} ticket	{0}-sak
+Couldn't use this page: {0}	Kan ikke bruke siden: {0}
+Uninstall TicketWatch from this PC?	Avinstallere TicketWatch fra denne PC-en?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	Lukk TicketWatch først (høyreklikk på ikonet > Avslutt), og avinstaller så igjen.
+TicketWatch has been uninstalled.	TicketWatch er avinstallert.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch kjører allerede – ikonet er i systemstatusfeltet ved klokken (eller under ^-pilen).\n\nLukke det og starte denne kopien i stedet?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	TicketWatch som kjører ble ikke lukket (eldre versjoner kan ikke lukkes slik).\n\nHøyreklikk på ikonet, velg Avslutt, og start så denne kopien igjen.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch trenger Microsoft Edge WebView2 Runtime, som ikke er installert.\n\nÅpne nedlastingssiden nå?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch kunne ikke starte:\n\n{0}\n\nDetaljer finnes i {1}
+Open ticket page	Åpne saksiden
+{0}: sent	{0}: sendt
+{0}: failed - {1}	{0}: mislyktes – {1}
+the key/token was rejected ({0})	nøkkelen/tokenet ble avvist ({0})
+this webhook doesn't exist any more (404)	denne webhooken finnes ikke lenger (404)
+not found - check the address/IDs (404)	ikke funnet – sjekk adressen/ID-ene (404)
+the service rejected the details - check them (400)	tjenesten avviste opplysningene – sjekk dem (400)
+rate limited - too many messages (429)	begrenset – for mange meldinger (429)
+TicketWatch settings	TicketWatch-innstillinger
+Settings  -  version {0}	Innstillinger  -  versjon {0}
+Save	Lagre
+Cancel	Avbryt
+Clear	Tøm
+Name	Navn
+Site	Side
+How	Hvordan
+Tickets	Saker
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	Sidene TicketWatch sjekker. Legg til en ved å åpne TicketWatch-vinduet, gå til sakssiden din og klikke på Følg med på denne siden (eller Pek ut status).
+Add a ticket...	Legg til en sak...
+Open	Åpne
+Open in my browser	Åpne i nettleseren min
+Select a ticket in the list first.	Velg først en sak i listen.
+signed out	logget ut
+can't reach the page	kan ikke nå siden
+Pointed-at status	Utpekt status
+Auto-detected	Funnet automatisk
+Checking	Sjekking
+How often and how TicketWatch looks at your tickets.	Hvor ofte og hvordan TicketWatch ser på sakene dine.
+Every {0} minutes	Hvert {0}. minutt
+Check every	Sjekk hvert
+How often each ticket page is checked.	Hvor ofte hver sakside sjekkes.
+Vary the check time	Varier tidspunktet for sjekking
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	Hver sjekk skjer opptil 2 minutter tidligere eller senere, så sjekkene ikke blir robotaktig regelmessige.
+Stops checking until you turn this off again.	Slutter å sjekke til du slår dette av igjen.
+While you're gaming	Mens du spiller
+Wait while a full-screen game is running	Vent mens et spill i fullskjerm kjører
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	Planlagte sjekker venter til du forlater spillet, og kjører så med en gang. Sjekk nå kjører alltid.
+Lighter checks	Lettere sjekker
+The background browser skips images, fonts and video, so each check uses less data and CPU.	Bakgrunnsnettleseren hopper over bilder, skrifter og video, så hver sjekk bruker mindre data og CPU.
+Advanced	Avansert
+Keep a background browser open	Hold en bakgrunnsnettleser åpen
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	Trengs bare hvis en side logger deg ut mellom sjekkene. Bruker rundt 150 MB minne.
+Alerts	Varsler
+How TicketWatch gets your attention on this PC.	Hvordan TicketWatch fanger oppmerksomheten din på denne PC-en.
+When a ticket changes	Når en sak endres
+Windows notification	Windows-varsel
+Always on, so you never miss a change.	Alltid på, så du aldri går glipp av en endring.
+Always on	Alltid på
+Notifications with buttons	Varsler med knapper
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	Knappene Åpne sak og Åpne i nettleser, lagret i varslingssenteret. Krever installert TicketWatch (Installasjon og app); ellers brukes den klassiske ballongen.
+Also alert on new replies and updates	Varsle også om nye svar og oppdateringer
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	Når detaljene i en sak endres (som dato for siste oppdatering eller antall svar), men statusen er den samme.
+Alert on new replies and updates	Varsle om nye svar og oppdateringer
+Play a sound	Spill av en lyd
+Play a sound when a ticket changes	Spill av en lyd når en sak endres
+Play	Spill av
+Sound	Lyd
+Played when a ticket's status changes.	Spilles av når statusen til en sak endres.
+After every check	Etter hver sjekk
+Show a notification after every check	Vis et varsel etter hver sjekk
+Even when nothing changed - handy to know it's working.	Også når ingenting er endret – greit for å vite at det virker.
+Notification after every check	Varsel etter hver sjekk
+Also play a sound	Spill også av en lyd
+Sound after every check	Lyd etter hver sjekk
+Played after each check.	Spilles av etter hver sjekk.
+Volume and quiet hours	Volum og stille timer
+Volume	Volum
+For TicketWatch's sounds only.	Bare for lydene til TicketWatch.
+Quiet hours	Stille timer
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	Ingen lyder om natten. Varsler og telefon-/Discord-varsler kommer likevel.
+Quiet from	Stille fra
+to	til
+Your own sound	Din egen lyd
+Custom sound file	Egen lydfil
+Choose .wav file...	Velg .wav-fil...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	Ingen fil valgt. Velg en, og velg så «Egen .wav-fil» som lyd over.
+WAV sound	WAV-lyd
+Choose an alert sound	Velg en varsellyd
+Phone & Discord	Telefon og Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	Få varsler når du er borte fra PC-en. Sett opp en av tjenestene nedenfor – du trenger bare én.
+Send an alert when...	Send et varsel når...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	Endringer og problemer kommer som hastevarsler (med ping); resten kommer stille.
+A ticket's status changes	Statusen til en sak endres
+Alert when a status changes	Varsle når en status endres
+There's a problem	Det er et problem
+Signed out, or a page can't be reached.	Logget ut, eller en side kan ikke nås.
+Alert on problems	Varsle om problemer
+Alert after every check	Varsle etter hver sjekk
+Once a day: 'still watching'	Én gang om dagen: «følger fortsatt med»
+Daily still-watching message	Daglig «følger fortsatt med»-melding
+Daily message time	Tidspunkt for daglig melding
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	På en server du eier: Rediger kanal > Integrasjoner > Webhooks > Ny webhook > Kopier webhook-URL. For ping, bruker-ID-en din: Brukerinnstillinger > Avansert > Utviklermodus, høyreklikk så på navnet ditt > Kopier bruker-ID.
+Webhook address	Webhook-adresse
+Your user ID (to ping you)	Bruker-ID-en din (for å pinge deg)
+Send a test message	Send en testmelding
+Test Discord	Test Discord
+ntfy (free phone notifications)	ntfy (gratis telefonvarsler)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	Installer ntfy-appen, abonner på et emnenavn bare du kjenner, og skriv det inn her.
+Server	Server
+Topic	Emne
+What's ntfy?	Hva er ntfy?
+Test ntfy	Test ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	Lag en bot med @BotFather, send boten en melding, og skriv så inn bot-tokenet og chat-ID-en din.
+Bot token	Bot-token
+Chat ID	Chat-ID
+How?	Hvordan?
+Test Telegram	Test Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	Betalt app med gratis prøveperiode. Bruk brukernøkkelen din og et app-token du lager på pushover.net.
+User key	Brukernøkkel
+App token	App-token
+pushover.net	pushover.net
+Test Pushover	Test Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	Hold disse adressene og nøklene private – alle som har dem, kan sende deg meldinger.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Discord-webhooken skal se ut som https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	En Discord-bruker-ID er et tall på 17–20 sifre.
+The ntfy server should be an https:// address (default https://ntfy.sh).	ntfy-serveren må være en https://-adresse (standard https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	Et ntfy-emne kan bare inneholde bokstaver, tall, - og _ (opptil 64).
+Telegram needs both the bot token and the chat ID.	Telegram trenger både bot-tokenet og chat-ID-en.
+That doesn't look like a Telegram bot token (123456:ABC...).	Det ser ikke ut som et Telegram-bot-token (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	En Telegram-chat-ID er et tall (eller @kanalnavn).
+Pushover needs both your user key and an app token.	Pushover trenger brukernøkkelen din og et app-token.
+A Pushover user key is 30 letters and numbers.	En Pushover-brukernøkkel består av 30 bokstaver og tall.
+A Pushover app token is 30 letters and numbers.	Et Pushover-app-token består av 30 bokstaver og tall.
+Fill in the {0} details first.	Fyll først ut opplysningene for {0}.
+Check your phone/Discord - a test message should have arrived.	Sjekk telefonen/Discord – en testmelding skal ha kommet.
+TicketWatch - test	TicketWatch – test
+Install & app	Installasjon og app
+Install	Installer
+Install TicketWatch on this PC	Installer TicketWatch på denne PC-en
+Start with Windows	Start med Windows
+TicketWatch starts quietly in the system tray when you sign in.	TicketWatch starter stille i systemstatusfeltet når du logger inn.
+Always show the icon in the system tray	Vis alltid ikonet i systemstatusfeltet
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	Holder TicketWatch-ikonet ved klokken i stedet for skjult under ^-pilen. Windows 11; i Windows 10 drar du ikonet fra ^-området til oppgavelinjen.
+Always show the tray icon	Vis alltid ikonet
+Desktop shortcut	Snarvei på skrivebordet
+Appearance	Utseende
+Same as Windows	Som Windows
+Light	Lyst
+Dark	Mørkt
+Theme	Tema
+Light or dark windows.	Lyse eller mørke vinduer.
+Same as Windows ({0})	Som Windows ({0})
+Language	Språk
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	For vinduer, menyer og varsler i TicketWatch. TicketWatch starter på nytt for å bytte.
+Updates	Oppdateringer
+Check for updates	Se etter oppdateringer
+Check for a new version once a day	Se etter ny versjon én gang om dagen
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	Spør GitHub om den nyeste utgivelsen av {0}. Ingenting annet sendes. Hvis det finnes en, klikker du på varselet for å oppdatere.
+Not available in this build.	Ikke tilgjengelig i denne utgaven.
+You have version {0}	Du har versjon {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	Oppdateringer lastes ned fra GitHub og kontrolleres mot utgivelsens SHA-256-kontrollsum før de brukes.
+Your data	Dataene dine
+Settings, history and log	Innstillinger, historikk og logg
+Open folder	Åpne mappe
+Open log	Åpne logg
+Saved logins	Lagrede innlogginger
+Sign-ins to support sites, kept in {0}.	Innlogginger på støttesider, lagret i {0}.
+Log out of all sites...	Logg ut av alle sider...
+Free and open source (MIT licence).	Gratis og åpen kildekode (MIT-lisens).
+Project page	Prosjektside
+Installed on this PC	Installert på denne PC-en
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	I {0}, med snarvei på Start-menyen. Fjern det med Avinstaller her eller via Windows-innstillinger > Apper.
+Uninstall...	Avinstaller...
+Installed copy found	Fant installert kopi
+Version {0} is installed in {1}, but you're running a copy from {2}.	Versjon {0} er installert i {1}, men du kjører en kopi fra {2}.
+Update it to this version?	Oppdatere den til denne versjonen?
+Switch to the installed copy?	Bytte til den installerte kopien?
+Switch	Bytt
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Kopierer TicketWatch til {0} og legger det på Start-menyen, så det fortsetter å virke om du flytter eller sletter denne nedlastingen. Ingen administratorrettigheter trengs.
+History	Historikk
+Each ticket's status over time, newest activity first.	Statusen til hver sak over tid, nyeste aktivitet først.
+Refresh	Oppdater
+Open full log	Åpne hele loggen
+No status history yet. It fills in as TicketWatch checks your tickets.	Ingen statushistorikk ennå. Den fylles etter hvert som TicketWatch sjekker sakene dine.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	Velg først en .wav-fil for «Egen .wav-fil» (under Din egen lyd).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	De stille timene starter og slutter samtidig. Velg ulike tider, eller slå av stille timer.
+TicketWatch - report a detection problem	TicketWatch – meld fra om et gjenkjenningsproblem
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	Dette er alt rapporten inneholder: sidens oppbygning og eventuelle statusord. Navn, e-postadresser, meldingstekst og saksnumre er byttet ut med plassholdere. Ingenting sendes automatisk – kopier den og lim den inn i et issue hvis du er fornøyd.
+Copy to clipboard	Kopier til utklippstavlen
+Copied	Kopiert
+Copy and open a GitHub issue	Kopier og åpne et GitHub-issue
+Close	Lukk
+Log in, then click My tickets (top right).	Logg inn, og klikk så på Mine saker (øverst til høyre).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	Logg inn, og åpne så Mine saker. Sakene vises per spills støtteside.
+Sign in, then open View my help requests.	Logg inn, og åpne så Vis mine hjelpeforespørsler.
+Sign in, then click My requests (envelope icon, top right).	Logg inn, og klikk så på Mine forespørsler (konvoluttikon, øverst til høyre).
+Sign in to see My cases.	Logg inn for å se Mine saker.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	Logg inn, åpne menyen (øverst til venstre) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	Logg inn, og åpne så sakene / støttehistorikken din.
+Sign in, then open your cases or appeal status.	Logg inn, og åpne så sakene dine eller status for klagen.
+Sign in, then open your support requests.	Logg inn, og åpne så støtteforespørslene dine.
+Sign in, then open My Tickets.	Logg inn, og åpne så Mine saker.
+Sign in, then open your requests.	Logg inn, og åpne så forespørslene dine.
+Sign in to see My activities / requests.	Logg inn for å se Mine aktiviteter / forespørsler.
+Sign in, then open your tickets.	Logg inn, og åpne så sakene dine.
+Type or paste the address of the page that lists your tickets.	Skriv eller lim inn adressen til siden som viser sakene dine.
+EU customer service	Kundeservice EU
+Cork, Ireland	Cork, Irland
+Americas customer service	Kundeservice Amerika
+Austin, TX	Austin, TX
+EMEA HQ & player support	EMEA-hovedkontor og spillerstøtte
+Dublin, Ireland	Dublin, Irland
+HQ	Hovedkontor
+Los Angeles, CA	Los Angeles, CA
+Valve HQ	Valves hovedkontor
+Bellevue, WA	Bellevue, WA
+Cary, NC	Cary, NC
+European customer experience centre	Europeisk kundeopplevelsessenter
+Galway, Ireland	Galway, Irland
+customer experience centre	kundeopplevelsessenter
+customer experience (HQ)	kundeopplevelse (hovedkontor)
+New York, NY	New York, NY
+EMEA customer relationship centre	EMEA-kunderelasjonssenter
+Newcastle, UK	Newcastle, Storbritannia
+customer relationship centre	kunderelasjonssenter
+player support	spillerstøtte
+El Segundo, CA	El Segundo, CA
+Microsoft HQ	Microsofts hovedkontor
+Redmond, WA	Redmond, WA
+Rockville, MD	Rockville, MD
+San Francisco, CA	San Francisco, CA
+Cambridge, UK	Cambridge, Storbritannia
+Any other site...	Annen side...
+(no sound)	(ingen lyd)
+Custom .wav file	Egen .wav-fil
+Ship's fog horn	Skipets tåkelur
+Ship's bell	Skipsklokke
+Klaxon (a-oo-ga)	Klaxon (a-u-ga)
+Two-tone siren	Totonesirene
+Alarm clock	Vekkerklokke
+Gong	Gong
+Retro game jingle	Retrospill-jingel
+Gentle chime	Mild klokke
+this release doesn't include TicketWatch.exe and its checksum file	denne utgivelsen inneholder ikke TicketWatch.exe og kontrollsumfilen
+the release's checksum file couldn't be read	kontrollsumfilen for utgivelsen kunne ikke leses
+the download didn't match the release's checksum, so it wasn't used	nedlastingen stemte ikke med utgivelsens kontrollsum, så den ble ikke brukt
+the download isn't a TicketWatch program	nedlastingen er ikke et TicketWatch-program
+the download's version ({0}) doesn't match the release ({1})	nedlastingens versjon ({0}) stemmer ikke med utgivelsen ({1})
+Set up TicketWatch	Sett opp TicketWatch
+Welcome to TicketWatch	Velkommen til TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch bor i systemstatusfeltet ved klokken og sjekker støttesakene dine i bakgrunnen. Velg hvordan det skal settes opp – du kan endre alt senere under Innstillinger > Installasjon og app.
+Install on this PC	Installer på denne PC-en
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Kopierer TicketWatch til brukermappen din og legger det på Start-menyen, så det fortsetter å virke om du flytter eller sletter denne nedlastingen. Ingen administratorrettigheter trengs.
+Starts quietly in the tray when you sign in.	Starter stille i systemstatusfeltet når du logger inn.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	Ved klokken, ikke skjult under ^-pilen (Windows 11).
+Set up	Sett opp
+Not now	Ikke nå
+unknown error	ukjent feil
+{0}: new reply or update (still {1}) - now shows {2}	{0}: nytt svar eller oppdatering (fortsatt {1}) – viser nå {2}
+{0}: new reply or update (still {1})	{0}: nytt svar eller oppdatering (fortsatt {1})
+New ticket {0}: {1}	Ny sak {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} er ikke lenger i listen (lukket eller arkivert?)

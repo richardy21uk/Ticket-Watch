@@ -18,6 +18,7 @@
     <EmbeddedResource Include="src\pick.js" LogicalName="TicketWatch.pick.js" />
     <EmbeddedResource Include="src\outline.js" LogicalName="TicketWatch.outline.js" />
     <EmbeddedResource Include="src\sounds\*.wav" LogicalName="TicketWatch.sounds.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="src\lang\*.txt" LogicalName="TicketWatch.lang.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Web.Extensions" />

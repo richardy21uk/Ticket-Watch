@@ -1,0 +1,415 @@
+# TicketWatch - Suomi (fi). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch päivitettiin versioon {0}
+See what's new in Settings > Install & app.	Katso uudet ominaisuudet kohdasta Asetukset > Asennus ja sovellus.
+TicketWatch is installed	TicketWatch on asennettu
+Find it in the Start menu. You can delete the copy you downloaded.	Löydät sen Käynnistä-valikosta. Voit poistaa lataamasi kopion.
+{0}: time unavailable	{0}: aika ei saatavilla
+same as you	sama kuin sinulla
+{0}h behind you	{0} t sinua jäljessä
+{0}h ahead of you	{0} t sinua edellä
+Choose a support site in 'Go to' to see the local time where its support team works.	Valitse tukisivusto kohdasta Siirry, niin näet tukitiimin paikallisen ajan.
+Checking is paused.\n\nResume checking and check now?	Tarkistus on keskeytetty.\n\nJatketaanko ja tarkistetaan nyt?
+Already checking - results in a moment.	Tarkistus on jo käynnissä – tulos hetken kuluttua.
+{0}: can't check right now ({1}). Will keep trying.	{0}: ei voi tarkistaa juuri nyt ({1}). Yrittää uudelleen.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: sinut on kirjattu ulos. Napsauta tästä, kirjaudu sisään ja sulje ikkuna.
+{0}: signed in again - watching.	{0}: kirjauduttu taas sisään – seurataan.
+{0}: checking works again.	{0}: tarkistus toimii taas.
+Open ticket	Avaa tukipyyntö
+Open in browser	Avaa selaimessa
+Stop watching	Lopeta seuraaminen
+It's closed - you can stop watching it from the tray menu.	Se on suljettu – voit lopettaa seuraamisen ilmaisinalueen valikosta.
+New reply or update on your ticket	Uusi vastaus tai päivitys tukipyyntöösi
+Ticket status changed!	Tukipyynnön tila muuttui!
+Click to open.	Avaa napsauttamalla.
+Sign in	Kirjaudu sisään
+TicketWatch needs attention	TicketWatch tarvitsee huomiotasi
+TicketWatch is watching	TicketWatch seuraa
+Checking every {0} minutes.	Tarkistaa {0} minuutin välein.
+TicketWatch is back to normal	TicketWatch toimii taas normaalisti
+Checked at {0} - no change	Tarkistettu klo {0} – ei muutoksia
+Checked at {0}	Tarkistettu klo {0}
+Tip: alerts on your phone	Vinkki: ilmoitukset puhelimeen
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch voi ilmoittaa puhelimeesi (ntfy, Telegram, Pushover tai Discord), kun tukipyyntö muuttuu.\nNapsauta ilmaisinalueen kuvaketta hiiren kakkospainikkeella > Asetukset... > Puhelin ja Discord.
+No tickets listed	Ei tukipyyntöjä luettelossa
+No ticket status found	Tukipyynnön tilaa ei löytynyt
+Example ticket: Open -> Answered  (TEST)	Esimerkkipyyntö: Avoin -> Vastattu  (TESTI)
+Example ticket	Esimerkkipyyntö
+TEST	TESTI
+Ticket status changed! (TEST)	Tukipyynnön tila muuttui! (TESTI)
+This is only a test - nothing really changed.	Tämä on vain testi – mikään ei oikeasti muuttunut.
+TEST - Ticket status changed!	TESTI – Tukipyynnön tila muuttui!
+{0}: signed out - open to log in	{0}: kirjattu ulos – avaa ja kirjaudu
+{0}: can't reach the page	{0}: sivuun ei saada yhteyttä
+not checked yet	ei vielä tarkistettu
+Nothing watched yet.	Mitään ei vielä seurata.
+never	ei koskaan
+unknown	tuntematon
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	Mitään ei vielä seurata: valitse tukisivustosi kohdasta Siirry, kirjaudu sisään, avaa tukipyyntösi ja napsauta Seuraa tätä sivua.
+PAUSED	KESKEYTETTY
+Last checked: {0}	Viimeksi tarkistettu: {0}
+checking now...	tarkistetaan...
+TicketWatch test	TicketWatch-testi
+Alerts are working.	Ilmoitukset toimivat.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	Puhelin- tai Discord-ilmoituksia ei ole vielä määritetty.\n\nLisää ne kohdassa Asetukset... > Puhelin ja Discord.
+Test alert	Testi-ilmoitus
+Checking is PAUSED.	Tarkistus on KESKEYTETTY.
+TicketWatch is still watching	TicketWatch seuraa yhä
+Last checked {0}	Viimeksi tarkistettu {0}
+TicketWatch {0} is available	TicketWatch {0} on saatavilla
+Click to update now - it takes a few seconds and keeps your tickets and settings.	Päivitä nyt napsauttamalla – kestää muutaman sekunnin, ja tukipyyntösi ja asetuksesi säilyvät.
+Update now	Päivitä nyt
+What's new	Uutta
+Couldn't reach GitHub to check for updates. Try again later.	GitHubiin ei saatu yhteyttä päivitysten tarkistamiseksi. Yritä myöhemmin uudelleen.
+You have the latest version ({0}).	Sinulla on uusin versio ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	Päivitetäänkö TicketWatch versiosta {0} versioon {1} nyt?\n\nTicketWatch käynnistyy uudelleen. Tukipyynnöt, kirjautumiset ja asetukset säilyvät.
+Updating TicketWatch	Päivitetään TicketWatchia
+Downloading version {0}...	Ladataan versiota {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	Päivitystä ei voitu asentaa automaattisesti:\n{0}\n\nAvataanko lataussivu?
+My tickets	Omat tukipyynnöt
+Stop watching "{0}"?\n\nIts ticket history is kept.	Lopetetaanko kohteen ”{0}” seuraaminen?\n\nSen historia säilyy.
+New name for this watched ticket:	Uusi nimi tälle seurattavalle pyynnölle:
+TicketWatch - rename	TicketWatch – nimeä uudelleen
+TicketWatch - paused	TicketWatch – keskeytetty
+TicketWatch - nothing watched yet	TicketWatch – mitään ei vielä seurata
+TicketWatch - please log in again	TicketWatch – kirjaudu uudelleen
+CHANGED	MUUTTUNUT
+Status	Tila
+Last checked	Viimeksi tarkistettu
+Open TicketWatch	Avaa TicketWatch
+Check now	Tarkista nyt
+Watched tickets	Seuratut tukipyynnöt
+Test	Testi
+Simulate a status change	Simuloi tilan muutos
+Send a test alert to phone/Discord	Lähetä testi-ilmoitus puhelimeen/Discordiin
+Play the alert sound	Toista hälytysääni
+Pause checking	Keskeytä tarkistus
+Settings...	Asetukset...
+Ticket history	Tukipyyntöjen historia
+Update	Päivitä
+Restart	Käynnistä uudelleen
+Exit	Lopeta
+Nothing watched yet - open TicketWatch to add a ticket	Mitään ei vielä seurata – lisää tukipyyntö avaamalla TicketWatch
+...and {0} more	...ja {0} muuta
+paused	keskeytetty
+after the full-screen app closes	kun koko näytön sovellus sulkeutuu
+Last checked {0}  -  next {1}	Viimeksi tarkistettu {0}  -  seuraava {1}
+{0} is closed - stop watching?	{0} on suljettu – lopetetaanko seuraaminen?
+Stop watching "{0}"	Lopeta kohteen ”{0}” seuraaminen
+Keep watching (don't ask again)	Jatka seuraamista (älä kysy uudelleen)
+Open it	Avaa se
+pointed-at status	osoitettu tila
+Open in TicketWatch	Avaa TicketWatchissa
+Open in my web browser	Avaa selaimessani
+Rename...	Nimeä uudelleen...
+Add a ticket to watch...	Lisää seurattava tukipyyntö...
+Watched tickets ({0})	Seuratut tukipyynnöt ({0})
+Update to {0}...	Päivitä versioon {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	TicketWatch {0} on asennettu tähän tietokoneeseen.\n\nPäivitetäänkö se versioon {1}?
+TicketWatch couldn't be installed:\n\n{0}	TicketWatchia ei voitu asentaa:\n\n{0}
+Install settings updated.	Asennusasetukset päivitetty.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	Poistetaanko TicketWatch tästä tietokoneesta?\n\nOhjelma, sen Käynnistä-valikon ja työpöydän pikakuvakkeet sekä käynnistysmerkintä poistetaan.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	Poistetaanko myös asetuksesi, tukipyyntöjen historia ja tallennetut kirjautumiset?\n\nValitse Ei, jos haluat säilyttää ne siltä varalta, että asennat TicketWatchin uudelleen.
+Uninstall failed:\n\n{0}	Poisto epäonnistui:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch on poistettu. Se sulkeutuu nyt.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	Unohdetaanko tallennetut kirjautumiset kaikilla tukisivustoilla?\n\nTicketWatch käynnistyy uudelleen ja sinun täytyy kirjautua uudelleen.
+Restart TicketWatch now to switch language?	Käynnistetäänkö TicketWatch nyt uudelleen kielen vaihtamiseksi?
+the background browser closed	taustaselain sulkeutui
+closing	suljetaan
+couldn't find the status you pointed at (the page may have changed - point at it again)	osoittamaasi tilaa ei löytynyt (sivu on voinut muuttua – osoita se uudelleen)
+the ticket list did not load	tukipyyntöluettelo ei latautunut
+timed out loading the page	sivun lataus aikakatkaistiin
+new reply or update	uusi vastaus tai päivitys
+no longer listed ({0})	ei enää luettelossa ({0})
+first seen {0}	nähty ensimmäisen kerran {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	TicketWatchia määritetään (vain ensimmäisellä kerralla)...\nLadataan selainkomponenttia.
+Watch your support tickets	Seuraa tukipyyntöjäsi
+Watch this page	Seuraa tätä sivua
+Point at status	Osoita tila
+Settings	Asetukset
+Go to	Siirry
+Wrong or no tickets found? Report it	Vääriä tai ei lainkaan tukipyyntöjä? Ilmoita
+Couldn't start the browser:\n{0}	Selainta ei voitu käynnistää:\n{0}
+Choose a support site...	Valitse tukisivusto...
+Watched: {0}	Seurataan: {0}
+Sign in: {0}	Kirjaudu: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	Sen sivun osoite, jolla tukipyyntösi luetellaan (tai tukisivuston kirjautumissivu):
+TicketWatch - any site	TicketWatch – mikä tahansa sivusto
+Open your support site's ticket list first (use Go to).	Avaa ensin tukisivustosi tukipyyntöluettelo (Siirry-valikosta).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	Tämä näyttää kirjautumissivulta. Kirjaudu ensin ja avaa sitten sivu, jolla tukipyyntösi luetellaan.
+Name for this in TicketWatch (shown in alerts):	Nimi TicketWatchissa (näkyy ilmoituksissa):
+TicketWatch - name	TicketWatch – nimi
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch ei löytänyt itse tukipyyntöjen tiloja tältä sivulta.\n\nNapsauta Osoita tila ja sitten tukipyyntösi tilaa sivulla – se toimii millä tahansa sivustolla.
+Found 1 ticket:	Löytyi 1 tukipyyntö:
+Found {0} tickets:	Löytyi {0} tukipyyntöä:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	Seurataanko tätä sivua?\n\nJos tämä ei ole oikein, napsauta Ei ja käytä sen sijaan toimintoa Osoita tila.
+Couldn't read this page: {0}	Sivua ei voitu lukea: {0}
+Open the support page that TicketWatch has trouble with first.	Avaa ensin tukisivu, jonka kanssa TicketWatchilla on ongelmia.
+Couldn't build the report: {0}	Raporttia ei voitu luoda: {0}
+Click the status... (Esc cancels)	Napsauta tilaa... (Esc peruuttaa)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	Seurataanko tätä tilaa?\n\n  ”{0}”\n\nTicketWatch ilmoittaa, kun tämä teksti muuttuu.
+{0} ticket	{0}-tukipyyntö
+Couldn't use this page: {0}	Sivua ei voi käyttää: {0}
+Uninstall TicketWatch from this PC?	Poistetaanko TicketWatch tästä tietokoneesta?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	Sulje ensin TicketWatch (kuvake hiiren kakkospainikkeella > Lopeta) ja poista sitten uudelleen.
+TicketWatch has been uninstalled.	TicketWatch on poistettu.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch on jo käynnissä – sen kuvake on ilmaisinalueella kellon vieressä (tai ^-nuolen alla).\n\nSuljetaanko se ja käynnistetään tämä kopio?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	Käynnissä oleva TicketWatch ei sulkeutunut (vanhempia versioita ei voi sulkea näin).\n\nNapsauta sen kuvaketta hiiren kakkospainikkeella, valitse Lopeta ja käynnistä tämä kopio uudelleen.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch tarvitsee Microsoft Edge WebView2 Runtimen, jota ei ole asennettu.\n\nAvataanko lataussivu nyt?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch ei käynnistynyt:\n\n{0}\n\nLisätiedot ovat tiedostossa {1}
+Open ticket page	Avaa tukipyynnön sivu
+{0}: sent	{0}: lähetetty
+{0}: failed - {1}	{0}: epäonnistui – {1}
+the key/token was rejected ({0})	avain/tunnus hylättiin ({0})
+this webhook doesn't exist any more (404)	tätä webhookia ei enää ole (404)
+not found - check the address/IDs (404)	ei löytynyt – tarkista osoite/tunnukset (404)
+the service rejected the details - check them (400)	palvelu hylkäsi tiedot – tarkista ne (400)
+rate limited - too many messages (429)	rajoitettu – liikaa viestejä (429)
+TicketWatch settings	TicketWatchin asetukset
+Settings  -  version {0}	Asetukset  -  versio {0}
+Save	Tallenna
+Cancel	Peruuta
+Clear	Tyhjennä
+Name	Nimi
+Site	Sivusto
+How	Tapa
+Tickets	Tukipyynnöt
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	Sivut, jotka TicketWatch tarkistaa. Lisää sivu avaamalla TicketWatch-ikkuna, siirtymällä tukipyyntösivullesi ja napsauttamalla Seuraa tätä sivua (tai Osoita tila).
+Add a ticket...	Lisää tukipyyntö...
+Open	Avaa
+Open in my browser	Avaa selaimessani
+Select a ticket in the list first.	Valitse ensin tukipyyntö luettelosta.
+signed out	kirjattu ulos
+can't reach the page	sivuun ei saada yhteyttä
+Pointed-at status	Osoitettu tila
+Auto-detected	Tunnistettu automaattisesti
+Checking	Tarkistus
+How often and how TicketWatch looks at your tickets.	Kuinka usein ja miten TicketWatch katsoo tukipyyntöjäsi.
+Every {0} minutes	{0} minuutin välein
+Check every	Tarkista
+How often each ticket page is checked.	Kuinka usein kukin tukipyyntösivu tarkistetaan.
+Vary the check time	Vaihtele tarkistusaikaa
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	Jokainen tarkistus tehdään enintään 2 minuuttia aiemmin tai myöhemmin, jotta tarkistukset eivät ole robottimaisen säännöllisiä.
+Stops checking until you turn this off again.	Lopettaa tarkistukset, kunnes poistat tämän käytöstä.
+While you're gaming	Kun pelaat
+Wait while a full-screen game is running	Odota, kun koko näytön peli on käynnissä
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	Ajastetut tarkistukset odottavat, kunnes poistut pelistä, ja tehdään sitten heti. Tarkista nyt toimii aina.
+Lighter checks	Kevyemmät tarkistukset
+The background browser skips images, fonts and video, so each check uses less data and CPU.	Taustaselain ohittaa kuvat, fontit ja videot, joten jokainen tarkistus käyttää vähemmän dataa ja suoritinta.
+Advanced	Lisäasetukset
+Keep a background browser open	Pidä taustaselain auki
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	Tarvitaan vain, jos sivusto kirjaa sinut ulos tarkistusten välillä. Käyttää noin 150 Mt muistia.
+Alerts	Ilmoitukset
+How TicketWatch gets your attention on this PC.	Miten TicketWatch kiinnittää huomiosi tällä tietokoneella.
+When a ticket changes	Kun tukipyyntö muuttuu
+Windows notification	Windows-ilmoitus
+Always on, so you never miss a change.	Aina käytössä, jotta et missaa yhtään muutosta.
+Always on	Aina käytössä
+Notifications with buttons	Ilmoitukset painikkeilla
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	Painikkeet Avaa tukipyyntö ja Avaa selaimessa, säilytetään ilmoituskeskuksessa. Vaatii asennetun TicketWatchin (Asennus ja sovellus); muuten käytetään perinteistä ilmoituskuplaa.
+Also alert on new replies and updates	Ilmoita myös uusista vastauksista ja päivityksistä
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	Kun tukipyynnön tiedot muuttuvat (kuten päivityspäivä tai vastausten määrä), mutta tila pysyy samana.
+Alert on new replies and updates	Ilmoita uusista vastauksista ja päivityksistä
+Play a sound	Toista ääni
+Play a sound when a ticket changes	Toista ääni, kun tukipyyntö muuttuu
+Play	Toista
+Sound	Ääni
+Played when a ticket's status changes.	Soi, kun tukipyynnön tila muuttuu.
+After every check	Jokaisen tarkistuksen jälkeen
+Show a notification after every check	Näytä ilmoitus jokaisen tarkistuksen jälkeen
+Even when nothing changed - handy to know it's working.	Myös kun mikään ei muuttunut – kätevä tietää, että se toimii.
+Notification after every check	Ilmoitus jokaisen tarkistuksen jälkeen
+Also play a sound	Toista myös ääni
+Sound after every check	Ääni jokaisen tarkistuksen jälkeen
+Played after each check.	Soi jokaisen tarkistuksen jälkeen.
+Volume and quiet hours	Äänenvoimakkuus ja hiljaiset tunnit
+Volume	Äänenvoimakkuus
+For TicketWatch's sounds only.	Vain TicketWatchin äänille.
+Quiet hours	Hiljaiset tunnit
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	Ei ääniä yöllä. Ilmoitukset ja puhelin-/Discord-ilmoitukset tulevat silti.
+Quiet from	Hiljaista klo
+to	–
+Your own sound	Oma ääni
+Custom sound file	Oma äänitiedosto
+Choose .wav file...	Valitse .wav-tiedosto...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	Tiedostoa ei ole valittu. Valitse tiedosto ja sitten yllä ääneksi ”Oma .wav-tiedosto”.
+WAV sound	WAV-ääni
+Choose an alert sound	Valitse hälytysääni
+Phone & Discord	Puhelin ja Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	Saat ilmoituksia, kun olet poissa tietokoneelta. Määritä mikä tahansa alla olevista palveluista – yksi riittää.
+Send an alert when...	Lähetä ilmoitus, kun...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	Muutokset ja ongelmat tulevat kiireellisinä (maininnalla); muut tulevat hiljaa.
+A ticket's status changes	Tukipyynnön tila muuttuu
+Alert when a status changes	Ilmoita, kun tila muuttuu
+There's a problem	On ongelma
+Signed out, or a page can't be reached.	Kirjattu ulos tai sivuun ei saada yhteyttä.
+Alert on problems	Ilmoita ongelmista
+Alert after every check	Ilmoita jokaisen tarkistuksen jälkeen
+Once a day: 'still watching'	Kerran päivässä: ”seuraa yhä”
+Daily still-watching message	Päivittäinen ”seuraa yhä” -viesti
+Daily message time	Päivittäisen viestin aika
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	Omalla palvelimellasi: Muokkaa kanavaa > Integraatiot > Webhookit > Uusi webhook > Kopioi webhookin URL. Mainintoja varten käyttäjätunnuksesi: Käyttäjäasetukset > Lisäasetukset > Kehittäjätila, sitten nimesi hiiren kakkospainikkeella > Kopioi käyttäjätunnus.
+Webhook address	Webhookin osoite
+Your user ID (to ping you)	Käyttäjätunnuksesi (mainintoja varten)
+Send a test message	Lähetä testiviesti
+Test Discord	Testaa Discord
+ntfy (free phone notifications)	ntfy (ilmaiset puhelinilmoitukset)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	Asenna ntfy-sovellus, tilaa aihe, jonka nimen vain sinä tiedät, ja kirjoita se tähän.
+Server	Palvelin
+Topic	Aihe
+What's ntfy?	Mikä on ntfy?
+Test ntfy	Testaa ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	Luo botti @BotFatherilla, lähetä botille viesti ja kirjoita sitten botin tunnus ja keskustelutunnuksesi.
+Bot token	Botin tunnus
+Chat ID	Keskustelutunnus
+How?	Miten?
+Test Telegram	Testaa Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	Maksullinen sovellus ilmaisella kokeilujaksolla. Käytä käyttäjäavaintasi ja sovellustunnusta, jonka luot osoitteessa pushover.net.
+User key	Käyttäjäavain
+App token	Sovellustunnus
+pushover.net	pushover.net
+Test Pushover	Testaa Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	Pidä nämä osoitteet ja avaimet yksityisinä – kuka tahansa, jolla ne ovat, voi lähettää sinulle viestejä.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Discord-webhookin pitäisi näyttää tältä: https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	Discordin käyttäjätunnus on 17–20-numeroinen luku.
+The ntfy server should be an https:// address (default https://ntfy.sh).	ntfy-palvelimen on oltava https://-osoite (oletus https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	ntfy-aiheessa voi olla vain kirjaimia, numeroita, - ja _ (enintään 64).
+Telegram needs both the bot token and the chat ID.	Telegram tarvitsee sekä botin tunnuksen että keskustelutunnuksen.
+That doesn't look like a Telegram bot token (123456:ABC...).	Tämä ei näytä Telegram-botin tunnukselta (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	Telegramin keskustelutunnus on luku (tai @kanavannimi).
+Pushover needs both your user key and an app token.	Pushover tarvitsee käyttäjäavaimesi ja sovellustunnuksen.
+A Pushover user key is 30 letters and numbers.	Pushoverin käyttäjäavain on 30 kirjainta ja numeroa.
+A Pushover app token is 30 letters and numbers.	Pushoverin sovellustunnus on 30 kirjainta ja numeroa.
+Fill in the {0} details first.	Täytä ensin palvelun {0} tiedot.
+Check your phone/Discord - a test message should have arrived.	Tarkista puhelimesi/Discord – testiviestin pitäisi olla perillä.
+TicketWatch - test	TicketWatch – testi
+Install & app	Asennus ja sovellus
+Install	Asenna
+Install TicketWatch on this PC	Asenna TicketWatch tähän tietokoneeseen
+Start with Windows	Käynnistä Windowsin kanssa
+TicketWatch starts quietly in the system tray when you sign in.	TicketWatch käynnistyy hiljaa ilmaisinalueelle, kun kirjaudut sisään.
+Always show the icon in the system tray	Näytä kuvake aina ilmaisinalueella
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	Pitää TicketWatch-kuvakkeen kellon vieressä sen sijaan, että se piilotetaan ^-nuolen alle. Windows 11; Windows 10:ssä vedä kuvake ^-alueelta tehtäväpalkkiin.
+Always show the tray icon	Näytä kuvake aina
+Desktop shortcut	Työpöydän pikakuvake
+Appearance	Ulkoasu
+Same as Windows	Kuten Windows
+Light	Vaalea
+Dark	Tumma
+Theme	Teema
+Light or dark windows.	Vaaleat tai tummat ikkunat.
+Same as Windows ({0})	Kuten Windows ({0})
+Language	Kieli
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	TicketWatchin ikkunoille, valikoille ja ilmoituksille. TicketWatch käynnistyy uudelleen kielen vaihtamiseksi.
+Updates	Päivitykset
+Check for updates	Tarkista päivitykset
+Check for a new version once a day	Tarkista uusi versio kerran päivässä
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	Kysyy GitHubilta uusimman julkaisun kohteesta {0}. Mitään muuta ei lähetetä. Jos sellainen on, päivitä napsauttamalla ilmoitusta.
+Not available in this build.	Ei saatavilla tässä koontiversiossa.
+You have version {0}	Sinulla on versio {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	Päivitykset ladataan GitHubista ja tarkistetaan julkaisun SHA-256-tarkistussummaa vasten ennen käyttöä.
+Your data	Tietosi
+Settings, history and log	Asetukset, historia ja loki
+Open folder	Avaa kansio
+Open log	Avaa loki
+Saved logins	Tallennetut kirjautumiset
+Sign-ins to support sites, kept in {0}.	Kirjautumiset tukisivustoille, tallennettu kansioon {0}.
+Log out of all sites...	Kirjaudu ulos kaikilta sivustoilta...
+Free and open source (MIT licence).	Ilmainen ja avointa lähdekoodia (MIT-lisenssi).
+Project page	Projektin sivu
+Installed on this PC	Asennettu tähän tietokoneeseen
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	Kansiossa {0}, Käynnistä-valikon pikakuvakkeella. Poista se täällä Poista asennus -painikkeella tai kohdassa Windowsin asetukset > Sovellukset.
+Uninstall...	Poista asennus...
+Installed copy found	Asennettu kopio löytyi
+Version {0} is installed in {1}, but you're running a copy from {2}.	Versio {0} on asennettu kansioon {1}, mutta käytät kopiota kansiosta {2}.
+Update it to this version?	Päivitetäänkö se tähän versioon?
+Switch to the installed copy?	Vaihdetaanko asennettuun kopioon?
+Switch	Vaihda
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Kopioi TicketWatchin kansioon {0} ja lisää sen Käynnistä-valikkoon, jotta se toimii, vaikka siirtäisit tai poistaisit tämän latauksen. Järjestelmänvalvojan oikeuksia ei tarvita.
+History	Historia
+Each ticket's status over time, newest activity first.	Kunkin tukipyynnön tila ajan mittaan, uusin toiminta ensin.
+Refresh	Päivitä
+Open full log	Avaa koko loki
+No status history yet. It fills in as TicketWatch checks your tickets.	Ei vielä tilahistoriaa. Se täyttyy, kun TicketWatch tarkistaa tukipyyntöjäsi.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	Valitse ensin .wav-tiedosto kohtaan ”Oma .wav-tiedosto” (kohdassa Oma ääni).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	Hiljaiset tunnit alkavat ja päättyvät samaan aikaan. Valitse eri ajat tai poista hiljaiset tunnit käytöstä.
+TicketWatch - report a detection problem	TicketWatch – ilmoita tunnistusongelmasta
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	Tämä on kaikki, mitä raportti sisältää: sivun rakenne ja mahdolliset tilasanat. Nimet, sähköpostiosoitteet, viestien teksti ja tukipyyntöjen numerot korvataan paikkamerkeillä. Mitään ei lähetetä automaattisesti – kopioi se ja liitä issueen, jos se on mielestäsi kunnossa.
+Copy to clipboard	Kopioi leikepöydälle
+Copied	Kopioitu
+Copy and open a GitHub issue	Kopioi ja avaa GitHub-issue
+Close	Sulje
+Log in, then click My tickets (top right).	Kirjaudu sisään ja napsauta sitten Omat tukipyynnöt (oikealla ylhäällä).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	Kirjaudu sisään ja avaa Omat tukipyynnöt. Tukipyynnöt luetellaan pelikohtaisen tukisivuston mukaan.
+Sign in, then open View my help requests.	Kirjaudu sisään ja avaa Näytä omat tukipyynnöt.
+Sign in, then click My requests (envelope icon, top right).	Kirjaudu sisään ja napsauta Omat pyynnöt (kirjekuorikuvake oikealla ylhäällä).
+Sign in to see My cases.	Kirjaudu sisään nähdäksesi Omat tapaukset.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	Kirjaudu sisään, avaa valikko (vasemmalla ylhäällä) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	Kirjaudu sisään ja avaa tapauksesi / tukihistoriasi.
+Sign in, then open your cases or appeal status.	Kirjaudu sisään ja avaa tapauksesi tai valituksesi tila.
+Sign in, then open your support requests.	Kirjaudu sisään ja avaa tukipyyntösi.
+Sign in, then open My Tickets.	Kirjaudu sisään ja avaa Omat tukipyynnöt.
+Sign in, then open your requests.	Kirjaudu sisään ja avaa pyyntösi.
+Sign in to see My activities / requests.	Kirjaudu sisään nähdäksesi Omat toiminnot / pyynnöt.
+Sign in, then open your tickets.	Kirjaudu sisään ja avaa tukipyyntösi.
+Type or paste the address of the page that lists your tickets.	Kirjoita tai liitä sen sivun osoite, jolla tukipyyntösi luetellaan.
+EU customer service	EU:n asiakaspalvelu
+Cork, Ireland	Cork, Irlanti
+Americas customer service	Amerikan asiakaspalvelu
+Austin, TX	Austin, TX
+EMEA HQ & player support	EMEA-pääkonttori ja pelaajatuki
+Dublin, Ireland	Dublin, Irlanti
+HQ	Pääkonttori
+Los Angeles, CA	Los Angeles, CA
+Valve HQ	Valven pääkonttori
+Bellevue, WA	Bellevue, WA
+Cary, NC	Cary, NC
+European customer experience centre	Euroopan asiakaskokemuskeskus
+Galway, Ireland	Galway, Irlanti
+customer experience centre	asiakaskokemuskeskus
+customer experience (HQ)	asiakaskokemus (pääkonttori)
+New York, NY	New York, NY
+EMEA customer relationship centre	EMEA-asiakassuhdekeskus
+Newcastle, UK	Newcastle, Iso-Britannia
+customer relationship centre	asiakassuhdekeskus
+player support	pelaajatuki
+El Segundo, CA	El Segundo, CA
+Microsoft HQ	Microsoftin pääkonttori
+Redmond, WA	Redmond, WA
+Rockville, MD	Rockville, MD
+San Francisco, CA	San Francisco, CA
+Cambridge, UK	Cambridge, Iso-Britannia
+Any other site...	Muu sivusto...
+(no sound)	(ei ääntä)
+Custom .wav file	Oma .wav-tiedosto
+Ship's fog horn	Laivan sumutorvi
+Ship's bell	Laivankello
+Klaxon (a-oo-ga)	Klaksoni (a-uu-ga)
+Two-tone siren	Kaksisävyinen sireeni
+Alarm clock	Herätyskello
+Gong	Gongi
+Retro game jingle	Retropelin tunnari
+Gentle chime	Pehmeä kilinä
+this release doesn't include TicketWatch.exe and its checksum file	tämä julkaisu ei sisällä TicketWatch.exe-tiedostoa ja sen tarkistussummatiedostoa
+the release's checksum file couldn't be read	julkaisun tarkistussummatiedostoa ei voitu lukea
+the download didn't match the release's checksum, so it wasn't used	lataus ei vastannut julkaisun tarkistussummaa, joten sitä ei käytetty
+the download isn't a TicketWatch program	lataus ei ole TicketWatch-ohjelma
+the download's version ({0}) doesn't match the release ({1})	latauksen versio ({0}) ei vastaa julkaisua ({1})
+Set up TicketWatch	Määritä TicketWatch
+Welcome to TicketWatch	Tervetuloa TicketWatchiin
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch asuu ilmaisinalueella kellon vieressä ja tarkistaa tukipyyntösi taustalla. Valitse, miten se määritetään – voit muuttaa kaiken myöhemmin kohdassa Asetukset > Asennus ja sovellus.
+Install on this PC	Asenna tähän tietokoneeseen
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Kopioi TicketWatchin käyttäjäkansioosi ja lisää sen Käynnistä-valikkoon, jotta se toimii, vaikka siirtäisit tai poistaisit tämän latauksen. Järjestelmänvalvojan oikeuksia ei tarvita.
+Starts quietly in the tray when you sign in.	Käynnistyy hiljaa ilmaisinalueelle, kun kirjaudut sisään.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	Kellon vieressä, ei piilossa ^-nuolen alla (Windows 11).
+Set up	Määritä
+Not now	Ei nyt
+unknown error	tuntematon virhe
+{0}: new reply or update (still {1}) - now shows {2}	{0}: uusi vastaus tai päivitys (yhä {1}) – näyttää nyt {2}
+{0}: new reply or update (still {1})	{0}: uusi vastaus tai päivitys (yhä {1})
+New ticket {0}: {1}	Uusi tukipyyntö {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} ei ole enää luettelossa (suljettu tai arkistoitu?)

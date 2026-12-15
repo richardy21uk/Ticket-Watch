@@ -15,6 +15,7 @@ if not exist "%CSC%" (
 set "OUT=out\TicketWatch.exe"
 set "SOUNDS="
 for %%f in (src\sounds\*.wav) do set "SOUNDS=!SOUNDS! /resource:src\sounds\%%~nxf,TicketWatch.sounds.%%~nxf"
+for %%f in (src\lang\*.txt) do set "SOUNDS=!SOUNDS! /resource:src\lang\%%~nxf,TicketWatch.lang.%%~nxf"
 
 if not exist out mkdir out
 echo Building %OUT% ...

@@ -103,28 +103,28 @@ namespace TicketWatch
         public static async Task<string> DownloadAsync(ReleaseInfo r)
         {
             if (string.IsNullOrEmpty(r.ExeUrl) || string.IsNullOrEmpty(r.ShaUrl))
-                throw new InvalidOperationException("this release doesn't include TicketWatch.exe and its checksum file");
+                throw new InvalidOperationException(L.T("this release doesn't include TicketWatch.exe and its checksum file"));
             string dir = Path.Combine(Paths.LocalDir, "update");
             Directory.CreateDirectory(dir);
             string file = Path.Combine(dir, "TicketWatch-" + Regex.Replace(r.VersionText, @"[^0-9.]", "") + ".exe");
             string expected;
             using (var wc = Client()) expected = ParseSha256File(await wc.DownloadStringTaskAsync(new Uri(r.ShaUrl)));
-            if (expected == null) throw new InvalidOperationException("the release's checksum file couldn't be read");
+            if (expected == null) throw new InvalidOperationException(L.T("the release's checksum file couldn't be read"));
             using (var wc = Client()) await wc.DownloadFileTaskAsync(new Uri(r.ExeUrl), file);
             string actual = Sha256Of(file);
             if (actual != expected)
             {
                 try { File.Delete(file); } catch { }
-                throw new InvalidOperationException("the download didn't match the release's checksum, so it wasn't used");
+                throw new InvalidOperationException(L.T("the download didn't match the release's checksum, so it wasn't used"));
             }
             Version v;
             try { v = AssemblyName.GetAssemblyName(file).Version; }
-            catch { File.Delete(file); throw new InvalidOperationException("the download isn't a TicketWatch program"); }
+            catch { File.Delete(file); throw new InvalidOperationException(L.T("the download isn't a TicketWatch program")); }
             var want = Parse(r.Tag);
             if (want != null && new Version(v.Major, v.Minor, Math.Max(0, v.Build)) != want)
             {
                 File.Delete(file);
-                throw new InvalidOperationException("the download's version (" + v.ToString(3) + ") doesn't match the release (" + want.ToString(3) + ")");
+                throw new InvalidOperationException(L.F("the download's version ({0}) doesn't match the release ({1})", v.ToString(3), want.ToString(3)));
             }
             Log.Write("Downloaded update " + r.VersionText + " (SHA-256 verified).");
             return file;

@@ -1,0 +1,415 @@
+# TicketWatch - Svenska (sv). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch har uppdaterats till {0}
+See what's new in Settings > Install & app.	Se nyheterna under Inställningar > Installation och app.
+TicketWatch is installed	TicketWatch är installerat
+Find it in the Start menu. You can delete the copy you downloaded.	Du hittar det på Start-menyn. Du kan ta bort kopian du laddade ner.
+{0}: time unavailable	{0}: tiden är inte tillgänglig
+same as you	samma som du
+{0}h behind you	{0} tim efter dig
+{0}h ahead of you	{0} tim före dig
+Choose a support site in 'Go to' to see the local time where its support team works.	Välj en supportsida under ”Gå till” för att se den lokala tiden där supportteamet arbetar.
+Checking is paused.\n\nResume checking and check now?	Kontrollen är pausad.\n\nÅteruppta och kontrollera nu?
+Already checking - results in a moment.	Kontrollerar redan – resultatet kommer strax.
+{0}: can't check right now ({1}). Will keep trying.	{0}: kan inte kontrollera just nu ({1}). Fortsätter att försöka.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: du har loggats ut. Klicka här, logga in och stäng sedan fönstret.
+{0}: signed in again - watching.	{0}: inloggad igen – bevakas.
+{0}: checking works again.	{0}: kontrollen fungerar igen.
+Open ticket	Öppna ärende
+Open in browser	Öppna i webbläsaren
+Stop watching	Sluta bevaka
+It's closed - you can stop watching it from the tray menu.	Det är stängt – du kan sluta bevaka det från menyn i meddelandefältet.
+New reply or update on your ticket	Nytt svar eller uppdatering i ditt ärende
+Ticket status changed!	Ärendets status har ändrats!
+Click to open.	Klicka för att öppna.
+Sign in	Logga in
+TicketWatch needs attention	TicketWatch behöver din uppmärksamhet
+TicketWatch is watching	TicketWatch bevakar
+Checking every {0} minutes.	Kontrollerar var {0}:e minut.
+TicketWatch is back to normal	TicketWatch fungerar normalt igen
+Checked at {0} - no change	Kontrollerat {0} – ingen ändring
+Checked at {0}	Kontrollerat {0}
+Tip: alerts on your phone	Tips: aviseringar i mobilen
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch kan avisera din mobil (ntfy, Telegram, Pushover eller Discord) när ett ärende ändras.\nHögerklicka på ikonen i meddelandefältet > Inställningar... > Mobil och Discord.
+No tickets listed	Inga ärenden listade
+No ticket status found	Ingen ärendestatus hittades
+Example ticket: Open -> Answered  (TEST)	Exempelärende: Öppet -> Besvarat  (TEST)
+Example ticket	Exempelärende
+TEST	TEST
+Ticket status changed! (TEST)	Ärendets status har ändrats! (TEST)
+This is only a test - nothing really changed.	Det här är bara ett test – inget har egentligen ändrats.
+TEST - Ticket status changed!	TEST – Ärendets status har ändrats!
+{0}: signed out - open to log in	{0}: utloggad – öppna för att logga in
+{0}: can't reach the page	{0}: sidan går inte att nå
+not checked yet	inte kontrollerat än
+Nothing watched yet.	Inget bevakas än.
+never	aldrig
+unknown	okänt
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	Inget bevakas än: välj din supportsida under ”Gå till”, logga in, öppna dina ärenden och klicka på ”Bevaka den här sidan”.
+PAUSED	PAUSAD
+Last checked: {0}	Senast kontrollerat: {0}
+checking now...	kontrollerar nu...
+TicketWatch test	TicketWatch-test
+Alerts are working.	Aviseringarna fungerar.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	Inga mobil- eller Discord-aviseringar har konfigurerats än.\n\nÖppna Inställningar... > Mobil och Discord för att lägga till en.
+Test alert	Testavisering
+Checking is PAUSED.	Kontrollen är PAUSAD.
+TicketWatch is still watching	TicketWatch bevakar fortfarande
+Last checked {0}	Senast kontrollerat {0}
+TicketWatch {0} is available	TicketWatch {0} finns tillgänglig
+Click to update now - it takes a few seconds and keeps your tickets and settings.	Klicka för att uppdatera nu – det tar några sekunder och dina ärenden och inställningar behålls.
+Update now	Uppdatera nu
+What's new	Nyheter
+Couldn't reach GitHub to check for updates. Try again later.	Kunde inte nå GitHub för att söka efter uppdateringar. Försök igen senare.
+You have the latest version ({0}).	Du har den senaste versionen ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	Uppdatera TicketWatch från {0} till {1} nu?\n\nTicketWatch startar om. Dina ärenden, inloggningar och inställningar behålls.
+Updating TicketWatch	Uppdaterar TicketWatch
+Downloading version {0}...	Laddar ner version {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	Uppdateringen kunde inte installeras automatiskt:\n{0}\n\nÖppna nedladdningssidan i stället?
+My tickets	Mina ärenden
+Stop watching "{0}"?\n\nIts ticket history is kept.	Sluta bevaka ”{0}”?\n\nÄrendehistoriken behålls.
+New name for this watched ticket:	Nytt namn på det bevakade ärendet:
+TicketWatch - rename	TicketWatch – byt namn
+TicketWatch - paused	TicketWatch – pausad
+TicketWatch - nothing watched yet	TicketWatch – inget bevakas än
+TicketWatch - please log in again	TicketWatch – logga in igen
+CHANGED	ÄNDRAT
+Status	Status
+Last checked	Senast kontrollerat
+Open TicketWatch	Öppna TicketWatch
+Check now	Kontrollera nu
+Watched tickets	Bevakade ärenden
+Test	Test
+Simulate a status change	Simulera en statusändring
+Send a test alert to phone/Discord	Skicka en testavisering till mobil/Discord
+Play the alert sound	Spela larmljudet
+Pause checking	Pausa kontrollen
+Settings...	Inställningar...
+Ticket history	Ärendehistorik
+Update	Uppdatera
+Restart	Starta om
+Exit	Avsluta
+Nothing watched yet - open TicketWatch to add a ticket	Inget bevakas än – öppna TicketWatch för att lägga till ett ärende
+...and {0} more	...och {0} till
+paused	pausad
+after the full-screen app closes	när helskärmsappen stängts
+Last checked {0}  -  next {1}	Senast kontrollerat {0}  -  nästa {1}
+{0} is closed - stop watching?	{0} är stängt – sluta bevaka?
+Stop watching "{0}"	Sluta bevaka ”{0}”
+Keep watching (don't ask again)	Fortsätt bevaka (fråga inte igen)
+Open it	Öppna det
+pointed-at status	utpekad status
+Open in TicketWatch	Öppna i TicketWatch
+Open in my web browser	Öppna i min webbläsare
+Rename...	Byt namn...
+Add a ticket to watch...	Lägg till ett ärende att bevaka...
+Watched tickets ({0})	Bevakade ärenden ({0})
+Update to {0}...	Uppdatera till {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	TicketWatch {0} är installerat på den här datorn.\n\nUppdatera till version {1}?
+TicketWatch couldn't be installed:\n\n{0}	TicketWatch kunde inte installeras:\n\n{0}
+Install settings updated.	Installationsinställningarna har uppdaterats.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	Avinstallera TicketWatch från den här datorn?\n\nProgrammet, dess genvägar på Start-menyn och skrivbordet samt autostarten tas bort.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	Ta också bort dina inställningar, ärendehistorik och sparade inloggningar?\n\nVälj Nej för att behålla dem om du installerar TicketWatch igen.
+Uninstall failed:\n\n{0}	Avinstallationen misslyckades:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch har avinstallerats. Det stängs nu.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	Glöm sparade inloggningar för alla supportsidor?\n\nTicketWatch startar om och du måste logga in igen.
+Restart TicketWatch now to switch language?	Starta om TicketWatch nu för att byta språk?
+the background browser closed	bakgrundswebbläsaren stängdes
+closing	stänger
+couldn't find the status you pointed at (the page may have changed - point at it again)	hittade inte statusen du pekade ut (sidan kan ha ändrats – peka ut den igen)
+the ticket list did not load	ärendelistan laddades inte
+timed out loading the page	tidsgränsen nåddes när sidan laddades
+new reply or update	nytt svar eller uppdatering
+no longer listed ({0})	inte längre listat ({0})
+first seen {0}	först sett {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	Konfigurerar TicketWatch (bara första gången)...\nLaddar ner webbläsarkomponenten.
+Watch your support tickets	Bevaka dina supportärenden
+Watch this page	Bevaka den här sidan
+Point at status	Peka ut status
+Settings	Inställningar
+Go to	Gå till
+Wrong or no tickets found? Report it	Fel eller inga ärenden hittades? Rapportera det
+Couldn't start the browser:\n{0}	Kunde inte starta webbläsaren:\n{0}
+Choose a support site...	Välj en supportsida...
+Watched: {0}	Bevakas: {0}
+Sign in: {0}	Logga in: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	Adressen till sidan som listar dina supportärenden (eller inloggningssidan för den supportsidan):
+TicketWatch - any site	TicketWatch – valfri sida
+Open your support site's ticket list first (use Go to).	Öppna först ärendelistan på din supportsida (via Gå till).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	Det här ser ut som en inloggningssida. Logga in först och öppna sedan sidan som listar dina ärenden.
+Name for this in TicketWatch (shown in alerts):	Namn i TicketWatch (visas i aviseringar):
+TicketWatch - name	TicketWatch – namn
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch hittade inga ärendestatusar på den här sidan på egen hand.\n\nKlicka på ”Peka ut status” och klicka sedan på ditt ärendes status på sidan – det fungerar på alla sidor.
+Found 1 ticket:	Hittade 1 ärende:
+Found {0} tickets:	Hittade {0} ärenden:
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	Bevaka den här sidan?\n\nOm det inte stämmer, klicka på Nej och använd ”Peka ut status” i stället.
+Couldn't read this page: {0}	Kunde inte läsa sidan: {0}
+Open the support page that TicketWatch has trouble with first.	Öppna först supportsidan som TicketWatch har problem med.
+Couldn't build the report: {0}	Kunde inte skapa rapporten: {0}
+Click the status... (Esc cancels)	Klicka på statusen... (Esc avbryter)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	Bevaka den här statusen?\n\n  ”{0}”\n\nTicketWatch aviserar dig när texten ändras.
+{0} ticket	{0}-ärende
+Couldn't use this page: {0}	Kan inte använda sidan: {0}
+Uninstall TicketWatch from this PC?	Avinstallera TicketWatch från den här datorn?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	Stäng TicketWatch först (högerklicka på ikonen > Avsluta) och avinstallera sedan igen.
+TicketWatch has been uninstalled.	TicketWatch har avinstallerats.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch körs redan – ikonen finns i meddelandefältet bredvid klockan (eller under ^-pilen).\n\nStäng den och starta den här kopian i stället?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	Den körande TicketWatch stängdes inte (äldre versioner kan inte stängas på det här sättet).\n\nHögerklicka på ikonen, välj Avsluta och starta sedan den här kopian igen.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch behöver Microsoft Edge WebView2 Runtime, som inte är installerat.\n\nÖppna nedladdningssidan nu?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch kunde inte starta:\n\n{0}\n\nDetaljer finns i {1}
+Open ticket page	Öppna ärendesidan
+{0}: sent	{0}: skickat
+{0}: failed - {1}	{0}: misslyckades – {1}
+the key/token was rejected ({0})	nyckeln/token avvisades ({0})
+this webhook doesn't exist any more (404)	den här webhooken finns inte längre (404)
+not found - check the address/IDs (404)	hittades inte – kontrollera adressen/ID:na (404)
+the service rejected the details - check them (400)	tjänsten avvisade uppgifterna – kontrollera dem (400)
+rate limited - too many messages (429)	begränsat – för många meddelanden (429)
+TicketWatch settings	TicketWatch-inställningar
+Settings  -  version {0}	Inställningar  -  version {0}
+Save	Spara
+Cancel	Avbryt
+Clear	Rensa
+Name	Namn
+Site	Sida
+How	Hur
+Tickets	Ärenden
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	Sidorna som TicketWatch kontrollerar. För att lägga till en öppnar du TicketWatch-fönstret, går till din ärendesida och klickar på Bevaka den här sidan (eller Peka ut status).
+Add a ticket...	Lägg till ett ärende...
+Open	Öppna
+Open in my browser	Öppna i min webbläsare
+Select a ticket in the list first.	Välj först ett ärende i listan.
+signed out	utloggad
+can't reach the page	sidan går inte att nå
+Pointed-at status	Utpekad status
+Auto-detected	Identifierad automatiskt
+Checking	Kontroll
+How often and how TicketWatch looks at your tickets.	Hur ofta och hur TicketWatch tittar på dina ärenden.
+Every {0} minutes	Var {0}:e minut
+Check every	Kontrollera var
+How often each ticket page is checked.	Hur ofta varje ärendesida kontrolleras.
+Vary the check time	Variera kontrolltiden
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	Varje kontroll sker upp till 2 minuter tidigare eller senare, så att kontrollerna inte blir robotaktigt regelbundna.
+Stops checking until you turn this off again.	Slutar kontrollera tills du stänger av det här igen.
+While you're gaming	Medan du spelar
+Wait while a full-screen game is running	Vänta medan ett spel i helskärm körs
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	Schemalagda kontroller väntar tills du lämnar spelet och körs sedan direkt. Kontrollera nu körs alltid.
+Lighter checks	Lättare kontroller
+The background browser skips images, fonts and video, so each check uses less data and CPU.	Bakgrundswebbläsaren hoppar över bilder, typsnitt och video, så varje kontroll använder mindre data och CPU.
+Advanced	Avancerat
+Keep a background browser open	Håll en bakgrundswebbläsare öppen
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	Behövs bara om en sida loggar ut dig mellan kontrollerna. Använder ca 150 MB minne.
+Alerts	Aviseringar
+How TicketWatch gets your attention on this PC.	Hur TicketWatch fångar din uppmärksamhet på den här datorn.
+When a ticket changes	När ett ärende ändras
+Windows notification	Windows-avisering
+Always on, so you never miss a change.	Alltid på, så att du aldrig missar en ändring.
+Always on	Alltid på
+Notifications with buttons	Aviseringar med knappar
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	Knapparna Öppna ärende och Öppna i webbläsaren, sparade i Meddelandecenter. Kräver att TicketWatch är installerat (Installation och app); annars används den klassiska ballongen.
+Also alert on new replies and updates	Avisera även om nya svar och uppdateringar
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	När ett ärendes detaljer ändras (som senast uppdaterad-datum eller antal svar) men statusen är densamma.
+Alert on new replies and updates	Avisera om nya svar och uppdateringar
+Play a sound	Spela ett ljud
+Play a sound when a ticket changes	Spela ett ljud när ett ärende ändras
+Play	Spela
+Sound	Ljud
+Played when a ticket's status changes.	Spelas när ett ärendes status ändras.
+After every check	Efter varje kontroll
+Show a notification after every check	Visa en avisering efter varje kontroll
+Even when nothing changed - handy to know it's working.	Även när inget ändrats – praktiskt för att veta att det fungerar.
+Notification after every check	Avisering efter varje kontroll
+Also play a sound	Spela även ett ljud
+Sound after every check	Ljud efter varje kontroll
+Played after each check.	Spelas efter varje kontroll.
+Volume and quiet hours	Volym och tysta timmar
+Volume	Volym
+For TicketWatch's sounds only.	Endast för TicketWatchs ljud.
+Quiet hours	Tysta timmar
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	Inga ljud på natten. Aviseringar och mobil-/Discord-aviseringar kommer ändå.
+Quiet from	Tyst från
+to	till
+Your own sound	Ditt eget ljud
+Custom sound file	Egen ljudfil
+Choose .wav file...	Välj .wav-fil...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	Ingen fil vald. Välj en och välj sedan ”Egen .wav-fil” som ljud ovan.
+WAV sound	WAV-ljud
+Choose an alert sound	Välj ett larmljud
+Phone & Discord	Mobil och Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	Få aviseringar när du inte är vid datorn. Konfigurera någon av tjänsterna nedan – det räcker med en.
+Send an alert when...	Skicka en avisering när...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	Ändringar och problem kommer som brådskande aviseringar (med ping); resten kommer tyst.
+A ticket's status changes	Ett ärendes status ändras
+Alert when a status changes	Avisera när en status ändras
+There's a problem	Det uppstår ett problem
+Signed out, or a page can't be reached.	Utloggad, eller en sida går inte att nå.
+Alert on problems	Avisera vid problem
+Alert after every check	Avisera efter varje kontroll
+Once a day: 'still watching'	En gång om dagen: ”bevakar fortfarande”
+Daily still-watching message	Dagligt ”bevakar fortfarande”-meddelande
+Daily message time	Tid för dagligt meddelande
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	På en egen server: Redigera kanal > Integrationer > Webhooks > Ny webhook > Kopiera webhook-URL. För ping, ditt användar-ID: Användarinställningar > Avancerat > Utvecklarläge, högerklicka sedan på ditt namn > Kopiera användar-ID.
+Webhook address	Webhook-adress
+Your user ID (to ping you)	Ditt användar-ID (för att pinga dig)
+Send a test message	Skicka ett testmeddelande
+Test Discord	Testa Discord
+ntfy (free phone notifications)	ntfy (gratis mobilaviseringar)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	Installera ntfy-appen, prenumerera på ett ämnesnamn som bara du känner till och ange det här.
+Server	Server
+Topic	Ämne
+What's ntfy?	Vad är ntfy?
+Test ntfy	Testa ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	Skapa en bot med @BotFather, skicka ett meddelande till boten och ange sedan bot-token och ditt chatt-ID.
+Bot token	Bot-token
+Chat ID	Chatt-ID
+How?	Hur?
+Test Telegram	Testa Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	Betalapp med gratis provperiod. Använd din användarnyckel och en app-token som du skapar på pushover.net.
+User key	Användarnyckel
+App token	App-token
+pushover.net	pushover.net
+Test Pushover	Testa Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	Håll de här adresserna och nycklarna privata – alla som har dem kan skicka meddelanden till dig.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Discord-webhooken ska se ut som https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	Ett Discord-användar-ID är ett tal med 17–20 siffror.
+The ntfy server should be an https:// address (default https://ntfy.sh).	ntfy-servern ska vara en https://-adress (standard https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	Ett ntfy-ämne får bara innehålla bokstäver, siffror, - och _ (upp till 64).
+Telegram needs both the bot token and the chat ID.	Telegram behöver både bot-token och chatt-ID.
+That doesn't look like a Telegram bot token (123456:ABC...).	Det ser inte ut som en Telegram-bot-token (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	Ett Telegram-chatt-ID är ett tal (eller @kanalnamn).
+Pushover needs both your user key and an app token.	Pushover behöver din användarnyckel och en app-token.
+A Pushover user key is 30 letters and numbers.	En Pushover-användarnyckel består av 30 bokstäver och siffror.
+A Pushover app token is 30 letters and numbers.	En Pushover-app-token består av 30 bokstäver och siffror.
+Fill in the {0} details first.	Fyll först i uppgifterna för {0}.
+Check your phone/Discord - a test message should have arrived.	Kolla mobilen/Discord – ett testmeddelande borde ha kommit.
+TicketWatch - test	TicketWatch – test
+Install & app	Installation och app
+Install	Installera
+Install TicketWatch on this PC	Installera TicketWatch på den här datorn
+Start with Windows	Starta med Windows
+TicketWatch starts quietly in the system tray when you sign in.	TicketWatch startar tyst i meddelandefältet när du loggar in.
+Always show the icon in the system tray	Visa alltid ikonen i meddelandefältet
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	Håller TicketWatch-ikonen bredvid klockan i stället för gömd under ^-pilen. Windows 11; i Windows 10 drar du ikonen från ^-området till aktivitetsfältet.
+Always show the tray icon	Visa alltid ikonen
+Desktop shortcut	Genväg på skrivbordet
+Appearance	Utseende
+Same as Windows	Samma som Windows
+Light	Ljust
+Dark	Mörkt
+Theme	Tema
+Light or dark windows.	Ljusa eller mörka fönster.
+Same as Windows ({0})	Samma som Windows ({0})
+Language	Språk
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	För TicketWatchs fönster, menyer och aviseringar. TicketWatch startar om för att byta.
+Updates	Uppdateringar
+Check for updates	Sök efter uppdateringar
+Check for a new version once a day	Sök efter en ny version en gång om dagen
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	Frågar GitHub efter den senaste versionen av {0}. Inget annat skickas. Om det finns en, klicka på aviseringen för att uppdatera.
+Not available in this build.	Inte tillgängligt i den här versionen.
+You have version {0}	Du har version {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	Uppdateringar laddas ner från GitHub och kontrolleras mot versionens SHA-256-kontrollsumma innan de används.
+Your data	Dina data
+Settings, history and log	Inställningar, historik och logg
+Open folder	Öppna mapp
+Open log	Öppna logg
+Saved logins	Sparade inloggningar
+Sign-ins to support sites, kept in {0}.	Inloggningar på supportsidor, sparade i {0}.
+Log out of all sites...	Logga ut från alla sidor...
+Free and open source (MIT licence).	Gratis och öppen källkod (MIT-licens).
+Project page	Projektsida
+Installed on this PC	Installerat på den här datorn
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	I {0}, med en genväg på Start-menyn. Ta bort det med Avinstallera här eller via Windows-inställningar > Appar.
+Uninstall...	Avinstallera...
+Installed copy found	Installerad kopia hittades
+Version {0} is installed in {1}, but you're running a copy from {2}.	Version {0} är installerad i {1}, men du kör en kopia från {2}.
+Update it to this version?	Uppdatera den till den här versionen?
+Switch to the installed copy?	Byta till den installerade kopian?
+Switch	Byt
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Kopierar TicketWatch till {0} och lägger till det på Start-menyn, så att det fortsätter fungera om du flyttar eller tar bort den här nedladdningen. Inga administratörsrättigheter behövs.
+History	Historik
+Each ticket's status over time, newest activity first.	Varje ärendes status över tid, senaste aktivitet först.
+Refresh	Uppdatera
+Open full log	Öppna hela loggen
+No status history yet. It fills in as TicketWatch checks your tickets.	Ingen statushistorik än. Den fylls på när TicketWatch kontrollerar dina ärenden.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	Välj först en .wav-fil för ”Egen .wav-fil” (under Ditt eget ljud).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	De tysta timmarna börjar och slutar samtidigt. Välj olika tider eller stäng av tysta timmar.
+TicketWatch - report a detection problem	TicketWatch – rapportera ett identifieringsproblem
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	Det här är allt rapporten innehåller: sidans upplägg och eventuella statusord. Namn, e-postadresser, meddelandetext och ärendenummer ersätts med platshållare. Inget skickas automatiskt – kopiera den och klistra in den i ett issue om du är nöjd.
+Copy to clipboard	Kopiera till urklipp
+Copied	Kopierat
+Copy and open a GitHub issue	Kopiera och öppna ett GitHub-issue
+Close	Stäng
+Log in, then click My tickets (top right).	Logga in och klicka sedan på Mina ärenden (uppe till höger).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	Logga in och öppna sedan Mina ärenden. Ärendena listas per spelets supportsida.
+Sign in, then open View my help requests.	Logga in och öppna sedan Visa mina hjälpförfrågningar.
+Sign in, then click My requests (envelope icon, top right).	Logga in och klicka sedan på Mina förfrågningar (kuvertikonen uppe till höger).
+Sign in to see My cases.	Logga in för att se Mina ärenden.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	Logga in, öppna menyn (uppe till vänster) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	Logga in och öppna sedan dina ärenden / din supporthistorik.
+Sign in, then open your cases or appeal status.	Logga in och öppna sedan dina ärenden eller status för din överklagan.
+Sign in, then open your support requests.	Logga in och öppna sedan dina supportförfrågningar.
+Sign in, then open My Tickets.	Logga in och öppna sedan Mina ärenden.
+Sign in, then open your requests.	Logga in och öppna sedan dina förfrågningar.
+Sign in to see My activities / requests.	Logga in för att se Mina aktiviteter / förfrågningar.
+Sign in, then open your tickets.	Logga in och öppna sedan dina ärenden.
+Type or paste the address of the page that lists your tickets.	Skriv eller klistra in adressen till sidan som listar dina ärenden.
+EU customer service	Kundtjänst EU
+Cork, Ireland	Cork, Irland
+Americas customer service	Kundtjänst Amerika
+Austin, TX	Austin, TX
+EMEA HQ & player support	EMEA-huvudkontor och spelarsupport
+Dublin, Ireland	Dublin, Irland
+HQ	Huvudkontor
+Los Angeles, CA	Los Angeles, CA
+Valve HQ	Valves huvudkontor
+Bellevue, WA	Bellevue, WA
+Cary, NC	Cary, NC
+European customer experience centre	Europeiskt kundupplevelsecenter
+Galway, Ireland	Galway, Irland
+customer experience centre	kundupplevelsecenter
+customer experience (HQ)	kundupplevelse (huvudkontor)
+New York, NY	New York, NY
+EMEA customer relationship centre	EMEA-kundrelationscenter
+Newcastle, UK	Newcastle, Storbritannien
+customer relationship centre	kundrelationscenter
+player support	spelarsupport
+El Segundo, CA	El Segundo, CA
+Microsoft HQ	Microsofts huvudkontor
+Redmond, WA	Redmond, WA
+Rockville, MD	Rockville, MD
+San Francisco, CA	San Francisco, CA
+Cambridge, UK	Cambridge, Storbritannien
+Any other site...	Annan sida...
+(no sound)	(inget ljud)
+Custom .wav file	Egen .wav-fil
+Ship's fog horn	Fartygets mistlur
+Ship's bell	Skeppsklocka
+Klaxon (a-oo-ga)	Signalhorn (a-oo-ga)
+Two-tone siren	Tvåtonssiren
+Alarm clock	Väckarklocka
+Gong	Gong
+Retro game jingle	Retrospelsjingel
+Gentle chime	Mjukt klockspel
+this release doesn't include TicketWatch.exe and its checksum file	den här versionen innehåller inte TicketWatch.exe och dess kontrollsummefil
+the release's checksum file couldn't be read	versionens kontrollsummefil kunde inte läsas
+the download didn't match the release's checksum, so it wasn't used	nedladdningen matchade inte versionens kontrollsumma, så den användes inte
+the download isn't a TicketWatch program	nedladdningen är inte ett TicketWatch-program
+the download's version ({0}) doesn't match the release ({1})	nedladdningens version ({0}) matchar inte utgåvan ({1})
+Set up TicketWatch	Konfigurera TicketWatch
+Welcome to TicketWatch	Välkommen till TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch bor i meddelandefältet bredvid klockan och kontrollerar dina supportärenden i bakgrunden. Välj hur du vill att det ska konfigureras – du kan ändra allt senare under Inställningar > Installation och app.
+Install on this PC	Installera på den här datorn
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Kopierar TicketWatch till din användarmapp och lägger till det på Start-menyn, så att det fortsätter fungera om du flyttar eller tar bort den här nedladdningen. Inga administratörsrättigheter behövs.
+Starts quietly in the tray when you sign in.	Startar tyst i meddelandefältet när du loggar in.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	Bredvid klockan, inte gömd under ^-pilen (Windows 11).
+Set up	Konfigurera
+Not now	Inte nu
+unknown error	okänt fel
+{0}: new reply or update (still {1}) - now shows {2}	{0}: nytt svar eller uppdatering (fortfarande {1}) – visar nu {2}
+{0}: new reply or update (still {1})	{0}: nytt svar eller uppdatering (fortfarande {1})
+New ticket {0}: {1}	Nytt ärende {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} listas inte längre (stängt eller arkiverat?)

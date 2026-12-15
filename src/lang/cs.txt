@@ -1,0 +1,415 @@
+# TicketWatch - Čeština (cs). One line per phrase: English, a tab, then the translation.
+# \n is a new line. Keep {0}, {1}... exactly. Improvements welcome on GitHub.
+
+TicketWatch updated to {0}	TicketWatch byl aktualizován na verzi {0}
+See what's new in Settings > Install & app.	Novinky najdete v Nastavení > Instalace a aplikace.
+TicketWatch is installed	TicketWatch je nainstalován
+Find it in the Start menu. You can delete the copy you downloaded.	Najdete ho v nabídce Start. Staženou kopii můžete smazat.
+{0}: time unavailable	{0}: čas není k dispozici
+same as you	stejně jako u vás
+{0}h behind you	o {0} h za vámi
+{0}h ahead of you	o {0} h před vámi
+Choose a support site in 'Go to' to see the local time where its support team works.	Vyberte web podpory v „Přejít na“ a uvidíte místní čas jeho týmu podpory.
+Checking is paused.\n\nResume checking and check now?	Kontrola je pozastavena.\n\nPokračovat a zkontrolovat hned?
+Already checking - results in a moment.	Kontrola už probíhá – výsledek za chvíli.
+{0}: can't check right now ({1}). Will keep trying.	{0}: teď nelze zkontrolovat ({1}). Bude to dál zkoušet.
+{0}: you've been signed out. Click here, log in, then close the window.	{0}: byli jste odhlášeni. Klikněte sem, přihlaste se a zavřete okno.
+{0}: signed in again - watching.	{0}: znovu přihlášeno – sleduje se.
+{0}: checking works again.	{0}: kontrola opět funguje.
+Open ticket	Otevřít požadavek
+Open in browser	Otevřít v prohlížeči
+Stop watching	Přestat sledovat
+It's closed - you can stop watching it from the tray menu.	Je uzavřený – sledování můžete ukončit v nabídce v oznamovací oblasti.
+New reply or update on your ticket	Nová odpověď nebo změna ve vašem požadavku
+Ticket status changed!	Stav požadavku se změnil!
+Click to open.	Klikněte pro otevření.
+Sign in	Přihlásit se
+TicketWatch needs attention	TicketWatch potřebuje vaši pozornost
+TicketWatch is watching	TicketWatch sleduje
+Checking every {0} minutes.	Kontroluje každých {0} minut.
+TicketWatch is back to normal	TicketWatch opět funguje normálně
+Checked at {0} - no change	Zkontrolováno v {0} – beze změny
+Checked at {0}	Zkontrolováno v {0}
+Tip: alerts on your phone	Tip: upozornění na telefon
+TicketWatch can alert your phone (ntfy, Telegram, Pushover or Discord) when a ticket changes.\nRight-click the tray icon > Settings... > Phone & Discord.	TicketWatch může upozornit váš telefon (ntfy, Telegram, Pushover nebo Discord), když se požadavek změní.\nKlikněte pravým tlačítkem na ikonu v oznamovací oblasti > Nastavení... > Telefon a Discord.
+No tickets listed	Žádné požadavky v seznamu
+No ticket status found	Stav požadavku nenalezen
+Example ticket: Open -> Answered  (TEST)	Ukázkový požadavek: Otevřeno -> Zodpovězeno  (TEST)
+Example ticket	Ukázkový požadavek
+TEST	TEST
+Ticket status changed! (TEST)	Stav požadavku se změnil! (TEST)
+This is only a test - nothing really changed.	Je to jen test – nic se doopravdy nezměnilo.
+TEST - Ticket status changed!	TEST – Stav požadavku se změnil!
+{0}: signed out - open to log in	{0}: odhlášeno – otevřete a přihlaste se
+{0}: can't reach the page	{0}: stránka je nedostupná
+not checked yet	zatím nekontrolováno
+Nothing watched yet.	Zatím se nic nesleduje.
+never	nikdy
+unknown	neznámé
+Nothing watched yet: choose your support site in 'Go to', log in, open your tickets, then click 'Watch this page'.	Zatím se nic nesleduje: vyberte web podpory v „Přejít na“, přihlaste se, otevřete své požadavky a klikněte na „Sledovat tuto stránku“.
+PAUSED	POZASTAVENO
+Last checked: {0}	Naposledy zkontrolováno: {0}
+checking now...	probíhá kontrola...
+TicketWatch test	Test TicketWatch
+Alerts are working.	Upozornění fungují.
+No phone or Discord alerts are set up yet.\n\nOpen Settings... > Phone & Discord to add one.	Zatím nejsou nastavena upozornění na telefon ani Discord.\n\nOtevřete Nastavení... > Telefon a Discord a nějaké přidejte.
+Test alert	Testovací upozornění
+Checking is PAUSED.	Kontrola je POZASTAVENA.
+TicketWatch is still watching	TicketWatch stále sleduje
+Last checked {0}	Naposledy zkontrolováno {0}
+TicketWatch {0} is available	K dispozici je TicketWatch {0}
+Click to update now - it takes a few seconds and keeps your tickets and settings.	Klikněte pro okamžitou aktualizaci – trvá pár sekund a vaše požadavky i nastavení zůstanou.
+Update now	Aktualizovat hned
+What's new	Novinky
+Couldn't reach GitHub to check for updates. Try again later.	Nepodařilo se spojit s GitHubem kvůli aktualizacím. Zkuste to později.
+You have the latest version ({0}).	Máte nejnovější verzi ({0}).
+Update TicketWatch from {0} to {1} now?\n\nTicketWatch restarts. Your tickets, logins and settings are kept.	Aktualizovat TicketWatch z {0} na {1} hned?\n\nTicketWatch se restartuje. Vaše požadavky, přihlášení a nastavení zůstanou.
+Updating TicketWatch	Aktualizace TicketWatch
+Downloading version {0}...	Stahování verze {0}...
+The update couldn't be installed automatically:\n{0}\n\nOpen the download page instead?	Aktualizaci se nepodařilo nainstalovat automaticky:\n{0}\n\nOtevřít místo toho stránku ke stažení?
+My tickets	Moje požadavky
+Stop watching "{0}"?\n\nIts ticket history is kept.	Přestat sledovat „{0}“?\n\nHistorie požadavku zůstane.
+New name for this watched ticket:	Nový název sledovaného požadavku:
+TicketWatch - rename	TicketWatch – přejmenovat
+TicketWatch - paused	TicketWatch – pozastaveno
+TicketWatch - nothing watched yet	TicketWatch – zatím se nic nesleduje
+TicketWatch - please log in again	TicketWatch – přihlaste se znovu
+CHANGED	ZMĚNĚNO
+Status	Stav
+Last checked	Naposledy zkontrolováno
+Open TicketWatch	Otevřít TicketWatch
+Check now	Zkontrolovat hned
+Watched tickets	Sledované požadavky
+Test	Test
+Simulate a status change	Simulovat změnu stavu
+Send a test alert to phone/Discord	Poslat testovací upozornění na telefon/Discord
+Play the alert sound	Přehrát zvuk upozornění
+Pause checking	Pozastavit kontrolu
+Settings...	Nastavení...
+Ticket history	Historie požadavků
+Update	Aktualizovat
+Restart	Restartovat
+Exit	Ukončit
+Nothing watched yet - open TicketWatch to add a ticket	Zatím se nic nesleduje – otevřete TicketWatch a přidejte požadavek
+...and {0} more	...a {0} dalších
+paused	pozastaveno
+after the full-screen app closes	po zavření aplikace na celou obrazovku
+Last checked {0}  -  next {1}	Naposledy zkontrolováno {0}  -  další {1}
+{0} is closed - stop watching?	{0} je uzavřený – přestat sledovat?
+Stop watching "{0}"	Přestat sledovat „{0}“
+Keep watching (don't ask again)	Dál sledovat (už se neptat)
+Open it	Otevřít
+pointed-at status	ukázaný stav
+Open in TicketWatch	Otevřít v TicketWatch
+Open in my web browser	Otevřít v mém prohlížeči
+Rename...	Přejmenovat...
+Add a ticket to watch...	Přidat požadavek ke sledování...
+Watched tickets ({0})	Sledované požadavky ({0})
+Update to {0}...	Aktualizovat na {0}...
+TicketWatch {0} is installed on this PC.\n\nUpdate it to version {1}?	Na tomto počítači je nainstalován TicketWatch {0}.\n\nAktualizovat na verzi {1}?
+TicketWatch couldn't be installed:\n\n{0}	TicketWatch se nepodařilo nainstalovat:\n\n{0}
+Install settings updated.	Nastavení instalace aktualizováno.
+Uninstall TicketWatch from this PC?\n\nThis removes the program, its Start menu and desktop shortcuts and its startup entry.	Odinstalovat TicketWatch z tohoto počítače?\n\nOdebere se program, jeho zástupci v nabídce Start a na ploše a položka po spuštění.
+Also delete your settings, ticket history and saved logins?\n\nChoose No to keep them in case you install TicketWatch again.	Smazat také nastavení, historii požadavků a uložená přihlášení?\n\nZvolte Ne a ponechte je pro případ, že TicketWatch znovu nainstalujete.
+Uninstall failed:\n\n{0}	Odinstalace selhala:\n\n{0}
+TicketWatch has been uninstalled. It will close now.	TicketWatch byl odinstalován. Nyní se zavře.
+Forget the saved logins for every support site?\n\nTicketWatch will restart and you'll need to log in again.	Zapomenout uložená přihlášení na všech webech podpory?\n\nTicketWatch se restartuje a budete se muset znovu přihlásit.
+Restart TicketWatch now to switch language?	Restartovat TicketWatch hned kvůli změně jazyka?
+the background browser closed	prohlížeč na pozadí se zavřel
+closing	zavírání
+couldn't find the status you pointed at (the page may have changed - point at it again)	ukázaný stav se nepodařilo najít (stránka se mohla změnit – ukažte na něj znovu)
+the ticket list did not load	seznam požadavků se nenačetl
+timed out loading the page	vypršel čas načítání stránky
+new reply or update	nová odpověď nebo změna
+no longer listed ({0})	už není v seznamu ({0})
+first seen {0}	poprvé zjištěno {0}
+Setting up TicketWatch (first run only)...\nDownloading the browser component.	Nastavování TicketWatch (jen při prvním spuštění)...\nStahování komponenty prohlížeče.
+Watch your support tickets	Sledujte své požadavky na podporu
+Watch this page	Sledovat tuto stránku
+Point at status	Ukázat na stav
+Settings	Nastavení
+Go to	Přejít na
+Wrong or no tickets found? Report it	Špatné nebo žádné požadavky? Nahlaste to
+Couldn't start the browser:\n{0}	Prohlížeč se nepodařilo spustit:\n{0}
+Choose a support site...	Vyberte web podpory...
+Watched: {0}	Sledováno: {0}
+Sign in: {0}	Přihlásit se: {0}
+Address of the page that lists your support tickets (or the sign-in page of that support site):	Adresa stránky se seznamem vašich požadavků (nebo přihlašovací stránky toho webu podpory):
+TicketWatch - any site	TicketWatch – libovolný web
+Open your support site's ticket list first (use Go to).	Nejprve otevřete seznam požadavků na webu podpory (přes „Přejít na“).
+This looks like a sign-in page. Log in first, then open the page that lists your tickets.	Vypadá to jako přihlašovací stránka. Nejprve se přihlaste a pak otevřete stránku se seznamem požadavků.
+Name for this in TicketWatch (shown in alerts):	Název v TicketWatch (zobrazuje se v upozorněních):
+TicketWatch - name	TicketWatch – název
+TicketWatch couldn't spot any ticket statuses on this page by itself.\n\nClick 'Point at status', then click the status of your ticket on the page - that works on any site.	TicketWatch na této stránce sám nenašel žádný stav požadavku.\n\nKlikněte na „Ukázat na stav“ a pak na stav svého požadavku na stránce – funguje to na každém webu.
+Found 1 ticket:	Nalezen 1 požadavek:
+Found {0} tickets:	Nalezené požadavky: {0}
+Watch this page?\n\nIf that's not right, click No and use 'Point at status' instead.	Sledovat tuto stránku?\n\nPokud to nesedí, klikněte na Ne a použijte „Ukázat na stav“.
+Couldn't read this page: {0}	Tuto stránku nelze přečíst: {0}
+Open the support page that TicketWatch has trouble with first.	Nejprve otevřete stránku podpory, se kterou má TicketWatch potíže.
+Couldn't build the report: {0}	Hlášení se nepodařilo vytvořit: {0}
+Click the status... (Esc cancels)	Klikněte na stav... (Esc zruší)
+Watch this status?\n\n  "{0}"\n\nTicketWatch will alert you when this text changes.	Sledovat tento stav?\n\n  „{0}“\n\nTicketWatch vás upozorní, až se tento text změní.
+{0} ticket	Požadavek {0}
+Couldn't use this page: {0}	Tuto stránku nelze použít: {0}
+Uninstall TicketWatch from this PC?	Odinstalovat TicketWatch z tohoto počítače?
+Please close TicketWatch first (right-click its tray icon > Exit), then uninstall again.	Nejprve zavřete TicketWatch (pravým tlačítkem na ikonu > Ukončit) a pak odinstalujte znovu.
+TicketWatch has been uninstalled.	TicketWatch byl odinstalován.
+TicketWatch is already running - its icon is in the system tray, next to the clock (or under the ^ arrow).\n\nClose that one and start this copy instead?	TicketWatch už běží – jeho ikona je v oznamovací oblasti vedle hodin (nebo pod šipkou ^).\n\nZavřít ho a spustit místo něj tuto kopii?
+The running TicketWatch didn't close (older versions can't be closed this way).\n\nRight-click its tray icon, choose Exit, then start this copy again.	Běžící TicketWatch se nezavřel (starší verze takto zavřít nejde).\n\nKlikněte pravým tlačítkem na ikonu, zvolte Ukončit a spusťte tuto kopii znovu.
+TicketWatch needs the Microsoft Edge WebView2 Runtime, which isn't installed.\n\nOpen the download page now?	TicketWatch potřebuje Microsoft Edge WebView2 Runtime, který není nainstalován.\n\nOtevřít stránku ke stažení?
+TicketWatch couldn't start:\n\n{0}\n\nDetails are in {1}	TicketWatch se nepodařilo spustit:\n\n{0}\n\nPodrobnosti jsou v {1}
+Open ticket page	Otevřít stránku požadavku
+{0}: sent	{0}: odesláno
+{0}: failed - {1}	{0}: selhalo – {1}
+the key/token was rejected ({0})	klíč/token byl odmítnut ({0})
+this webhook doesn't exist any more (404)	tento webhook už neexistuje (404)
+not found - check the address/IDs (404)	nenalezeno – zkontrolujte adresu/ID (404)
+the service rejected the details - check them (400)	služba odmítla údaje – zkontrolujte je (400)
+rate limited - too many messages (429)	limit – příliš mnoho zpráv (429)
+TicketWatch settings	Nastavení TicketWatch
+Settings  -  version {0}	Nastavení  -  verze {0}
+Save	Uložit
+Cancel	Zrušit
+Clear	Vymazat
+Name	Název
+Site	Web
+How	Způsob
+Tickets	Požadavky
+The pages TicketWatch checks. To add one, open the TicketWatch window, go to your tickets page and click Watch this page (or Point at status).	Stránky, které TicketWatch kontroluje. Novou přidáte tak, že otevřete okno TicketWatch, přejdete na stránku požadavků a kliknete na Sledovat tuto stránku (nebo Ukázat na stav).
+Add a ticket...	Přidat požadavek...
+Open	Otevřít
+Open in my browser	Otevřít v mém prohlížeči
+Select a ticket in the list first.	Nejprve vyberte požadavek v seznamu.
+signed out	odhlášeno
+can't reach the page	stránka je nedostupná
+Pointed-at status	Ukázaný stav
+Auto-detected	Rozpoznáno automaticky
+Checking	Kontrola
+How often and how TicketWatch looks at your tickets.	Jak často a jak TicketWatch kontroluje vaše požadavky.
+Every {0} minutes	Každých {0} minut
+Check every	Kontrolovat každých
+How often each ticket page is checked.	Jak často se kontroluje každá stránka požadavků.
+Vary the check time	Měnit čas kontroly
+Each check comes up to 2 minutes earlier or later, so checks aren't robotically regular.	Každá kontrola proběhne až o 2 minuty dříve nebo později, aby nebyly roboticky pravidelné.
+Stops checking until you turn this off again.	Zastaví kontrolu, dokud to nevypnete.
+While you're gaming	Při hraní
+Wait while a full-screen game is running	Čekat, dokud běží hra na celou obrazovku
+Scheduled checks wait until you leave the game, then run straight away. Check now always runs.	Plánované kontroly počkají, až hru opustíte, a pak hned proběhnou. Zkontrolovat hned funguje vždy.
+Lighter checks	Lehčí kontroly
+The background browser skips images, fonts and video, so each check uses less data and CPU.	Prohlížeč na pozadí vynechá obrázky, písma a video, takže každá kontrola spotřebuje méně dat a CPU.
+Advanced	Pokročilé
+Keep a background browser open	Nechat otevřený prohlížeč na pozadí
+Only needed if a site keeps signing you out between checks. Uses about 150 MB of memory.	Potřeba jen tehdy, když vás web mezi kontrolami odhlašuje. Zabere asi 150 MB paměti.
+Alerts	Upozornění
+How TicketWatch gets your attention on this PC.	Jak vás TicketWatch na tomto počítači upozorňuje.
+When a ticket changes	Když se požadavek změní
+Windows notification	Oznámení Windows
+Always on, so you never miss a change.	Vždy zapnuto, abyste nepropásli žádnou změnu.
+Always on	Vždy zapnuto
+Notifications with buttons	Oznámení s tlačítky
+Open ticket and Open in browser buttons, kept in the notification centre. Needs TicketWatch installed (Install & app); otherwise the classic tray balloon is used.	Tlačítka Otevřít požadavek a Otevřít v prohlížeči, uložená v centru oznámení. Vyžaduje nainstalovaný TicketWatch (Instalace a aplikace); jinak se použije klasická bublina.
+Also alert on new replies and updates	Upozorňovat i na nové odpovědi a změny
+When a ticket's details change (like its last-updated date or reply count) but its status stays the same.	Když se změní podrobnosti požadavku (třeba datum aktualizace nebo počet odpovědí), ale stav zůstane stejný.
+Alert on new replies and updates	Upozorňovat na nové odpovědi a změny
+Play a sound	Přehrát zvuk
+Play a sound when a ticket changes	Přehrát zvuk, když se požadavek změní
+Play	Přehrát
+Sound	Zvuk
+Played when a ticket's status changes.	Zazní, když se změní stav požadavku.
+After every check	Po každé kontrole
+Show a notification after every check	Zobrazit oznámení po každé kontrole
+Even when nothing changed - handy to know it's working.	I když se nic nezměnilo – praktické pro jistotu, že to funguje.
+Notification after every check	Oznámení po každé kontrole
+Also play a sound	Přehrát i zvuk
+Sound after every check	Zvuk po každé kontrole
+Played after each check.	Zazní po každé kontrole.
+Volume and quiet hours	Hlasitost a tiché hodiny
+Volume	Hlasitost
+For TicketWatch's sounds only.	Jen pro zvuky TicketWatch.
+Quiet hours	Tiché hodiny
+No sounds overnight. Notifications and phone/Discord alerts still arrive.	V noci žádné zvuky. Oznámení a upozornění na telefon/Discord přijdou i tak.
+Quiet from	Ticho od
+to	do
+Your own sound	Vlastní zvuk
+Custom sound file	Vlastní zvukový soubor
+Choose .wav file...	Vybrat soubor .wav...
+No file chosen. Choose one, then pick 'Custom .wav file' as a sound above.	Není vybrán žádný soubor. Vyberte ho a pak výše zvolte zvuk „Vlastní soubor .wav“.
+WAV sound	Zvuk WAV
+Choose an alert sound	Vyberte zvuk upozornění
+Phone & Discord	Telefon a Discord
+Get alerts away from your PC. Set up any of the services below - you only need one.	Dostávejte upozornění, i když nejste u počítače. Nastavte kteroukoli službu níže – stačí jedna.
+Send an alert when...	Poslat upozornění, když...
+Changes and problems arrive as urgent alerts (with a ping); the others arrive quietly.	Změny a problémy přicházejí jako naléhavá upozornění (se zmínkou); ostatní přicházejí potichu.
+A ticket's status changes	Se změní stav požadavku
+Alert when a status changes	Upozornit při změně stavu
+There's a problem	Nastane problém
+Signed out, or a page can't be reached.	Odhlášení nebo nedostupná stránka.
+Alert on problems	Upozornit na problémy
+Alert after every check	Upozornit po každé kontrole
+Once a day: 'still watching'	Jednou denně: „stále sleduji“
+Daily still-watching message	Denní zpráva „stále sleduji“
+Daily message time	Čas denní zprávy
+Discord	Discord
+In a server you own: Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL. For pings, your user ID: User Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.	Na vlastním serveru: Upravit kanál > Integrace > Webhooky > Nový webhook > Kopírovat URL webhooku. Pro zmínky vaše ID uživatele: Uživatelské nastavení > Pokročilé > Vývojářský režim, pak pravým tlačítkem na jméno > Kopírovat ID uživatele.
+Webhook address	Adresa webhooku
+Your user ID (to ping you)	Vaše ID uživatele (pro zmínky)
+Send a test message	Poslat testovací zprávu
+Test Discord	Otestovat Discord
+ntfy (free phone notifications)	ntfy (bezplatná oznámení na telefon)
+Install the ntfy app, subscribe to a topic name only you know, and enter it here.	Nainstalujte aplikaci ntfy, přihlaste se k odběru tématu s názvem, který znáte jen vy, a zadejte ho sem.
+Server	Server
+Topic	Téma
+What's ntfy?	Co je ntfy?
+Test ntfy	Otestovat ntfy
+Telegram	Telegram
+Create a bot with @BotFather, send your bot a message, then enter the bot token and your chat ID.	Vytvořte bota přes @BotFather, pošlete mu zprávu a pak zadejte token bota a své ID chatu.
+Bot token	Token bota
+Chat ID	ID chatu
+How?	Jak?
+Test Telegram	Otestovat Telegram
+Pushover	Pushover
+Paid app with a free trial. Use your user key and an application token you create on pushover.net.	Placená aplikace se zkušební dobou zdarma. Použijte svůj uživatelský klíč a token aplikace vytvořený na pushover.net.
+User key	Uživatelský klíč
+App token	Token aplikace
+pushover.net	pushover.net
+Test Pushover	Otestovat Pushover
+Keep these addresses and keys private - anyone with them can send messages to you.	Tyto adresy a klíče uchovávejte v soukromí – kdo je má, může vám posílat zprávy.
+The Discord webhook should look like https://discord.com/api/webhooks/123.../abc...	Webhook Discordu by měl vypadat jako https://discord.com/api/webhooks/123.../abc...
+A Discord user ID is a 17-20 digit number.	ID uživatele Discordu je číslo o 17–20 číslicích.
+The ntfy server should be an https:// address (default https://ntfy.sh).	Server ntfy musí mít adresu https:// (výchozí https://ntfy.sh).
+An ntfy topic can only use letters, numbers, - and _ (up to 64).	Téma ntfy smí obsahovat jen písmena, číslice, - a _ (až 64).
+Telegram needs both the bot token and the chat ID.	Telegram potřebuje token bota i ID chatu.
+That doesn't look like a Telegram bot token (123456:ABC...).	To nevypadá jako token bota Telegramu (123456:ABC...).
+A Telegram chat ID is a number (or @channelname).	ID chatu Telegramu je číslo (nebo @nazevkanalu).
+Pushover needs both your user key and an app token.	Pushover potřebuje váš uživatelský klíč a token aplikace.
+A Pushover user key is 30 letters and numbers.	Uživatelský klíč Pushover má 30 písmen a číslic.
+A Pushover app token is 30 letters and numbers.	Token aplikace Pushover má 30 písmen a číslic.
+Fill in the {0} details first.	Nejprve vyplňte údaje pro {0}.
+Check your phone/Discord - a test message should have arrived.	Podívejte se do telefonu/na Discord – měla by přijít testovací zpráva.
+TicketWatch - test	TicketWatch – test
+Install & app	Instalace a aplikace
+Install	Nainstalovat
+Install TicketWatch on this PC	Nainstalovat TicketWatch do tohoto počítače
+Start with Windows	Spouštět s Windows
+TicketWatch starts quietly in the system tray when you sign in.	TicketWatch se po přihlášení potichu spustí v oznamovací oblasti.
+Always show the icon in the system tray	Vždy zobrazovat ikonu v oznamovací oblasti
+Keeps the TicketWatch icon next to the clock instead of hidden under the ^ arrow. Windows 11; on Windows 10, drag the icon from the ^ area onto the taskbar.	Drží ikonu TicketWatch vedle hodin místo skrytí pod šipkou ^. Windows 11; ve Windows 10 přetáhněte ikonu z oblasti ^ na hlavní panel.
+Always show the tray icon	Vždy zobrazovat ikonu
+Desktop shortcut	Zástupce na ploše
+Appearance	Vzhled
+Same as Windows	Podle Windows
+Light	Světlý
+Dark	Tmavý
+Theme	Motiv
+Light or dark windows.	Světlá nebo tmavá okna.
+Same as Windows ({0})	Podle Windows ({0})
+Language	Jazyk
+For TicketWatch's windows, menus and alerts. TicketWatch restarts to switch.	Pro okna, nabídky a upozornění TicketWatch. TicketWatch se kvůli změně restartuje.
+Updates	Aktualizace
+Check for updates	Hledat aktualizace
+Check for a new version once a day	Hledat novou verzi jednou denně
+Asks GitHub for the latest release of {0}. Nothing else is sent. When there's one, click the notification to update.	Ptá se GitHubu na nejnovější vydání {0}. Nic jiného se neodesílá. Pokud nějaké je, klikněte na oznámení a aktualizujte.
+Not available in this build.	V tomto sestavení není k dispozici.
+You have version {0}	Máte verzi {0}
+Updates download from GitHub and are checked against the release's SHA-256 checksum before they're used.	Aktualizace se stahují z GitHubu a před použitím se ověřují kontrolním součtem SHA-256 vydání.
+Your data	Vaše data
+Settings, history and log	Nastavení, historie a protokol
+Open folder	Otevřít složku
+Open log	Otevřít protokol
+Saved logins	Uložená přihlášení
+Sign-ins to support sites, kept in {0}.	Přihlášení k webům podpory, uložená v {0}.
+Log out of all sites...	Odhlásit ze všech webů...
+Free and open source (MIT licence).	Zdarma a open source (licence MIT).
+Project page	Stránka projektu
+Installed on this PC	Nainstalováno v tomto počítači
+In {0}, with a Start menu shortcut. To remove it, use Uninstall here or Windows Settings > Apps.	V {0}, se zástupcem v nabídce Start. Odebrat ho můžete tlačítkem Odinstalovat zde nebo v Nastavení Windows > Aplikace.
+Uninstall...	Odinstalovat...
+Installed copy found	Nalezena nainstalovaná kopie
+Version {0} is installed in {1}, but you're running a copy from {2}.	Verze {0} je nainstalována v {1}, ale používáte kopii z {2}.
+Update it to this version?	Aktualizovat ji na tuto verzi?
+Switch to the installed copy?	Přepnout na nainstalovanou kopii?
+Switch	Přepnout
+Copies TicketWatch to {0} and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Zkopíruje TicketWatch do {0} a přidá ho do nabídky Start, aby fungoval, i když tento soubor přesunete nebo smažete. Nejsou potřeba práva správce.
+History	Historie
+Each ticket's status over time, newest activity first.	Stav každého požadavku v čase, nejnovější aktivita první.
+Refresh	Obnovit
+Open full log	Otevřít celý protokol
+No status history yet. It fills in as TicketWatch checks your tickets.	Zatím žádná historie stavů. Zaplní se, jak bude TicketWatch kontrolovat vaše požadavky.
+Choose a .wav file for 'Custom .wav file' first (under Your own sound).	Nejprve vyberte soubor .wav pro „Vlastní soubor .wav“ (v části Vlastní zvuk).
+Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.	Tiché hodiny začínají a končí ve stejný čas. Zvolte různé časy, nebo tiché hodiny vypněte.
+TicketWatch - report a detection problem	TicketWatch – nahlásit problém s rozpoznáním
+This is everything the report contains: the page's layout and any status words. Names, e-mail addresses, message text and ticket numbers are replaced with placeholders. Nothing is sent automatically - copy it and paste it into an issue if you're happy with it.	Toto je vše, co hlášení obsahuje: rozvržení stránky a případná slova stavu. Jména, e-mailové adresy, text zpráv a čísla požadavků jsou nahrazeny zástupnými znaky. Nic se neodesílá automaticky – zkopírujte ho a vložte do issue, pokud souhlasíte.
+Copy to clipboard	Kopírovat do schránky
+Copied	Zkopírováno
+Copy and open a GitHub issue	Zkopírovat a otevřít issue na GitHubu
+Close	Zavřít
+Log in, then click My tickets (top right).	Přihlaste se a klikněte na Moje požadavky (vpravo nahoře).
+Sign in, then open My Tickets. Tickets are listed per game's support site.	Přihlaste se a otevřete Moje požadavky. Požadavky jsou rozdělené podle webu podpory hry.
+Sign in, then open View my help requests.	Přihlaste se a otevřete Zobrazit mé žádosti o pomoc.
+Sign in, then click My requests (envelope icon, top right).	Přihlaste se a klikněte na Moje žádosti (ikona obálky vpravo nahoře).
+Sign in to see My cases.	Přihlaste se a uvidíte Moje případy.
+Sign in, open the menu (top left) > My Dashboard > Tickets.	Přihlaste se, otevřete nabídku (vlevo nahoře) > My Dashboard > Tickets.
+Sign in, then open your cases / support history.	Přihlaste se a otevřete své případy / historii podpory.
+Sign in, then open your cases or appeal status.	Přihlaste se a otevřete své případy nebo stav odvolání.
+Sign in, then open your support requests.	Přihlaste se a otevřete své žádosti o podporu.
+Sign in, then open My Tickets.	Přihlaste se a otevřete Moje požadavky.
+Sign in, then open your requests.	Přihlaste se a otevřete své žádosti.
+Sign in to see My activities / requests.	Přihlaste se a uvidíte Moje aktivity / žádosti.
+Sign in, then open your tickets.	Přihlaste se a otevřete své požadavky.
+Type or paste the address of the page that lists your tickets.	Napište nebo vložte adresu stránky se seznamem vašich požadavků.
+EU customer service	Zákaznický servis EU
+Cork, Ireland	Cork, Irsko
+Americas customer service	Zákaznický servis Amerika
+Austin, TX	Austin, TX
+EMEA HQ & player support	Centrála EMEA a podpora hráčů
+Dublin, Ireland	Dublin, Irsko
+HQ	Centrála
+Los Angeles, CA	Los Angeles, CA
+Valve HQ	Centrála Valve
+Bellevue, WA	Bellevue, WA
+Cary, NC	Cary, NC
+European customer experience centre	Evropské centrum zákaznické péče
+Galway, Ireland	Galway, Irsko
+customer experience centre	centrum zákaznické péče
+customer experience (HQ)	zákaznická péče (centrála)
+New York, NY	New York, NY
+EMEA customer relationship centre	Centrum péče o zákazníky EMEA
+Newcastle, UK	Newcastle, Spojené království
+customer relationship centre	centrum péče o zákazníky
+player support	podpora hráčů
+El Segundo, CA	El Segundo, CA
+Microsoft HQ	Centrála Microsoftu
+Redmond, WA	Redmond, WA
+Rockville, MD	Rockville, MD
+San Francisco, CA	San Francisco, CA
+Cambridge, UK	Cambridge, Spojené království
+Any other site...	Jiný web...
+(no sound)	(bez zvuku)
+Custom .wav file	Vlastní soubor .wav
+Ship's fog horn	Lodní mlhová siréna
+Ship's bell	Lodní zvon
+Klaxon (a-oo-ga)	Klakson (a-u-ga)
+Two-tone siren	Dvoutónová siréna
+Alarm clock	Budík
+Gong	Gong
+Retro game jingle	Znělka retro hry
+Gentle chime	Jemná zvonkohra
+this release doesn't include TicketWatch.exe and its checksum file	toto vydání neobsahuje TicketWatch.exe a soubor s jeho kontrolním součtem
+the release's checksum file couldn't be read	soubor kontrolního součtu vydání nelze přečíst
+the download didn't match the release's checksum, so it wasn't used	stažený soubor neodpovídal kontrolnímu součtu vydání, a proto nebyl použit
+the download isn't a TicketWatch program	stažený soubor není program TicketWatch
+the download's version ({0}) doesn't match the release ({1})	verze staženého souboru ({0}) neodpovídá vydání ({1})
+Set up TicketWatch	Nastavit TicketWatch
+Welcome to TicketWatch	Vítejte v TicketWatch
+TicketWatch lives in the system tray, next to the clock, and checks your support tickets in the background. Choose how you'd like it set up - you can change any of this later in Settings > Install & app.	TicketWatch bydlí v oznamovací oblasti vedle hodin a kontroluje vaše požadavky na podporu na pozadí. Zvolte, jak ho nastavit – vše můžete později změnit v Nastavení > Instalace a aplikace.
+Install on this PC	Nainstalovat do tohoto počítače
+Copies TicketWatch into your user folder and adds it to the Start menu, so it keeps working if you move or delete this download. No admin rights needed.	Zkopíruje TicketWatch do vaší uživatelské složky a přidá ho do nabídky Start, aby fungoval, i když tento soubor přesunete nebo smažete. Nejsou potřeba práva správce.
+Starts quietly in the tray when you sign in.	Po přihlášení se potichu spustí v oznamovací oblasti.
+Next to the clock, not hidden under the ^ arrow (Windows 11).	Vedle hodin, ne skrytá pod šipkou ^ (Windows 11).
+Set up	Nastavit
+Not now	Teď ne
+unknown error	neznámá chyba
+{0}: new reply or update (still {1}) - now shows {2}	{0}: nová odpověď nebo změna (stále {1}) – nyní ukazuje {2}
+{0}: new reply or update (still {1})	{0}: nová odpověď nebo změna (stále {1})
+New ticket {0}: {1}	Nový požadavek {0}: {1}
+{0} is no longer listed (closed or archived?)	{0} už není v seznamu (uzavřen nebo archivován?)
