@@ -209,7 +209,7 @@ namespace TicketWatch
                 Ui.Button("Add a ticket...", () => app.OpenMain(null), true),
                 Ui.Button("Open", () => { var w = Selected(); if (w != null) app.OpenMain(w.Url); }),
                 Ui.Button("Open in my browser", () => { var w = Selected(); if (w != null) App.OpenUrl(w.Url); }),
-                Ui.Button("Rename...", () => { var w = Selected(); if (w != null) { app.RenameWatch(w); LoadTickets(); } }),
+                Ui.Button("Rename...", () => { var w = Selected(); if (w != null) { app.RenameWatch(w); LoadTickets(); LoadHistory(); } }),
                 Ui.Button("Stop watching", () => { var w = Selected(); if (w != null) { app.RemoveWatch(w); LoadTickets(); } }));
         }
 
@@ -537,6 +537,13 @@ namespace TicketWatch
                     return;
                 }
             }
+            if (quiet.Checked && Key(quietFrom) == Key(quietTo))
+            {
+                ShowTab("Alerts");
+                MessageBox.Show(this, "Quiet hours start and end at the same time. Choose different times, or turn quiet hours off.", "TicketWatch");
+                return;
+            }
+            bool wasPaused = c.Paused;
             ReadPhone(c);
             c.IntervalMinutes = int.Parse(Key(interval));
             c.Paused = paused.Checked;
@@ -563,7 +570,7 @@ namespace TicketWatch
             c.DailyPostHour = int.Parse(Key(dailyHour));
             c.KeepIconVisible = keepIconVisible.Checked;
             if (desktopShortcut.Checked != Installer.HasDesktopShortcut) Installer.SetDesktopShortcut(desktopShortcut.Checked);
-            app.ApplySettings(autostart.Checked);
+            app.ApplySettings(autostart.Checked, wasPaused);
             Close();
         }
     }

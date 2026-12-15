@@ -38,7 +38,8 @@ namespace TicketWatch
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             Text = "TicketWatch " + App.Version;
-            Size = new Size(1200, 900);
+            var work = Screen.PrimaryScreen.WorkingArea;   // fit on smaller or scaled screens
+            Size = new Size(Math.Min(1200, work.Width * 96 / Math.Max(96, ScreenDpi()) - 20), Math.Min(900, work.Height * 96 / Math.Max(96, ScreenDpi()) - 20));
             MinimumSize = new Size(760, 480);
             StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Paths.ExePath); } catch { }
@@ -146,6 +147,13 @@ namespace TicketWatch
             Theme.Apply(this);
             if (IsHandleCreated) Theme.TitleBar(this);
         }
+
+        static int ScreenDpi()
+        {
+            try { using (var g = Graphics.FromHwnd(IntPtr.Zero)) return (int)g.DpiX; } catch { return 96; }
+        }
+
+        public void RefreshGoTo() { FillGoTo(); }
 
         public void SetSummary(string s) { summary.Text = s; }
         public void SetClock(string s) { clock.Text = s; }

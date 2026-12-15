@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.4.2
+
+Fixes from a full review:
+
+- **Test > Simulate a status change** no longer leaves the orange "!" icon on: it goes back after 20 seconds. A real change's orange "!" now also clears once you've opened the tray menu and seen the statuses, not only when you open the window.
+- **Check now** always responds: when checking is paused it offers to resume, when nothing is watched it opens the window, and when a check is already running it says so.
+- A ticket added (or Check now pressed) while a check is running is now checked straight after it, instead of waiting for the next scheduled check.
+- When a signed-out or unreachable page works again you get a "back to normal" notification, and a phone/Discord message if problems are sent there.
+- Turning off Pause checking in Settings now checks straight away, like the tray menu does.
+- Renaming a watched ticket keeps its history together.
+- Quiet hours with the same start and end time are caught when saving.
+- The main window opens at a size that fits smaller or scaled screens.
+
 ## 3.4.1
 
 - Settings pages now scroll, so everything below the window's edge (volume, quiet hours, your own sound, and more on other pages) can be reached. The window also opens taller when the screen has room.

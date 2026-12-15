@@ -259,6 +259,21 @@ namespace TicketWatch
             var cfg34 = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Config>("{\"IntervalMinutes\":15}");
             Eq("3.3 settings: install not yet offered, tray icon kept visible", true, !cfg34.InstallOffered && cfg34.KeepIconVisible);
 
+            // --- 3.4.2: renaming a watch keeps its history together
+            string hist = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "tw-hist-" + Guid.NewGuid().ToString("N") + ".json");
+            History.Save(hist, new List<HistoryEvent> {
+                new HistoryEvent { Time = new DateTime(2026, 12, 14, 9, 0, 0), Watch = "Blizzard", Ticket = "EU1234567", To = "Open" },
+                new HistoryEvent { Time = new DateTime(2026, 12, 14, 9, 0, 0), Watch = "Steam ticket", Ticket = "Steam ticket", To = "Open" },
+                new HistoryEvent { Time = new DateTime(2026, 12, 14, 9, 0, 0), Watch = "Other", Ticket = "X1", To = "Open" } });
+            History.RenameWatch(hist, "Blizzard", "WoW appeal", false);
+            History.RenameWatch(hist, "Steam ticket", "Steam refund", true);
+            var hl = History.Load(hist);
+            Eq("rename auto watch", "WoW appeal|EU1234567", hl[0].Watch + "|" + hl[0].Ticket);
+            Eq("rename picked watch", "Steam refund|Steam refund", hl[1].Watch + "|" + hl[1].Ticket);
+            Eq("other watch untouched", "Other|X1", hl[2].Watch + "|" + hl[2].Ticket);
+            System.IO.File.Delete(hist);
+            Eq("quiet hours same start/end = never quiet", false, TicketParser.InQuietHours(3, 23, 23));
+
             Console.WriteLine(passed + " passed, " + failed + " failed");
             return failed == 0 ? 0 : 1;
         }

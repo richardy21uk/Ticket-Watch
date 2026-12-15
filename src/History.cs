@@ -61,6 +61,22 @@ namespace TicketWatch
             catch { }
         }
 
+        /// <summary>Keeps a watch's history together when it's renamed (a pointed-at status is stored under the watch's name).</summary>
+        public static void RenameWatch(string path, string oldName, string newName, bool picked)
+        {
+            if (!File.Exists(path)) return;
+            var ev = Load(path);
+            bool any = false;
+            foreach (var e in ev)
+            {
+                if (e.Watch != oldName) continue;
+                e.Watch = newName;
+                if (picked && e.Ticket == oldName) e.Ticket = newName;
+                any = true;
+            }
+            if (any) Save(path, ev);
+        }
+
         public static void Append(string path, IEnumerable<HistoryEvent> add)
         {
             var list = Load(path);

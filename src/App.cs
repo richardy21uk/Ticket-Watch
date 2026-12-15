@@ -53,6 +53,8 @@ namespace TicketWatch
 
         public bool Checking;
         bool unread, exiting, hadSuccess, retryPending, toastShown, waitingForFullScreen;
+        bool testUnread;        // the orange "!" is only from Test > Simulate, so it clears itself
+        bool recheckWanted;     // a check was asked for while one was running: run another straight after
         readonly Random rng = new Random();
         readonly Timer fullScreenTimer = new Timer { Interval = 30000 };
         int clockTicks;
@@ -288,8 +290,22 @@ namespace TicketWatch
         /// <summary>A scheduled check: waits while a full-screen game/app runs (if that setting is on).</summary>
         public void StartCheck() { RunCheck(false); }
 
-        /// <summary>"Check now" from the menu or window: always runs straight away.</summary>
-        public void CheckNow() { RunCheck(true); }
+        /// <summary>"Check now" from the menu or window: always runs straight away, and says why when it can't.</summary>
+        public void CheckNow()
+        {
+            if (Cfg.Watches.Count == 0) { OpenMain(null); return; }
+            if (Cfg.Paused)
+            {
+                if (MessageBox.Show("Checking is paused.\n\nResume checking and check now?", "TicketWatch",
+                                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                Cfg.Paused = false;
+                Cfg.Save();
+                Log.Write("Resumed.");
+                UpdateTray();
+            }
+            if (Checking) { Toast("TicketWatch", "Already checking - results in a moment."); return; }
+            RunCheck(true);
+        }
 
         void WaitForFullScreenToEnd()
         {
@@ -302,8 +318,10 @@ namespace TicketWatch
 
         async void RunCheck(bool manual)
         {
-            if (Checking || exiting || Cfg.Paused || Cfg.Watches.Count == 0) return;
+            if (Checking) { recheckWanted = true; return; }   // e.g. a ticket was added mid-check: check again right after
+            if (exiting || Cfg.Paused || Cfg.Watches.Count == 0) return;
             if (!manual && Cfg.SkipFullScreen && FullScreen.Active()) { WaitForFullScreenToEnd(); return; }
+            if (waitingForFullScreen) { fullScreenTimer.Stop(); waitingForFullScreen = false; }   // this check covers it
             Checking = true;
             UpdateTray();
             var results = new List<KeyValuePair<Watch, CheckResult>>();
@@ -436,6 +454,7 @@ namespace TicketWatch
             var changes = new List<string>();
             var problems = new List<string>();
             var started = new List<string>();
+            var recovered = new List<string>();
             string nowIso = DateTime.Now.ToString("o", CultureInfo.InvariantCulture);
             Cfg.LastChecked = nowIso;
             bool needRetry = false;
@@ -479,6 +498,8 @@ namespace TicketWatch
                     default:
                         w.FailCount = 0;
                         hadSuccess = true;
+                        if (w.State == "LoggedOut") recovered.Add(w.Name + ": signed in again - watching.");
+                        else if (w.State == "Error") recovered.Add(w.Name + ": checking works again.");
                         w.State = "Watching";
                         Compare(w, r, changes, started);
                         break;
@@ -496,10 +517,13 @@ namespace TicketWatch
             {
                 Log.Write("STATUS CHANGED: " + string.Join("; ", changes.ToArray()));
                 unread = true;
+                testUnread = false;
                 Toast("Ticket status changed!", string.Join("\n", changes.Concat(problems).ToArray()) + "\nClick to open.");
             }
             else if (problems.Count > 0) Toast("TicketWatch needs attention", string.Join("\n", problems.ToArray()), ToolTipIcon.Warning);
             else if (started.Count > 0) Toast("TicketWatch is watching", string.Join("\n", started.ToArray()) + "\nChecking every " + Cfg.IntervalMinutes + " minutes.");
+            else if (recovered.Count > 0) Toast("TicketWatch is back to normal", string.Join("\n", recovered.ToArray()));
+            if (recovered.Count > 0) Log.Write("Recovered: " + string.Join("; ", recovered.ToArray()));
 
             string when = DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
             if (Cfg.NotifyEveryCheck && !toastShown) Toast("Checked at " + when + " - no change", AllLines());
@@ -511,6 +535,8 @@ namespace TicketWatch
                 Remote("Ticket status changed!", string.Join("\n", changes.Concat(problems).ToArray()), AlertKind.Change, Orange);
             else if (problems.Count > 0 && Cfg.DiscordOnProblems)
                 Remote("TicketWatch needs attention", string.Join("\n", problems.ToArray()), AlertKind.Problem, Red);
+            else if (recovered.Count > 0 && Cfg.DiscordOnProblems)   // the problem was reported there, so report the all-clear too
+                Remote("TicketWatch is back to normal", string.Join("\n", recovered.ToArray()), AlertKind.EveryCheck, Green);
             else if (Cfg.DiscordEveryCheck)
                 Remote("Checked at " + when, AllLines(), AlertKind.EveryCheck, Blue);
 
@@ -524,6 +550,7 @@ namespace TicketWatch
             Cfg.Save();
             EnsureKeepBrowser();
             UpdateTray();
+            if (recheckWanted) { recheckWanted = false; Later(1000, StartCheck); }
         }
 
         void Compare(Watch w, CheckResult r, List<string> changes, List<string> started)
@@ -578,7 +605,11 @@ namespace TicketWatch
                 text = Prefix(w) + id + ": " + from + " -> " + to + "  (TEST)";
             }
             Log.Write("TEST status change: " + text);
-            unread = true;
+            if (!unread)
+            {
+                unread = testUnread = true;   // show the orange "!" like a real change, then put it back
+                Later(20000, () => { if (testUnread) { testUnread = unread = false; UpdateTray(); } });
+            }
             Toast("Ticket status changed! (TEST)", text + "\nThis is only a test - nothing really changed.");
             if (Cfg.HornOnChange) PlaySound(Cfg.SoundChange, true);
             if (Cfg.DiscordOnChange)
@@ -750,7 +781,9 @@ namespace TicketWatch
         {
             if (MessageBox.Show("Stop watching \"" + w.Name + "\"?", "TicketWatch", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             Cfg.Watches.Remove(w);
+            if (Cfg.Watches.Count == 0) unread = testUnread = false;
             Cfg.Save();
+            if (main != null && !main.IsDisposed) main.RefreshGoTo();
             Log.Write("Stopped watching \"" + w.Name + "\".");
             UpdateTray();
         }
@@ -759,8 +792,12 @@ namespace TicketWatch
         {
             string v = Ask("New name for this watched ticket:", "TicketWatch - rename", w.Name).Trim();
             if (v.Length == 0 || v == w.Name) return;
+            string old = w.Name;
             w.Name = v.Replace(";", ",");
             Cfg.Save();
+            try { History.RenameWatch(Paths.HistoryPath, old, w.Name, w.Mode == "picked"); }
+            catch (Exception ex) { Log.Write("Couldn't rename in the ticket history: " + ex.Message); }
+            Log.Write("Renamed \"" + old + "\" to \"" + w.Name + "\".");
             UpdateTray();
         }
 
@@ -835,7 +872,11 @@ namespace TicketWatch
                 new ToolStripSeparator(),
                 miPause, Item("Restart", Restart), Item("Exit", ExitApp)
             });
-            m.Opening += (s, e) => { try { RefreshMenu(m); } catch (Exception ex) { Log.Write("Menu error: " + ex.Message); } };
+            bool unreadWhenOpened = false;
+            m.Opening += (s, e) => { unreadWhenOpened = unread; try { RefreshMenu(m); } catch (Exception ex) { Log.Write("Menu error: " + ex.Message); } };
+            // Opening the menu shows the statuses, so a change you've now seen goes back to blue
+            // (one that arrived while the menu was open - including a test you just ran - stays).
+            m.Closed += (s, e) => { if (unreadWhenOpened && unread) { unread = testUnread = false; UpdateTray(); } };
             return m;
         }
 
@@ -882,7 +923,7 @@ namespace TicketWatch
             miWatches.DropDownItems.Add(Item("Add a ticket to watch...", () => OpenMain(null)));
             miWatches.Text = "Watched tickets (" + Cfg.Watches.Count + ")";
 
-            miCheckNow.Enabled = Cfg.Watches.Count > 0 && !Checking && !Cfg.Paused;
+            miCheckNow.Enabled = Cfg.Watches.Count > 0 && !Checking;   // when paused it offers to resume
             miPause.Checked = Cfg.Paused;
         }
 
@@ -990,8 +1031,9 @@ namespace TicketWatch
         }
 
         /// <summary>Called by the Settings window after OK (Cfg already holds the new values).</summary>
-        public void ApplySettings(bool autostart)
+        public void ApplySettings(bool autostart, bool wasPaused = false)
         {
+            if (wasPaused && !Cfg.Paused) { Log.Write("Resumed."); Later(1500, StartCheck); }
             Installer.SetTrayIconVisible(Cfg.KeepIconVisible);
             SetInterval(Cfg.IntervalMinutes, false);   // restart the countdown with the new interval / variation setting
             if (!Cfg.SkipFullScreen && waitingForFullScreen) { fullScreenTimer.Stop(); waitingForFullScreen = false; Later(1000, StartCheck); }
@@ -1032,7 +1074,7 @@ namespace TicketWatch
 
         public void OpenMain(string url)
         {
-            unread = false;
+            unread = testUnread = false;
             if (main != null && !main.IsDisposed)
             {
                 main.ShowAndFocus(url);
